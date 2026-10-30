@@ -32,7 +32,8 @@ const social = [
     <link rel="icon" type="image/svg+xml" href="/favicon-9.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,700;1,400&family=Jost:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+    <link rel="preload" href="/fonts/GeistSerif-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
     <title>{title}</title>
     <script is:inline>
       (function () {
@@ -57,6 +58,13 @@ const social = [
       </header>
       <main class:list={[{ home: isHome }]}>
         <slot />
+        {isHome && (
+          <nav class="social home-social" aria-label="Social links">
+            {social.map((s) => (
+              <a href={s.href} rel="me">[{s.label.toLowerCase()}]</a>
+            ))}
+          </nav>
+        )}
       </main>
       <footer class="social">
         <nav class="webring" aria-label="Princeton webring" data-princeton-webring>
@@ -71,13 +79,7 @@ const social = [
             href="https://firestoners.com/#https%3A%2F%2Fbrian-muen.github.io"
             aria-label="Explore the Princeton webring"
           >
-            <img
-              class="webring-mark"
-              src="/webring-firestone.svg"
-              alt=""
-              width="16"
-              height="16"
-            />
+            [webring]
           </a>
           <a
             class="webring-arrow"
@@ -86,8 +88,8 @@ const social = [
             aria-label="Next website"
           >→</a>
         </nav>
-        {social.map((s) => (
-          <a href={s.href} rel="me">{s.label}</a>
+        {!isHome && social.map((s) => (
+          <a href={s.href} rel="me">[{s.label.toLowerCase()}]</a>
         ))}
       </footer>
     </div>

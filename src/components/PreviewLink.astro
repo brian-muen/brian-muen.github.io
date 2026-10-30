@@ -1,0 +1,91 @@
+---
+interface Props {
+  href: string;
+  image: string;
+}
+const { href, image } = Astro.props;
+---
+
+<a class="bio-link" href={href}>
+  <slot />
+  <span class="link-preview" aria-hidden="true">
+    <img src={image} alt="" width="1280" height="800" />
+  </span>
+</a>
+
+<style>
+  .bio-link {
+    position: relative;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+    text-decoration-color: var(--muted);
+  }
+  .bio-link:hover { text-decoration-color: var(--text); }
+  .bio-link:focus-visible { outline: 1px solid var(--muted); outline-offset: 4px; }
+  .link-preview {
+    position: fixed;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    width: min(300px, calc(100vw - 32px));
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    background: var(--bg);
+    color: var(--text);
+    box-shadow: 0 12px 32px rgb(0 0 0 / 12%);
+    line-height: 1.4;
+    text-align: left;
+    pointer-events: none;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(7px) rotate(-1deg);
+    transition: opacity 180ms ease, transform 240ms var(--ease-out), visibility 180ms;
+  }
+  .bio-link[data-preview-open] .link-preview {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+  .link-preview img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 8 / 5;
+    object-fit: contain;
+    object-position: top;
+    background: #fff;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .link-preview { transition: none; transform: none; }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLAnchorElement>('.bio-link').forEach((link) => {
+    const preview = link.querySelector<HTMLElement>('.link-preview');
+    if (!preview) return;
+    const close = () => link.removeAttribute('data-preview-open');
+    const open = () => {
+      const rect = link.getBoundingClientRect();
+      const width = preview.offsetWidth;
+      const height = preview.offsetHeight;
+      const left = Math.max(16, Math.min(rect.left, window.innerWidth - width - 16));
+      const top = rect.bottom + height + 16 < window.innerHeight
+        ? rect.bottom + 12
+        : Math.max(16, rect.top - height - 12);
+      preview.style.left = `${left}px`;
+      preview.style.top = `${top}px`;
+      link.setAttribute('data-preview-open', '');
+    };
+    link.addEventListener('pointerenter', (event) => {
+      if (event.pointerType !== 'touch') open();
+    });
+    link.addEventListener('pointerleave', close);
+    link.addEventListener('focus', open);
+    link.addEventListener('blur', close);
+    link.addEventListener('keydown', (event) => { if (event.key === 'Escape') close(); });
+    window.addEventListener('scroll', close, { passive: true });
+    window.addEventListener('resize', close);
+  });
+</script>

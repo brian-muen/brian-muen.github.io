@@ -1,40 +1,36 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import PreviewLink from '../components/PreviewLink.astro';
 ---
 
 <Layout title="brian wang" description="brian wang">
   <p>
-    I study cs and applied math at Princeton.
+    I study cs and applied math at Princeton <span class="coursework"><PreviewLink href="/academics" image="/previews/academics.jpg">[coursework]</PreviewLink></span>.
   </p>
   <p>
-    I am interested in robotic learning, specifically with regards to how
+    I am interested in <PreviewLink href="https://prism.robotics.princeton.edu/" image="/previews/prism.jpg">robot learning</PreviewLink>, specifically with regards to how
     cognitive science approaches and world modelling can be applied.
-    Previously, I also researched motor learning in humans.
+    Previously, I also researched <PreviewLink href="https://ipalab.princeton.edu/" image="/previews/ipa.jpg">motor learning</PreviewLink> in humans.
   </p>
 
-  <section class="home-block experiences">
-    <h2>Experiences</h2>
-    <ul>
-      <li>
-        <a class="draw-link" href="https://prism.robotics.princeton.edu/">
-          Princeton Robotic Intelligence and Systems Lab
-        </a>
-        <time datetime="2026-02">2026–present</time>
-      </li>
-      <li>
-        <a class="draw-link" href="https://ipalab.princeton.edu/">
-          Intelligent Performance and Adaptation Lab
-        </a>
-        <time datetime="2024-11">2024–2026</time>
-      </li>
-    </ul>
-  </section>
-
-  <section class="home-block">
-    <h2>Links</h2>
-    <ul>
-      <li><a class="draw-link" href="/academics">Academics</a></li>
-      <li><a class="draw-link" href="/reading">Books</a></li>
-    </ul>
-  </section>
 </Layout>
+
+<style>
+  .coursework {
+    font-size: 0.875em;
+    white-space: nowrap;
+  }
+  .coursework :global(.bio-link) {
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .coursework :global(.bio-link:hover),
+  .coursework :global(.bio-link:focus-visible) {
+    color: var(--text);
+  }
+  /* Release the animation's containing block so previews stay viewport-aligned. */
+  :global(main.home > p) {
+    animation-name: page-in-fade;
+    animation-fill-mode: backwards;
+  }
+</style>

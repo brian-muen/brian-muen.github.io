@@ -1,9 +1,18 @@
+@font-face {
+  font-family: 'Geist Serif';
+  src: url('/fonts/GeistSerif-Regular.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  size-adjust: 85%;
+  font-display: swap;
+}
+
 :root {
   --text: #000000;
   --muted: #6b6b6b;
   --border: #e5e5e5;
   --bg: #ffffff;
-  --serif: 'EB Garamond', Garamond, 'Apple Garamond', 'Times New Roman', serif;
+  --serif: 'Geist Serif', Garamond, 'Apple Garamond', 'Times New Roman', serif;
   --content-width: 40rem;
   --page-padding-x: 2rem;
   --page-padding-y: 2.5rem;
@@ -193,6 +202,13 @@ main {
   color: var(--muted);
   text-decoration: none;
   font-size: 0.875rem;
+}
+
+.home-social {
+  margin-top: 1.5rem;
+  padding: 0;
+  gap: 0.6rem;
+  color: var(--muted);
 }
 
 .social a:hover {
