@@ -1,17 +1,25 @@
 ---
 interface Props {
-  href: string;
+  // Without an href the preview still opens on hover or focus, but nothing links.
+  href?: string;
   image: string;
+  // An optional looping clip shown instead of the still; `image` is its poster.
+  video?: string;
+  caption?: string;
 }
-const { href, image } = Astro.props;
+const { href, image, video, caption } = Astro.props;
+const Tag = href ? 'a' : 'span';
 ---
 
-<a class="bio-link" href={href}>
+<Tag class="bio-link" href={href} tabindex={href ? undefined : 0}>
   <slot />
   <span class="link-preview" aria-hidden="true">
-    <img src={image} alt="" width="1280" height="800" />
+    {video
+      ? <video src={video} poster={image} muted loop playsinline preload="metadata" width="720" height="400"></video>
+      : <img src={image} alt="" width="1280" height="800" />}
+    {caption && <span class="link-caption">{caption}</span>}
   </span>
-</a>
+</Tag>
 
 <style>
   .bio-link {
@@ -20,6 +28,7 @@ const { href, image } = Astro.props;
     text-underline-offset: 0.18em;
     text-decoration-color: var(--muted);
   }
+  span.bio-link { text-decoration-line: underline; cursor: default; }
   .bio-link:hover { text-decoration-color: var(--text); }
   .bio-link:focus-visible { outline: 1px solid var(--muted); outline-offset: 4px; }
   .link-preview {
@@ -56,16 +65,34 @@ const { href, image } = Astro.props;
     object-position: top;
     background: #fff;
   }
+  .link-preview video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 9 / 5;
+    object-fit: cover;
+    background: #f0f0f0;
+  }
+  .link-caption {
+    padding: 0.45rem 0.65rem;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
   @media (prefers-reduced-motion: reduce) {
     .link-preview { transition: none; transform: none; }
   }
 </style>
 
 <script>
-  document.querySelectorAll<HTMLAnchorElement>('.bio-link').forEach((link) => {
+  document.querySelectorAll<HTMLElement>('.bio-link').forEach((link) => {
     const preview = link.querySelector<HTMLElement>('.link-preview');
     if (!preview) return;
-    const close = () => link.removeAttribute('data-preview-open');
+    const video = preview.querySelector('video');
+    const close = () => {
+      link.removeAttribute('data-preview-open');
+      video?.pause();
+    };
     const open = () => {
       const rect = link.getBoundingClientRect();
       const width = preview.offsetWidth;
@@ -77,6 +104,9 @@ const { href, image } = Astro.props;
       preview.style.left = `${left}px`;
       preview.style.top = `${top}px`;
       link.setAttribute('data-preview-open', '');
+      if (video && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        video.play().catch(() => {});
+      }
     };
     link.addEventListener('pointerenter', (event) => {
       if (event.pointerType !== 'touch') open();

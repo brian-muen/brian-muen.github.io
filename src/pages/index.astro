@@ -12,7 +12,13 @@ import PreviewLink from '../components/PreviewLink.astro';
     cognitive science approaches and world modelling can be applied.
     Previously, I also researched <PreviewLink href="https://ipalab.princeton.edu/" image="/previews/ipa.jpg">motor learning</PreviewLink> in humans.
   </p>
-
+  <ul class="posts">
+    <li>
+      <PreviewLink image="/previews/mini-metro.jpg" video="/previews/mini-metro.mp4" caption="Claude Opus 5.5 on London">RL for Mini Metro</PreviewLink>
+      <span class="soon">coming soon</span>
+    </li>
+    <li><PreviewLink href="https://princeton-prism.github.io/action-influence-maximization/" image="/previews/aim.jpg">Training controllable world models</PreviewLink></li>
+  </ul>
 </Layout>
 
 <style>
@@ -28,8 +34,17 @@ import PreviewLink from '../components/PreviewLink.astro';
   .coursework :global(.bio-link:focus-visible) {
     color: var(--text);
   }
+  .posts {
+    padding-left: 1.25em;
+  }
+  .soon {
+    margin-left: 0.4em;
+    color: var(--muted);
+    font-size: 0.875em;
+  }
   /* Release the animation's containing block so previews stay viewport-aligned. */
-  :global(main.home > p) {
+  :global(main.home > p),
+  :global(main.home > ul) {
     animation-name: page-in-fade;
     animation-fill-mode: backwards;
   }
