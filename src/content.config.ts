@@ -7,6 +7,12 @@ const writing = defineCollection({
     title: z.string(),
     date: z.coerce.date(),
     description: z.string().optional(),
+    /** Drafts render in `npm run dev` only and are left out of production builds. */
+    draft: z.boolean().optional(),
+    /** Co-written posts list every author, in byline order; omitted means Brian Wang alone. */
+    authors: z.array(z.string()).optional(),
+    /** Code link shown above the rule under the byline. */
+    repo: z.string().url().optional(),
   }),
 });
 

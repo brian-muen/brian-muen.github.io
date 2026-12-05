@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 
-const allPosts = await getCollection('writing');
+const allPosts = (await getCollection('writing')).filter((p) => import.meta.env.DEV || !p.data.draft);
 const byDate = (a: typeof allPosts[0], b: typeof allPosts[0]) =>
   b.data.date.valueOf() - a.data.date.valueOf();
 

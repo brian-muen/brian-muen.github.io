@@ -1,0 +1,87 @@
+<aside class="font-playground" aria-label="Font playground">
+  <label for="font-choice">Try a font</label>
+  <select id="font-choice">
+    <optgroup label="Old-school internet">
+      <option value="Times New Roman" data-native>Times New Roman · bare HTML</option>
+      <option value="Arial" data-native>Arial · early web portal</option>
+      <option value="Verdana" data-native>Verdana · classic forum</option>
+      <option value="Georgia" data-native>Georgia · 2000s blog</option>
+      <option value="Courier New" data-native>Courier New · personal homepage</option>
+      <option value="Trebuchet MS" data-native>Trebuchet MS · Windows-era web</option>
+      <option value="Comic Sans MS" data-native>Comic Sans MS · GeoCities</option>
+      <option value="VT323">VT323 · CRT terminal</option>
+    </optgroup>
+    <optgroup label="Serif &amp; expressive">
+    <option value="Geist Serif" selected>Geist Serif · current</option>
+    <option value="EB Garamond">EB Garamond · classic</option>
+    <option value="Newsreader">Newsreader · editorial</option>
+    <option value="Source Serif 4">Source Serif 4 · understated</option>
+    <option value="Lora">Lora · warm</option>
+    <option value="Fraunces">Fraunces · chunky &amp; playful</option>
+    <option value="Instrument Serif">Instrument Serif · dramatic</option>
+    <option value="Cormorant Infant">Cormorant Infant · eccentric literary</option>
+    <option value="Syne">Syne · art-school sans</option>
+    <option value="Space Mono">Space Mono · retro terminal</option>
+    <option value="UnifrakturMaguntia">UnifrakturMaguntia · medieval chaos</option>
+    </optgroup>
+  </select>
+  <span>Local experiment · nothing published</span>
+</aside>
+
+<style>
+  .font-playground {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 50;
+    display: grid;
+    gap: 0.5rem;
+    padding: 1rem;
+    max-width: calc(100vw - 2rem);
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    box-shadow: 0 8px 28px rgb(0 0 0 / 10%);
+    font: 13px/1.4 system-ui, sans-serif;
+  }
+  label { font-weight: 600; }
+  select {
+    font: inherit;
+    padding: 0.5rem;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--muted);
+    border-radius: 3px;
+    width: 100%;
+  }
+  span { font-size: 11px; color: var(--muted); }
+</style>
+
+<script>
+  const select = document.querySelector<HTMLSelectElement>('#font-choice');
+  if (select) {
+    const sheet = document.createElement('link');
+    sheet.rel = 'stylesheet';
+    sheet.href = 'https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,700;1,400&family=Newsreader:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,700;1,400&family=Fraunces:wght@400;700&family=Instrument+Serif:ital@0;1&family=Cormorant+Infant:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=UnifrakturMaguntia&family=VT323&display=swap';
+    const fontsReady = new Promise<void>((resolve) => {
+      sheet.addEventListener('load', () => resolve(), { once: true });
+      sheet.addEventListener('error', () => resolve(), { once: true });
+    });
+    document.head.append(sheet);
+    let choice = 0;
+    select.addEventListener('change', async () => {
+      const currentChoice = ++choice;
+      const family = select.value;
+      const native = select.selectedOptions[0].hasAttribute('data-native');
+      if (!native) {
+        await fontsReady;
+        await document.fonts.load(`17px "${family}"`);
+      }
+      if (choice !== currentChoice) return;
+      document.documentElement.style.setProperty('--serif', `"${family}", Georgia, serif`);
+      // Keep lowercase letter height comparable across families.
+      document.documentElement.style.fontSizeAdjust = native || family === 'Geist Serif' ? '' : '0.45';
+    });
+  }
+</script>

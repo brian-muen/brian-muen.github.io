@@ -1,0 +1,386 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 870" width="1180" height="870"><defs><marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2b2b2b"/></marker><linearGradient id="g0" x1="0" y1="0" x2="1" y2="1"><stop offset="0.45" stop-color="#d3daf6"/><stop offset="0.55" stop-color="#c4e2f8"/></linearGradient><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0.45" stop-color="#f6c3bf"/><stop offset="0.55" stop-color="#c4e2f8"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0.45" stop-color="#c2d9f0"/><stop offset="0.55" stop-color="#c4e2f8"/></linearGradient><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0.45" stop-color="#f6e0a8"/><stop offset="0.55" stop-color="#c4e2f8"/></linearGradient><linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0.45" stop-color="#e4e6e9"/><stop offset="0.55" stop-color="#c4e2f8"/></linearGradient><linearGradient id="g5" x1="0" y1="0" x2="1" y2="1"><stop offset="0.45" stop-color="#f6c1d7"/><stop offset="0.55" stop-color="#bfebc4"/></linearGradient><linearGradient id="g6" x1="0" y1="0" x2="1" y2="1"><stop offset="0.45" stop-color="#d3daf6"/><stop offset="0.55" stop-color="#f9d4a7"/></linearGradient><linearGradient id="g7" x1="0" y1="0" x2="1" y2="1"><stop offset="0.45" stop-color="#f9d4a7"/><stop offset="0.55" stop-color="#f6c1d7"/></linearGradient><linearGradient id="g8" x1="0" y1="0" x2="1" y2="1"><stop offset="0.45" stop-color="#d3daf6"/><stop offset="0.55" stop-color="#d3daf6"/></linearGradient><linearGradient id="g9" x1="0" y1="0" x2="1" y2="1"><stop offset="0.45" stop-color="#dacbf4"/><stop offset="0.55" stop-color="#bfebc4"/></linearGradient><linearGradient id="g10" x1="0" y1="0" x2="1" y2="1"><stop offset="0.45" stop-color="#d3daf6"/><stop offset="0.55" stop-color="#f6c1d7"/></linearGradient><linearGradient id="g11" x1="0" y1="0" x2="1" y2="1"><stop offset="0.45" stop-color="#dacbf4"/><stop offset="0.55" stop-color="#dacbf4"/></linearGradient><linearGradient id="g12" x1="0" y1="0" x2="1" y2="1"><stop offset="0.45" stop-color="#bfebc4"/><stop offset="0.55" stop-color="#bfebc4"/></linearGradient><linearGradient id="g13" x1="0" y1="0" x2="1" y2="1"><stop offset="0.45" stop-color="#f6c1d7"/><stop offset="0.55" stop-color="#d3daf6"/></linearGradient><linearGradient id="g14" x1="0" y1="0" x2="1" y2="1"><stop offset="0.45" stop-color="#bfebc4"/><stop offset="0.55" stop-color="#f6c1d7"/></linearGradient><linearGradient id="g15" x1="0" y1="0" x2="1" y2="1"><stop offset="0.45" stop-color="#d3daf6"/><stop offset="0.55" stop-color="#bfebc4"/></linearGradient><linearGradient id="g16" x1="0" y1="0" x2="1" y2="1"><stop offset="0.45" stop-color="#d3daf6"/><stop offset="0.55" stop-color="#dacbf4"/></linearGradient><linearGradient id="g17" x1="0" y1="0" x2="1" y2="1"><stop offset="0.45" stop-color="#bfebc4"/><stop offset="0.55" stop-color="#f9d4a7"/></linearGradient><linearGradient id="g18" x1="0" y1="0" x2="1" y2="1"><stop offset="0.45" stop-color="#dacbf4"/><stop offset="0.55" stop-color="#f6c1d7"/></linearGradient><linearGradient id="g19" x1="0" y1="0" x2="1" y2="1"><stop offset="0.45" stop-color="#f6c1d7"/><stop offset="0.55" stop-color="#f6c1d7"/></linearGradient><linearGradient id="g20" x1="0" y1="0" x2="1" y2="1"><stop offset="0.45" stop-color="#f9d4a7"/><stop offset="0.55" stop-color="#bfebc4"/></linearGradient><linearGradient id="g21" x1="0" y1="0" x2="1" y2="1"><stop offset="0.45" stop-color="#dacbf4"/><stop offset="0.55" stop-color="#f9d4a7"/></linearGradient></defs><rect width="1180" height="870" fill="#ffffff"/><rect x="30" y="14" width="570" height="842" rx="10" fill="#f6f8f9" stroke="none" stroke-width="1.1"/>
+<rect x="160" y="764" width="330" height="76" rx="6" fill="#fff" stroke="#c9ced4" stroke-width="1.1"/>
+<polyline points="185,808 232,782 330,788 425,786" fill="none" stroke="#e2574c" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="185,808 280,816 378,818 460,816" fill="none" stroke="#3b82c4" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="232,782 280,816 330,788" fill="none" stroke="#e8b43a" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="185" cy="808" r="7.5" fill="#fff" stroke="#2b2b2b" stroke-width="1.6"/>
+<polygon points="232,773.75 239.5,787.625 224.5,787.625" fill="#fff" stroke="#2b2b2b" stroke-width="1.6"/>
+<rect x="273.4" y="809.4" width="13.2" height="13.2" rx="0" fill="#fff" stroke="#2b2b2b" stroke-width="1.6"/>
+<circle cx="330" cy="788" r="7.5" fill="#fff" stroke="#2b2b2b" stroke-width="1.6"/>
+<polygon points="378,809.75 385.5,823.625 370.5,823.625" fill="#fff" stroke="#2b2b2b" stroke-width="1.6"/>
+<circle cx="425" cy="786" r="7.5" fill="#fff" stroke="#2b2b2b" stroke-width="1.6"/>
+<rect x="453.4" y="809.4" width="13.2" height="13.2" rx="0" fill="#fff" stroke="#2b2b2b" stroke-width="1.6"/>
+<text x="110" y="808" font-family="'Times New Roman', Times, serif" font-size="18" font-style="italic" text-anchor="middle" fill="#2b2b2b">s<tspan baseline-shift="sub" font-size="12.2">t</tspan></text>
+<text x="110" y="826" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#6b7280" font-weight="normal">state</text>
+<polygon points="60,756 570,756 482,712 148,712" fill="#fae9a6" stroke="#2b2b2b" stroke-width="1.1"/>
+<text x="315" y="739" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" text-anchor="middle" fill="#2b2b2b" font-weight="normal">Graph build</text>
+<rect x="173.0" y="672" width="18" height="18" rx="0" fill="#d3daf6" stroke="#2b2b2b" stroke-width="1"/>
+<circle cx="182.0" cy="681" r="4" fill="#fff" stroke="#2b2b2b" stroke-width="1"/>
+<rect x="197.0" y="672" width="18" height="18" rx="0" fill="#d3daf6" stroke="#2b2b2b" stroke-width="1"/>
+<polygon points="206.0,676.6 210.0,684.0 202.0,684.0" fill="#fff" stroke="#2b2b2b" stroke-width="1"/>
+<rect x="221.0" y="672" width="18" height="18" rx="0" fill="#d3daf6" stroke="#2b2b2b" stroke-width="1"/>
+<rect x="226.48" y="677.48" width="7.04" height="7.04" rx="0" fill="#fff" stroke="#2b2b2b" stroke-width="1"/>
+<rect x="245.0" y="672" width="18" height="18" rx="0" fill="#d3daf6" stroke="#2b2b2b" stroke-width="1"/>
+<circle cx="254.0" cy="681" r="4" fill="#fff" stroke="#2b2b2b" stroke-width="1"/>
+<rect x="269.0" y="672" width="18" height="18" rx="0" fill="#d3daf6" stroke="#2b2b2b" stroke-width="1"/>
+<polygon points="278.0,676.6 282.0,684.0 274.0,684.0" fill="#fff" stroke="#2b2b2b" stroke-width="1"/>
+<rect x="293.0" y="672" width="18" height="18" rx="0" fill="#d3daf6" stroke="#2b2b2b" stroke-width="1"/>
+<circle cx="302.0" cy="681" r="4" fill="#fff" stroke="#2b2b2b" stroke-width="1"/>
+<rect x="317.0" y="672" width="18" height="18" rx="0" fill="#d3daf6" stroke="#2b2b2b" stroke-width="1"/>
+<rect x="322.48" y="677.48" width="7.04" height="7.04" rx="0" fill="#fff" stroke="#2b2b2b" stroke-width="1"/>
+<rect x="351.0" y="672" width="18" height="18" rx="0" fill="#f6c3bf" stroke="#2b2b2b" stroke-width="1"/>
+<polyline points="354.0,681 366.0,681" fill="none" stroke="#e2574c" stroke-width="3" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="375.0" y="672" width="18" height="18" rx="0" fill="#c2d9f0" stroke="#2b2b2b" stroke-width="1"/>
+<polyline points="378.0,681 390.0,681" fill="none" stroke="#3b82c4" stroke-width="3" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="399.0" y="672" width="18" height="18" rx="0" fill="#f6e0a8" stroke="#2b2b2b" stroke-width="1"/>
+<polyline points="402.0,681 414.0,681" fill="none" stroke="#e8b43a" stroke-width="3" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="433.0" y="672" width="18" height="18" rx="0" fill="#e4e6e9" stroke="#2b2b2b" stroke-width="1"/>
+<polyline points="182.0,650 182.0,672" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="206.0,650 206.0,672" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="230.0,650 230.0,672" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="254.0,650 254.0,672" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="278.0,650 278.0,672" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="302.0,650 302.0,672" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="326.0,650 326.0,672" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="360.0,650 360.0,672" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="384.0,650 384.0,672" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="408.0,650 408.0,672" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="442.0,650 442.0,672" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<text x="245" y="704" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10.5" text-anchor="middle" fill="#6b7280" font-weight="normal">stations</text>
+<text x="375" y="704" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10.5" text-anchor="middle" fill="#6b7280" font-weight="normal">lines</text>
+<text x="442.0" y="704" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10.5" text-anchor="middle" fill="#6b7280" font-weight="normal">global</text>
+<rect x="96" y="334" width="438" height="316" rx="16" fill="#a6d3f4" stroke="#7fb0d6" stroke-width="1.1"/>
+<text x="507" y="492" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" text-anchor="middle" fill="#2b2b2b" transform="rotate(-90 507 492)">Graph encoder</text>
+<rect x="150" y="592" width="330" height="34" rx="8" fill="#eaf4fc" stroke="#7fb0d6" stroke-width="1.1"/>
+<text x="315" y="614" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#2b2b2b" font-weight="normal">linear embeddings  (stations · lines · global → H = 64)</text>
+<rect x="150" y="518" width="330" height="52" rx="10" fill="#eaf4fc" stroke="#7fb0d6" stroke-width="1.1"/>
+<text x="315" y="540" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" text-anchor="middle" fill="#2b2b2b" font-weight="normal">GraphLayer 1</text>
+<text x="315" y="558" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#6b7280" font-weight="normal">station ← station · station ↔ line · global ← all</text>
+<rect x="150" y="446" width="330" height="52" rx="10" fill="#eaf4fc" stroke="#7fb0d6" stroke-width="1.1"/>
+<text x="315" y="468" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" text-anchor="middle" fill="#2b2b2b" font-weight="normal">GraphLayer 2</text>
+<text x="315" y="486" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#6b7280" font-weight="normal">station ← station · station ↔ line · global ← all</text>
+<rect x="150" y="374" width="330" height="52" rx="10" fill="#eaf4fc" stroke="#7fb0d6" stroke-width="1.1"/>
+<text x="315" y="396" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" text-anchor="middle" fill="#2b2b2b" font-weight="normal">GraphLayer 3</text>
+<text x="315" y="414" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#6b7280" font-weight="normal">station ← station · station ↔ line · global ← all</text>
+<polyline points="315,592 315,572" fill="none" stroke="#2b2b2b" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah)"/>
+<polyline points="315,580 128,580 128,507 308,507" fill="none" stroke="#5d8fb8" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="315,518 315,514" fill="none" stroke="#2b2b2b" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="butt"/>
+<circle cx="315" cy="507" r="6.5" fill="#fff" stroke="#2b2b2b" stroke-width="1"/>
+<polyline points="311,507 319,507" fill="none" stroke="#2b2b2b" stroke-width="1" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="315,503 315,511" fill="none" stroke="#2b2b2b" stroke-width="1" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="315,500 315,492" fill="none" stroke="#2b2b2b" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah)"/>
+<polyline points="315,508 128,508 128,435 308,435" fill="none" stroke="#5d8fb8" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="315,446 315,442" fill="none" stroke="#2b2b2b" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="butt"/>
+<circle cx="315" cy="435" r="6.5" fill="#fff" stroke="#2b2b2b" stroke-width="1"/>
+<polyline points="311,435 319,435" fill="none" stroke="#2b2b2b" stroke-width="1" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="315,431 315,439" fill="none" stroke="#2b2b2b" stroke-width="1" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="315,428 315,420" fill="none" stroke="#2b2b2b" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah)"/>
+<polyline points="315,436 128,436 128,363 308,363" fill="none" stroke="#5d8fb8" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="315,374 315,370" fill="none" stroke="#2b2b2b" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="butt"/>
+<circle cx="315" cy="363" r="6.5" fill="#fff" stroke="#2b2b2b" stroke-width="1"/>
+<polyline points="311,363 319,363" fill="none" stroke="#2b2b2b" stroke-width="1" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="315,359 315,367" fill="none" stroke="#2b2b2b" stroke-width="1" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="315,356 315,334" fill="none" stroke="#2b2b2b" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="173.0" y="296" width="18" height="18" rx="0" fill="url(#g0)" stroke="#2b2b2b" stroke-width="1"/>
+<rect x="197.0" y="296" width="18" height="18" rx="0" fill="url(#g0)" stroke="#2b2b2b" stroke-width="1"/>
+<rect x="221.0" y="296" width="18" height="18" rx="0" fill="url(#g0)" stroke="#2b2b2b" stroke-width="1"/>
+<rect x="245.0" y="296" width="18" height="18" rx="0" fill="url(#g0)" stroke="#2b2b2b" stroke-width="1"/>
+<rect x="269.0" y="296" width="18" height="18" rx="0" fill="url(#g0)" stroke="#2b2b2b" stroke-width="1"/>
+<rect x="293.0" y="296" width="18" height="18" rx="0" fill="url(#g0)" stroke="#2b2b2b" stroke-width="1"/>
+<rect x="317.0" y="296" width="18" height="18" rx="0" fill="url(#g0)" stroke="#2b2b2b" stroke-width="1"/>
+<rect x="351.0" y="296" width="18" height="18" rx="0" fill="url(#g1)" stroke="#2b2b2b" stroke-width="1"/>
+<rect x="375.0" y="296" width="18" height="18" rx="0" fill="url(#g2)" stroke="#2b2b2b" stroke-width="1"/>
+<rect x="399.0" y="296" width="18" height="18" rx="0" fill="url(#g3)" stroke="#2b2b2b" stroke-width="1"/>
+<rect x="433.0" y="296" width="18" height="18" rx="0" fill="url(#g4)" stroke="#2b2b2b" stroke-width="1"/>
+<text x="254.0" y="330" font-family="'Times New Roman', Times, serif" font-size="14" font-style="italic" text-anchor="middle" fill="#2b2b2b">h<tspan baseline-shift="sub" font-size="9.5">s</tspan></text>
+<text x="384.0" y="330" font-family="'Times New Roman', Times, serif" font-size="14" font-style="italic" text-anchor="middle" fill="#2b2b2b">h<tspan baseline-shift="sub" font-size="9.5">ℓ</tspan></text>
+<text x="442.0" y="330" font-family="'Times New Roman', Times, serif" font-size="14" font-style="italic" text-anchor="middle" fill="#2b2b2b">h<tspan baseline-shift="sub" font-size="9.5">g</tspan></text>
+<polygon points="148,286 482,286 570,240 60,240" fill="#f8cdd6" stroke="#2b2b2b" stroke-width="1.1"/>
+<text x="315" y="262" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" text-anchor="middle" fill="#2b2b2b" font-weight="normal">Candidate gather</text>
+<text x="315" y="278" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10.5" text-anchor="middle" fill="#6b7280" font-weight="normal">one row per valid edit: [kind, line, a, b, target, global, distances]</text>
+<rect x="72.0" y="206" width="18" height="18" rx="0" fill="url(#g5)" stroke="#2b2b2b" stroke-width="1"/>
+<polyline points="81.0,224 81.0,240" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="96.5" y="206" width="18" height="18" rx="0" fill="url(#g6)" stroke="#2b2b2b" stroke-width="1"/>
+<polyline points="105.5,224 105.5,240" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="121.0" y="206" width="18" height="18" rx="0" fill="url(#g7)" stroke="#2b2b2b" stroke-width="1"/>
+<polyline points="130.0,224 130.0,240" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="145.5" y="206" width="18" height="18" rx="0" fill="url(#g8)" stroke="#2b2b2b" stroke-width="1"/>
+<polyline points="154.5,224 154.5,240" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="170.0" y="206" width="18" height="18" rx="0" fill="url(#g6)" stroke="#2b2b2b" stroke-width="1"/>
+<polyline points="179.0,224 179.0,240" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="194.5" y="206" width="18" height="18" rx="0" fill="url(#g9)" stroke="#2b2b2b" stroke-width="1"/>
+<polyline points="203.5,224 203.5,240" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="219.0" y="206" width="18" height="18" rx="0" fill="url(#g10)" stroke="#2b2b2b" stroke-width="1"/>
+<polyline points="228.0,224 228.0,240" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="243.5" y="206" width="18" height="18" rx="0" fill="url(#g11)" stroke="#2b2b2b" stroke-width="1"/>
+<polyline points="252.5,224 252.5,240" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="268.0" y="206" width="18" height="18" rx="0" fill="url(#g12)" stroke="#2b2b2b" stroke-width="1"/>
+<polyline points="277.0,224 277.0,240" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="292.5" y="206" width="18" height="18" rx="0" fill="url(#g13)" stroke="#2b2b2b" stroke-width="1"/>
+<polyline points="301.5,224 301.5,240" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="317.0" y="206" width="18" height="18" rx="0" fill="url(#g14)" stroke="#2b2b2b" stroke-width="1"/>
+<polyline points="326.0,224 326.0,240" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="341.5" y="206" width="18" height="18" rx="0" fill="url(#g15)" stroke="#2b2b2b" stroke-width="1"/>
+<polyline points="350.5,224 350.5,240" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="366.0" y="206" width="18" height="18" rx="0" fill="url(#g14)" stroke="#2b2b2b" stroke-width="1"/>
+<polyline points="375.0,224 375.0,240" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="390.5" y="206" width="18" height="18" rx="0" fill="url(#g5)" stroke="#2b2b2b" stroke-width="1"/>
+<polyline points="399.5,224 399.5,240" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="415.0" y="206" width="18" height="18" rx="0" fill="url(#g12)" stroke="#2b2b2b" stroke-width="1"/>
+<polyline points="424.0,224 424.0,240" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="439.5" y="206" width="18" height="18" rx="0" fill="url(#g16)" stroke="#2b2b2b" stroke-width="1"/>
+<polyline points="448.5,224 448.5,240" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="464.0" y="206" width="18" height="18" rx="0" fill="url(#g17)" stroke="#2b2b2b" stroke-width="1"/>
+<polyline points="473.0,224 473.0,240" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="488.5" y="206" width="18" height="18" rx="0" fill="url(#g18)" stroke="#2b2b2b" stroke-width="1"/>
+<polyline points="497.5,224 497.5,240" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="513.0" y="206" width="18" height="18" rx="0" fill="url(#g19)" stroke="#2b2b2b" stroke-width="1"/>
+<polyline points="522.0,224 522.0,240" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="537.5" y="206" width="18" height="18" rx="0" fill="url(#g20)" stroke="#2b2b2b" stroke-width="1"/>
+<polyline points="546.5,224 546.5,240" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<text x="50" y="221" font-family="'Times New Roman', Times, serif" font-size="16" font-style="italic" text-anchor="middle" fill="#2b2b2b">c<tspan baseline-shift="sub" font-size="10.9">i</tspan></text>
+<rect x="64" y="158" width="502" height="32" rx="8" fill="#eaf4fc" stroke="#7fb0d6" stroke-width="1.1"/>
+<text x="315" y="179" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" text-anchor="middle" fill="#2b2b2b" font-weight="normal">score MLPs:  shop head for offers / interchange,  main head otherwise</text>
+<polyline points="81.0,206 81.0,190" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="105.5,206 105.5,190" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="130.0,206 130.0,190" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="154.5,206 154.5,190" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="179.0,206 179.0,190" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="203.5,206 203.5,190" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="228.0,206 228.0,190" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="252.5,206 252.5,190" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="277.0,206 277.0,190" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="301.5,206 301.5,190" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="326.0,206 326.0,190" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="350.5,206 350.5,190" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="375.0,206 375.0,190" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="399.5,206 399.5,190" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="424.0,206 424.0,190" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="448.5,206 448.5,190" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="473.0,206 473.0,190" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="497.5,206 497.5,190" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="522.0,206 522.0,190" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="546.5,206 546.5,190" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="81.0,158 81.0,141" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<circle cx="81.0" cy="133" r="8" fill="#fff" stroke="#2b2b2b" stroke-width="1"/>
+<path d="M81.0,133 L81.0,125 A8,8 0 0 1 82.99,125.25 Z" fill="#4a4a4a" stroke="#2b2b2b" stroke-width="0.8"/>
+<polyline points="105.5,158 105.5,141" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<circle cx="105.5" cy="133" r="8" fill="#fff" stroke="#2b2b2b" stroke-width="1"/>
+<path d="M105.5,133 L105.5,125 A8,8 0 0 1 106.50,125.06 Z" fill="#4a4a4a" stroke="#2b2b2b" stroke-width="0.8"/>
+<polyline points="130.0,158 130.0,141" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<circle cx="130.0" cy="133" r="8" fill="#fff" stroke="#2b2b2b" stroke-width="1"/>
+<path d="M130.0,133 L130.0,125 A8,8 0 0 1 133.85,125.99 Z" fill="#4a4a4a" stroke="#2b2b2b" stroke-width="0.8"/>
+<polyline points="154.5,158 154.5,141" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<circle cx="154.5" cy="133" r="8" fill="#fff" stroke="#2b2b2b" stroke-width="1"/>
+<path d="M154.5,133 L154.5,125 A8,8 0 0 1 155.00,125.02 Z" fill="#4a4a4a" stroke="#2b2b2b" stroke-width="0.8"/>
+<polyline points="179.0,158 179.0,141" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<circle cx="179.0" cy="133" r="8" fill="#fff" stroke="#2b2b2b" stroke-width="1"/>
+<path d="M179.0,133 L179.0,125 A8,8 0 0 1 180.50,125.14 Z" fill="#4a4a4a" stroke="#2b2b2b" stroke-width="0.8"/>
+<polyline points="203.5,158 203.5,141" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<circle cx="203.5" cy="133" r="8" fill="#fff" stroke="#2b2b2b" stroke-width="1"/>
+<path d="M203.5,133 L203.5,125 A8,8 0 0 1 205.97,125.39 Z" fill="#4a4a4a" stroke="#2b2b2b" stroke-width="0.8"/>
+<polyline points="228.0,158 228.0,141" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<circle cx="228.0" cy="133" r="8" fill="#fff" stroke="#2b2b2b" stroke-width="1"/>
+<path d="M228.0,133 L228.0,125 A8,8 0 0 1 229.00,125.06 Z" fill="#4a4a4a" stroke="#2b2b2b" stroke-width="0.8"/>
+<polyline points="252.5,158 252.5,141" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<circle cx="252.5" cy="133" r="8" fill="#fff" stroke="#2b2b2b" stroke-width="1"/>
+<path d="M252.5,133 L252.5,125 A8,8 0 1 1 247.02,138.83 Z" fill="#4a4a4a" stroke="#2b2b2b" stroke-width="0.8"/>
+<polyline points="277.0,158 277.0,141" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<circle cx="277.0" cy="133" r="8" fill="#fff" stroke="#2b2b2b" stroke-width="1"/>
+<path d="M277.0,133 L277.0,125 A8,8 0 0 1 278.50,125.14 Z" fill="#4a4a4a" stroke="#2b2b2b" stroke-width="0.8"/>
+<polyline points="301.5,158 301.5,141" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<circle cx="301.5" cy="133" r="8" fill="#fff" stroke="#2b2b2b" stroke-width="1"/>
+<path d="M301.5,133 L301.5,125 A8,8 0 0 1 302.00,125.02 Z" fill="#4a4a4a" stroke="#2b2b2b" stroke-width="0.8"/>
+<polyline points="326.0,158 326.0,141" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<circle cx="326.0" cy="133" r="8" fill="#fff" stroke="#2b2b2b" stroke-width="1"/>
+<path d="M326.0,133 L326.0,125 A8,8 0 0 1 331.48,127.17 Z" fill="#4a4a4a" stroke="#2b2b2b" stroke-width="0.8"/>
+<polyline points="350.5,158 350.5,141" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<circle cx="350.5" cy="133" r="8" fill="#fff" stroke="#2b2b2b" stroke-width="1"/>
+<path d="M350.5,133 L350.5,125 A8,8 0 0 1 351.50,125.06 Z" fill="#4a4a4a" stroke="#2b2b2b" stroke-width="0.8"/>
+<polyline points="375.0,158 375.0,141" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<circle cx="375.0" cy="133" r="8" fill="#fff" stroke="#2b2b2b" stroke-width="1"/>
+<path d="M375.0,133 L375.0,125 A8,8 0 0 1 377.47,125.39 Z" fill="#4a4a4a" stroke="#2b2b2b" stroke-width="0.8"/>
+<polyline points="399.5,158 399.5,141" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<circle cx="399.5" cy="133" r="8" fill="#fff" stroke="#2b2b2b" stroke-width="1"/>
+<path d="M399.5,133 L399.5,125 A8,8 0 0 1 400.00,125.02 Z" fill="#4a4a4a" stroke="#2b2b2b" stroke-width="0.8"/>
+<polyline points="424.0,158 424.0,141" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<circle cx="424.0" cy="133" r="8" fill="#fff" stroke="#2b2b2b" stroke-width="1"/>
+<path d="M424.0,133 L424.0,125 A8,8 0 0 1 425.00,125.06 Z" fill="#4a4a4a" stroke="#2b2b2b" stroke-width="0.8"/>
+<polyline points="448.5,158 448.5,141" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<circle cx="448.5" cy="133" r="8" fill="#fff" stroke="#2b2b2b" stroke-width="1"/>
+<path d="M448.5,133 L448.5,125 A8,8 0 0 1 455.74,129.59 Z" fill="#4a4a4a" stroke="#2b2b2b" stroke-width="0.8"/>
+<polyline points="473.0,158 473.0,141" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<circle cx="473.0" cy="133" r="8" fill="#fff" stroke="#2b2b2b" stroke-width="1"/>
+<path d="M473.0,133 L473.0,125 A8,8 0 0 1 473.50,125.02 Z" fill="#4a4a4a" stroke="#2b2b2b" stroke-width="0.8"/>
+<polyline points="497.5,158 497.5,141" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<circle cx="497.5" cy="133" r="8" fill="#fff" stroke="#2b2b2b" stroke-width="1"/>
+<path d="M497.5,133 L497.5,125 A8,8 0 0 1 499.00,125.14 Z" fill="#4a4a4a" stroke="#2b2b2b" stroke-width="0.8"/>
+<polyline points="522.0,158 522.0,141" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<circle cx="522.0" cy="133" r="8" fill="#fff" stroke="#2b2b2b" stroke-width="1"/>
+<path d="M522.0,133 L522.0,125 A8,8 0 0 1 523.00,125.06 Z" fill="#4a4a4a" stroke="#2b2b2b" stroke-width="0.8"/>
+<polyline points="546.5,158 546.5,141" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<circle cx="546.5" cy="133" r="8" fill="#fff" stroke="#2b2b2b" stroke-width="1"/>
+<path d="M546.5,133 L546.5,125 A8,8 0 0 1 548.49,125.25 Z" fill="#4a4a4a" stroke="#2b2b2b" stroke-width="0.8"/>
+<circle cx="252.5" cy="133" r="11.5" fill="none" stroke="#e2574c" stroke-width="1.8"/>
+<text x="48" y="138" font-family="'Times New Roman', Times, serif" font-size="17" font-style="italic" text-anchor="middle" fill="#2b2b2b">π</text>
+<rect x="110" y="46" width="200" height="40" rx="8" fill="#f8cdd6" stroke="#2b2b2b" stroke-width="1.1"/>
+<text x="210" y="64" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" text-anchor="middle" fill="#2b2b2b" font-weight="normal">duration head</text>
+<text x="210" y="80" font-family="'Times New Roman', Times, serif" font-size="13" font-style="italic" text-anchor="middle" fill="#2b2b2b">π(Δt | s, e)</text>
+<rect x="372" y="46" width="170" height="40" rx="8" fill="#bfebc4" stroke="#2b2b2b" stroke-width="1.1"/>
+<text x="457" y="64" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" text-anchor="middle" fill="#2b2b2b" font-weight="normal">value head</text>
+<text x="457" y="80" font-family="'Times New Roman', Times, serif" font-size="13" font-style="italic" text-anchor="middle" fill="#2b2b2b">V(s)</text>
+<polyline points="252.5,121 252.5,104 210,104 210,88" fill="none" stroke="#2b2b2b" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah)"/>
+<text x="278.5" y="118" font-family="'Times New Roman', Times, serif" font-size="13" font-style="italic" text-anchor="start" fill="#2b2b2b">e ~ π(e | s)</text>
+<text x="188.5" y="101" font-family="'Times New Roman', Times, serif" font-size="12" font-style="italic" text-anchor="end" fill="#2b2b2b">[f<tspan baseline-shift="sub" font-size="8.2">e</tspan>, h<tspan baseline-shift="sub" font-size="8.2">g</tspan>]</text>
+<polyline points="451.0,305 586,305 586,66 544,66" fill="none" stroke="#2b2b2b" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah)"/>
+<text x="592" y="190" font-family="'Times New Roman', Times, serif" font-size="13" font-style="italic" text-anchor="start" fill="#2b2b2b">h<tspan baseline-shift="sub" font-size="8.8">g</tspan></text>
+<text x="315" y="32" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" text-anchor="middle" fill="#6b7280" font-weight="500">EditPolicy</text>
+<rect x="624" y="14" width="532" height="412" rx="0" fill="#fde4e7" stroke="#2b2b2b" stroke-width="1.4" stroke-dasharray="5 4"/>
+<rect x="624" y="426" width="532" height="430" rx="0" fill="#fff6d2" stroke="#2b2b2b" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="642" y="44" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#6b7280" font-weight="normal">chosen edit</text>
+<rect x="646" y="54" width="18" height="18" rx="0" fill="url(#g5)" stroke="#2b2b2b" stroke-width="1"/>
+<rect x="668" y="54" width="18" height="18" rx="0" fill="url(#g4)" stroke="#2b2b2b" stroke-width="1"/>
+<text x="655" y="90" font-family="'Times New Roman', Times, serif" font-size="13" font-style="italic" text-anchor="middle" fill="#2b2b2b">f<tspan baseline-shift="sub" font-size="8.8">e</tspan></text>
+<text x="677" y="90" font-family="'Times New Roman', Times, serif" font-size="13" font-style="italic" text-anchor="middle" fill="#2b2b2b">h<tspan baseline-shift="sub" font-size="8.8">g</tspan></text>
+<polyline points="694,63 722,63" fill="none" stroke="#2b2b2b" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah)"/>
+<rect x="724" y="48" width="64" height="30" rx="6" fill="#fff" stroke="#2b2b2b" stroke-width="1.1"/>
+<text x="756" y="68" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#2b2b2b" font-weight="normal">MLP</text>
+<polyline points="788,63 824,63" fill="none" stroke="#2b2b2b" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah)"/>
+<rect x="838" y="47.0" width="28" height="57.0" rx="0" fill="#f8cdd6" stroke="#2b2b2b" stroke-width="1"/>
+<text x="852" y="120" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10.5" text-anchor="middle" fill="#2b2b2b" font-weight="normal">0</text>
+<rect x="876" y="62.2" width="28" height="41.8" rx="0" fill="#f8cdd6" stroke="#2b2b2b" stroke-width="1"/>
+<text x="890" y="120" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10.5" text-anchor="middle" fill="#2b2b2b" font-weight="normal">≤1</text>
+<rect x="914" y="77.4" width="28" height="26.6" rx="0" fill="#f8cdd6" stroke="#2b2b2b" stroke-width="1"/>
+<text x="928" y="120" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10.5" text-anchor="middle" fill="#2b2b2b" font-weight="normal">≤2.5</text>
+<rect x="952" y="81.2" width="28" height="22.8" rx="0" fill="#f8cdd6" stroke="#2b2b2b" stroke-width="1"/>
+<text x="966" y="120" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10.5" text-anchor="middle" fill="#2b2b2b" font-weight="normal">≤5</text>
+<rect x="990" y="86.9" width="28" height="17.099999999999998" rx="0" fill="#f8cdd6" stroke="#2b2b2b" stroke-width="1"/>
+<text x="1004" y="120" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10.5" text-anchor="middle" fill="#2b2b2b" font-weight="normal">≤10</text>
+<rect x="1028" y="90.7" width="28" height="13.3" rx="0" fill="#f8cdd6" stroke="#2b2b2b" stroke-width="1"/>
+<text x="1042" y="120" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10.5" text-anchor="middle" fill="#2b2b2b" font-weight="normal">≤20</text>
+<rect x="1066" y="96.4" width="28" height="7.6000000000000005" rx="0" fill="#f8cdd6" stroke="#2b2b2b" stroke-width="1"/>
+<text x="1080" y="120" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10.5" text-anchor="middle" fill="#2b2b2b" font-weight="normal">≤40</text>
+<rect x="1104" y="100.2" width="28" height="3.8000000000000003" rx="0" fill="#f8cdd6" stroke="#2b2b2b" stroke-width="1"/>
+<text x="1118" y="120" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10.5" text-anchor="middle" fill="#2b2b2b" font-weight="normal">&gt;40</text>
+<polyline points="832,104 1142,104" fill="none" stroke="#2b2b2b" stroke-width="1" stroke-linejoin="round" stroke-linecap="butt"/>
+<text x="988" y="136" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10.5" text-anchor="middle" fill="#6b7280" font-weight="normal">seconds of game time to run after the edit</text>
+<text x="890.0" y="166" font-family="'Times New Roman', Times, serif" font-size="15" font-style="italic" text-anchor="middle" fill="#2b2b2b">log π(a | s) = log π(e | s) + log π(Δt | s, e)</text>
+<text x="890.0" y="184" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10.5" text-anchor="middle" fill="#6b7280" font-weight="normal">the action a is one (edit, duration) proposal; value reads only the global vector</text>
+<text x="890.0" y="206" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#2b2b2b" font-weight="500">(d) Duration and value heads</text>
+<polyline points="644,216 1136,216" fill="none" stroke="#d9a7b0" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="3 3"/>
+<polyline points="664,286 734,256 824,270 894,252" fill="none" stroke="#e2574c" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="734" cy="256" r="7.5" fill="#fff" stroke="#2b2b2b" stroke-width="1.6"/>
+<rect x="817.4" y="263.4" width="13.2" height="13.2" rx="0" fill="#fff" stroke="#2b2b2b" stroke-width="1.6"/>
+<polygon points="780,291.75 787.5,305.625 772.5,305.625" fill="#fff" stroke="#2b2b2b" stroke-width="1.6"/>
+<polyline points="734,256 780,300 824,270" fill="none" stroke="#e2574c" stroke-width="2" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="4 3"/>
+<text x="730" y="244" font-family="'Times New Roman', Times, serif" font-size="14" font-style="italic" text-anchor="middle" fill="#2b2b2b">a</text>
+<text x="830" y="256" font-family="'Times New Roman', Times, serif" font-size="14" font-style="italic" text-anchor="middle" fill="#2b2b2b">b</text>
+<text x="768" y="312" font-family="'Times New Roman', Times, serif" font-size="13" font-style="italic" text-anchor="end" fill="#2b2b2b">target</text>
+<text x="900" y="250" font-family="'Times New Roman', Times, serif" font-size="15" font-style="italic" text-anchor="start" fill="#2b2b2b">ℓ</text>
+<text x="780" y="346" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#6b7280" font-weight="normal">example: insert target between a and b on line ℓ</text>
+<rect x="914" y="236" width="150" height="17" rx="0" fill="url(#g21)" stroke="#2b2b2b" stroke-width="1"/>
+<text x="989" y="249" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#2b2b2b" font-weight="normal">kind + offer</text>
+<rect x="914" y="257" width="150" height="17" rx="0" fill="url(#g1)" stroke="#2b2b2b" stroke-width="1"/>
+<text x="989" y="270" font-family="'Times New Roman', Times, serif" font-size="11" text-anchor="middle" fill="#2b2b2b" font-weight="normal">h<tspan baseline-shift='sub' font-size='9'>ℓ</tspan></text>
+<rect x="914" y="278" width="150" height="17" rx="0" fill="url(#g0)" stroke="#2b2b2b" stroke-width="1"/>
+<text x="989" y="291" font-family="'Times New Roman', Times, serif" font-size="11" text-anchor="middle" fill="#2b2b2b" font-weight="normal">h<tspan baseline-shift='sub' font-size='9'>a</tspan></text>
+<rect x="914" y="299" width="150" height="17" rx="0" fill="url(#g0)" stroke="#2b2b2b" stroke-width="1"/>
+<text x="989" y="312" font-family="'Times New Roman', Times, serif" font-size="11" text-anchor="middle" fill="#2b2b2b" font-weight="normal">h<tspan baseline-shift='sub' font-size='9'>b</tspan></text>
+<rect x="914" y="320" width="150" height="17" rx="0" fill="url(#g0)" stroke="#2b2b2b" stroke-width="1"/>
+<text x="989" y="333" font-family="'Times New Roman', Times, serif" font-size="11" text-anchor="middle" fill="#2b2b2b" font-weight="normal">h<tspan baseline-shift='sub' font-size='9'>target</tspan></text>
+<rect x="914" y="341" width="150" height="17" rx="0" fill="url(#g4)" stroke="#2b2b2b" stroke-width="1"/>
+<text x="989" y="354" font-family="'Times New Roman', Times, serif" font-size="11" text-anchor="middle" fill="#2b2b2b" font-weight="normal">h<tspan baseline-shift='sub' font-size='9'>g</tspan></text>
+<rect x="914" y="362" width="150" height="17" rx="0" fill="#fff" stroke="#2b2b2b" stroke-width="1"/>
+<text x="989" y="375" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#2b2b2b" font-weight="normal">dist ×4</text>
+<text x="989" y="230" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10.5" text-anchor="middle" fill="#6b7280" font-weight="normal">6H + 4 features</text>
+<path d="M864,259 C924,259 854,265 912,265" fill="none" stroke="#888" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M740,258 C800,258 854,286 912,286" fill="none" stroke="#888" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M830,272 C890,272 854,307 912,307" fill="none" stroke="#888" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M786,302 C846,302 854,328 912,328" fill="none" stroke="#888" stroke-width="0.9" marker-end="url(#ah)"/>
+<polyline points="1064,309 1086,309" fill="none" stroke="#2b2b2b" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah)"/>
+<rect x="1088" y="290" width="50" height="38" rx="6" fill="#fff" stroke="#2b2b2b" stroke-width="1.1"/>
+<text x="1113" y="314" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#2b2b2b" font-weight="normal">MLP</text>
+<text x="1113" y="350" font-family="'Times New Roman', Times, serif" font-size="14" font-style="italic" text-anchor="middle" fill="#2b2b2b">z<tspan baseline-shift="sub" font-size="9.5">i</tspan></text>
+<polyline points="1113,328 1113,336" fill="none" stroke="#2b2b2b" stroke-width="1" stroke-linejoin="round" stroke-linecap="butt"/>
+<text x="774" y="372" font-family="'Times New Roman', Times, serif" font-size="14" font-style="italic" text-anchor="middle" fill="#2b2b2b">π(e<tspan baseline-shift="sub" font-size="9.5">i</tspan> | s) = exp z<tspan baseline-shift="sub" font-size="9.5">i</tspan> / Σ<tspan baseline-shift="sub" font-size="9.5">j∈C(s)</tspan> exp z<tspan baseline-shift="sub" font-size="9.5">j</tspan></text>
+<text x="774" y="390" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10.5" text-anchor="middle" fill="#6b7280" font-weight="normal">softmax over this state's valid candidates only</text>
+<text x="890.0" y="414" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#2b2b2b" font-weight="500">(c) Candidate scoring</text>
+<rect x="685" y="502" width="18" height="18" rx="0" fill="url(#g0)" stroke="#2b2b2b" stroke-width="1"/>
+<rect x="640" y="486" width="16" height="16" rx="0" fill="#d3daf6" stroke="#2b2b2b" stroke-width="1"/>
+<polyline points="648,496 682.5,500" fill="none" stroke="#2b2b2b" stroke-width="1" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah)"/>
+<rect x="686" y="458" width="16" height="16" rx="0" fill="#d3daf6" stroke="#2b2b2b" stroke-width="1"/>
+<polyline points="694,468 694.0,500" fill="none" stroke="#2b2b2b" stroke-width="1" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah)"/>
+<rect x="730" y="490" width="16" height="16" rx="0" fill="#d3daf6" stroke="#2b2b2b" stroke-width="1"/>
+<polyline points="738,500 705.0,500" fill="none" stroke="#2b2b2b" stroke-width="1" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah)"/>
+<text x="694" y="542" font-family="'Times New Roman', Times, serif" font-size="12" font-style="italic" text-anchor="middle" fill="#2b2b2b">m<tspan baseline-shift="sub" font-size="8.2">ij</tspan> = MLP[h<tspan baseline-shift="sub" font-size="8.2">i</tspan>, h<tspan baseline-shift="sub" font-size="8.2">j</tspan>, e<tspan baseline-shift="sub" font-size="8.2">ij</tspan>]</text>
+<rect x="810" y="502" width="18" height="18" rx="0" fill="url(#g0)" stroke="#2b2b2b" stroke-width="1"/>
+<rect x="777" y="466" width="16" height="16" rx="0" fill="#f6c3bf" stroke="#2b2b2b" stroke-width="1"/>
+<polyline points="785,482 810.5,500" fill="none" stroke="#2b2b2b" stroke-width="1" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah)"/>
+<rect x="845" y="466" width="16" height="16" rx="0" fill="#c2d9f0" stroke="#2b2b2b" stroke-width="1"/>
+<polyline points="853,482 827.5,500" fill="none" stroke="#2b2b2b" stroke-width="1" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah)"/>
+<text x="819" y="542" font-family="'Times New Roman', Times, serif" font-size="12" font-style="italic" text-anchor="middle" fill="#2b2b2b">mean over lines</text>
+<rect x="935" y="502" width="18" height="18" rx="0" fill="url(#g1)" stroke="#2b2b2b" stroke-width="1"/>
+<rect x="896" y="466" width="16" height="16" rx="0" fill="#d3daf6" stroke="#2b2b2b" stroke-width="1"/>
+<polyline points="904,482 934.0,500" fill="none" stroke="#2b2b2b" stroke-width="1" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah)"/>
+<rect x="936" y="466" width="16" height="16" rx="0" fill="#d3daf6" stroke="#2b2b2b" stroke-width="1"/>
+<polyline points="944,482 944.0,500" fill="none" stroke="#2b2b2b" stroke-width="1" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah)"/>
+<rect x="976" y="466" width="16" height="16" rx="0" fill="#d3daf6" stroke="#2b2b2b" stroke-width="1"/>
+<polyline points="984,482 954.0,500" fill="none" stroke="#2b2b2b" stroke-width="1" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah)"/>
+<text x="944" y="542" font-family="'Times New Roman', Times, serif" font-size="12" font-style="italic" text-anchor="middle" fill="#2b2b2b">mean over stations</text>
+<rect x="1065" y="502" width="18" height="18" rx="0" fill="url(#g4)" stroke="#2b2b2b" stroke-width="1"/>
+<rect x="1022" y="466" width="12" height="12" rx="0" fill="#d3daf6" stroke="#2b2b2b" stroke-width="0.8"/>
+<rect x="1035" y="466" width="12" height="12" rx="0" fill="#d3daf6" stroke="#2b2b2b" stroke-width="0.8"/>
+<rect x="1048" y="466" width="12" height="12" rx="0" fill="#d3daf6" stroke="#2b2b2b" stroke-width="0.8"/>
+<rect x="1061" y="466" width="12" height="12" rx="0" fill="#d3daf6" stroke="#2b2b2b" stroke-width="0.8"/>
+<rect x="1086" y="466" width="12" height="12" rx="0" fill="#f6c3bf" stroke="#2b2b2b" stroke-width="0.8"/>
+<rect x="1099" y="466" width="12" height="12" rx="0" fill="#c2d9f0" stroke="#2b2b2b" stroke-width="0.8"/>
+<rect x="1112" y="466" width="12" height="12" rx="0" fill="#f6e0a8" stroke="#2b2b2b" stroke-width="0.8"/>
+<polyline points="1046,480 1068,500" fill="none" stroke="#2b2b2b" stroke-width="1" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah)"/>
+<polyline points="1104,480 1080,500" fill="none" stroke="#2b2b2b" stroke-width="1" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah)"/>
+<text x="1074" y="542" font-family="'Times New Roman', Times, serif" font-size="12" font-style="italic" text-anchor="middle" fill="#2b2b2b">pool, pool</text>
+<text x="694" y="562" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#6b7280" font-weight="normal">edge messages</text>
+<text x="819" y="562" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#6b7280" font-weight="normal">lines → station</text>
+<text x="944" y="562" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#6b7280" font-weight="normal">stations → line</text>
+<text x="1074" y="562" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#6b7280" font-weight="normal">all → global</text>
+<polyline points="744,511 773,511" fill="none" stroke="#999" stroke-width="1" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah)"/>
+<polyline points="869,511 898,511" fill="none" stroke="#999" stroke-width="1" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah)"/>
+<polyline points="994,511 1028,511" fill="none" stroke="#999" stroke-width="1" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah)"/>
+<text x="890.0" y="592" font-family="'Times New Roman', Times, serif" font-size="14" font-style="italic" text-anchor="middle" fill="#2b2b2b">h ← LayerNorm( h + MLP[ h, aggregated messages, h<tspan baseline-shift="sub" font-size="9.5">g</tspan> ] )</text>
+<text x="890.0" y="610" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10.5" text-anchor="middle" fill="#6b7280" font-weight="normal">each update is residual; stations, then lines, then the global vector</text>
+<text x="890.0" y="634" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#2b2b2b" font-weight="500">(b) GraphLayer</text>
+<polyline points="644,646 1136,646" fill="none" stroke="#d8c27a" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="3 3"/>
+<polyline points="684,738 794,758" fill="none" stroke="#9aa1a9" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="4 3"/>
+<polyline points="734,688 849,708" fill="none" stroke="#9aa1a9" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="4 3"/>
+<polyline points="794,758 834,796" fill="none" stroke="#9aa1a9" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="4 3"/>
+<polyline points="849,708 954,723" fill="none" stroke="#9aa1a9" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="4 3"/>
+<polyline points="904,778 834,796" fill="none" stroke="#9aa1a9" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="4 3"/>
+<polyline points="794,758 849,708" fill="none" stroke="#9aa1a9" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="4 3"/>
+<polyline points="684,738 734,688" fill="none" stroke="#9aa1a9" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="4 3"/>
+<polyline points="904,778 954,723" fill="none" stroke="#9aa1a9" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="4 3"/>
+<polyline points="684,738 734,688 849,708 954,723" fill="none" stroke="#e2574c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="684,738 794,758 904,778" fill="none" stroke="#3b82c4" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="684" cy="738" r="7.5" fill="#fff" stroke="#2b2b2b" stroke-width="1.6"/>
+<polygon points="734,679.75 741.5,693.625 726.5,693.625" fill="#fff" stroke="#2b2b2b" stroke-width="1.6"/>
+<rect x="787.4" y="751.4" width="13.2" height="13.2" rx="0" fill="#fff" stroke="#2b2b2b" stroke-width="1.6"/>
+<circle cx="849" cy="708" r="7.5" fill="#fff" stroke="#2b2b2b" stroke-width="1.6"/>
+<polygon points="904,769.75 911.5,783.625 896.5,783.625" fill="#fff" stroke="#2b2b2b" stroke-width="1.6"/>
+<rect x="947.4" y="716.4" width="13.2" height="13.2" rx="0" fill="#fff" stroke="#2b2b2b" stroke-width="1.6"/>
+<circle cx="834" cy="796" r="7.5" fill="#fff" stroke="#2b2b2b" stroke-width="1.6"/>
+<text x="848" y="801" font-family="'Times New Roman', Times, serif" font-size="12" font-style="italic" text-anchor="start" fill="#2b2b2b">new</text>
+<polyline points="684,738 1044,707" fill="none" stroke="#e2574c" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="butt" opacity="0.55"/>
+<polyline points="734,688 1044,707" fill="none" stroke="#e2574c" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="butt" opacity="0.55"/>
+<polyline points="849,708 1044,707" fill="none" stroke="#e2574c" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="butt" opacity="0.55"/>
+<polyline points="954,723 1044,707" fill="none" stroke="#e2574c" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="butt" opacity="0.55"/>
+<rect x="1044" y="698" width="18" height="18" rx="0" fill="#f6c3bf" stroke="#2b2b2b" stroke-width="1"/>
+<polyline points="684,738 1044,763" fill="none" stroke="#3b82c4" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="butt" opacity="0.55"/>
+<polyline points="794,758 1044,763" fill="none" stroke="#3b82c4" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="butt" opacity="0.55"/>
+<polyline points="904,778 1044,763" fill="none" stroke="#3b82c4" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="butt" opacity="0.55"/>
+<rect x="1044" y="754" width="18" height="18" rx="0" fill="#c2d9f0" stroke="#2b2b2b" stroke-width="1"/>
+<text x="1070" y="712" font-family="'Times New Roman', Times, serif" font-size="12" font-style="italic" text-anchor="start" fill="#2b2b2b">line nodes</text>
+<rect x="1044" y="786" width="18" height="18" rx="0" fill="#e4e6e9" stroke="#2b2b2b" stroke-width="1"/>
+<text x="1070" y="800" font-family="'Times New Roman', Times, serif" font-size="12" font-style="italic" text-anchor="start" fill="#2b2b2b">global g</text>
+<polyline points="660,818 686,818" fill="none" stroke="#e2574c" stroke-width="4" stroke-linejoin="round" stroke-linecap="butt"/>
+<text x="692" y="822" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10.5" text-anchor="start" fill="#2b2b2b" font-weight="normal">line edge (both ways)</text>
+<polyline points="830,818 856,818" fill="none" stroke="#9aa1a9" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="4 3"/>
+<text x="862" y="822" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10.5" text-anchor="start" fill="#2b2b2b" font-weight="normal">6 nearest stations</text>
+<text x="890.0" y="846" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#2b2b2b" font-weight="500">(a) Graph build</text></svg>

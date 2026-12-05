@@ -118,6 +118,9 @@ body {
 
 .content > main:not(.home) {
   animation-delay: 60ms;
+  /* Drop the transform once the fade-in ends: a kept transform turns position: fixed inside main
+     (the essay contents list) into position: absolute, so it scrolled away. */
+  animation-fill-mode: backwards;
 }
 
 .content > .social {
@@ -490,6 +493,231 @@ hr {
 
 .archive .post-list {
   margin-top: 0.75rem;
+}
+
+/* Disclosure: a quiet expandable section inside prose. */
+.disclosure {
+  margin: 1.5rem 0;
+  border-top: 1px solid var(--border);
+  padding-top: 0.75rem;
+}
+
+.disclosure summary {
+  cursor: pointer;
+  color: var(--muted);
+  list-style: none;
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.disclosure summary:hover {
+  color: var(--text);
+}
+
+.disclosure summary::-webkit-details-marker {
+  display: none;
+}
+
+.disclosure summary::before {
+  content: "+";
+  display: inline-block;
+  width: 1ch;
+  font-family: var(--mono, ui-monospace, monospace);
+}
+
+.disclosure[open] summary::before {
+  content: "–";
+}
+
+.disclosure > :not(summary) {
+  margin-top: 0.75rem;
+}
+
+.formula {
+  background: #fafbfc;
+  border: 1px solid #dedede;
+  border-radius: 6px;
+  margin: 0.75rem 0 1.5rem;
+  padding: 1.15rem 1.25rem 1rem;
+  text-align: center;
+}
+
+html[data-theme='dark'] .formula {
+  background: #1c1b19;
+  border-color: var(--border);
+}
+
+.formula.plain,
+html[data-theme='dark'] .formula.plain {
+  background: none;
+  border: none;
+  padding: 0.25rem 0 0.5rem;
+}
+
+.formula .katex-display {
+  margin: 0.15rem 0;
+}
+
+.formula.plain .katex-display {
+  margin: 0;
+}
+
+.formula p {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+.formula .sym {
+  font-style: italic;
+}
+
+.formula .eq {
+  display: inline-grid;
+  grid-template-columns: auto auto auto;
+  column-gap: 0.7em;
+  row-gap: 0.95rem;
+  font-family: KaTeX_Math, KaTeX_Main, "Times New Roman", serif;
+  font-size: 1.35rem;
+  font-style: italic;
+  font-weight: normal;
+  line-height: 1.45;
+  text-align: left;
+}
+
+.formula .eq span:nth-child(3n + 1) {
+  text-align: right;
+}
+
+.formula .eq span:nth-child(3n + 2) {
+  text-align: center;
+}
+
+.formula .eq .op {
+  font-family: KaTeX_Main, "Times New Roman", serif;
+  font-style: normal;
+  font-weight: normal;
+}
+
+.formula figcaption {
+  margin: 1.15rem 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* Highlighted expandable box, as on djdumpling's posts. */
+.highlight {
+  background: #fafbfc;
+  border: 1px solid #dedede;
+  border-left: 4px solid var(--text);
+  border-radius: 6px;
+  margin: 0.75rem 0 1.5rem;
+  padding: 0.75rem 1rem;
+}
+
+html[data-theme='dark'] .highlight {
+  background: #1c1b19;
+  border-color: var(--border);
+  border-left-color: var(--text);
+}
+
+.highlight > summary {
+  cursor: pointer;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.highlight[open] > summary {
+  border-bottom: 1px solid #dedede;
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.75rem;
+}
+
+html[data-theme='dark'] .highlight[open] > summary {
+  border-bottom-color: var(--border);
+}
+
+.highlight > :last-child {
+  margin-bottom: 0;
+}
+
+.highlight > ul,
+.highlight > ol {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.prompt-file + .prompt-file {
+  margin-top: 1.15rem;
+  padding-top: 1rem;
+  border-top: 1px solid #dedede;
+}
+
+html[data-theme='dark'] .prompt-file + .prompt-file {
+  border-top-color: var(--border);
+}
+
+.prompt-file .src {
+  margin: 0 0 0.45rem;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.prompt-file > p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.prompt-doc h3 {
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 1.15rem 0 0.35rem;
+}
+
+.prompt-doc h3:first-child {
+  margin-top: 0.15rem;
+}
+
+.prompt-doc h4 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 0.95rem 0 0.3rem;
+}
+
+.prompt-doc p {
+  margin: 0.4rem 0 0.6rem;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.prompt-doc ul,
+.prompt-doc ol {
+  margin: 0.2rem 0 0.75rem;
+  padding-left: 1.2rem;
+}
+
+.prompt-doc li {
+  margin: 0.22rem 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.prompt-doc code {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 0.84em;
+  background: rgba(0, 0, 0, 0.05);
+  padding: 0.05em 0.28em;
+  border-radius: 3px;
+}
+
+html[data-theme='dark'] .prompt-doc code {
+  background: rgba(255, 255, 255, 0.08);
 }
 
 /* Reading */
@@ -1280,9 +1508,81 @@ button.stat-label {
 }
 
 /* Essay content */
-article img {
+p.muted:has(+ .repo) {
+  margin-bottom: 0;
+}
+
+.repo {
+  margin: 0.55rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1;
+}
+
+.repo a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.repo a:hover,
+.repo a:focus-visible {
+  color: var(--text);
+}
+
+.repo svg {
+  display: block;
+}
+
+article :not(pre) > code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.86em;
+  color: #c7254e;
+  background: #f9f2f4;
+  padding: 0.12em 0.35em;
+  border-radius: 3px;
+}
+
+html[data-theme='dark'] article :not(pre) > code {
+  color: #f3a4b5;
+  background: rgba(199, 37, 78, 0.18);
+}
+
+article img,
+article video {
   display: block;
   max-width: 100%;
+  height: auto;
+}
+
+ol.refs {
+  list-style: none;
+  counter-reset: ref;
+  margin: 0.4rem 0 2rem;
+  padding: 0;
+}
+
+ol.refs li {
+  counter-increment: ref;
+  position: relative;
+  padding: 0.85rem 0 0.85rem 2.1rem;
+  border-bottom: 1px solid var(--border);
+  line-height: 1.45;
+}
+
+ol.refs li:first-child {
+  border-top: 1px solid var(--border);
+}
+
+ol.refs li::before {
+  content: counter(ref);
+  position: absolute;
+  left: 0;
+  top: 0.85rem;
+  width: 1.5rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
 }
 
 article figure {
@@ -1294,6 +1594,15 @@ article figure img {
   border-radius: 2px;
 }
 
+/* A figure drawn twice, once per theme; only the current theme's copy shows. */
+figure.themed .theme-dark,
+html[data-theme='dark'] figure.themed .theme-light {
+  display: none;
+}
+html[data-theme='dark'] figure.themed .theme-dark {
+  display: block;
+}
+
 article figcaption {
   margin-top: 0.55rem;
   color: var(--muted);
@@ -1303,6 +1612,116 @@ article figcaption {
 
 article figcaption a {
   color: inherit;
+}
+
+.score-hist {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.score-hist .grid {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.score-hist .baseline {
+  stroke: var(--muted);
+  stroke-width: 1;
+  opacity: 0.55;
+}
+
+.score-hist .tick,
+.score-hist .axis-title {
+  fill: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.score-hist .hit {
+  fill: transparent;
+}
+
+.score-hist .bin {
+  cursor: default;
+}
+
+.score-hist .bin.hot .bar {
+  opacity: 0.82;
+}
+
+.score-hist .bar {
+  fill: #e23b2b;
+}
+
+.score-hist .mean,
+.score-hist .mean-label,
+.score-hist .tick,
+.score-hist .axis-title {
+  pointer-events: none;
+}
+
+.hist-tip {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 10;
+  pointer-events: none;
+  white-space: pre-line;
+  background: var(--text);
+  color: var(--bg);
+  font-size: 0.8rem;
+  line-height: 1.4;
+  padding: 0.45rem 0.65rem;
+  border-radius: 6px;
+  max-width: 20rem;
+}
+
+.score-hist .mean {
+  stroke: var(--text);
+  stroke-width: 1.25;
+  stroke-dasharray: 3 3;
+}
+
+.score-hist .mean-label {
+  fill: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.table-scroll {
+  margin: 1.75rem 0 2rem;
+}
+
+article table.clean {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+
+article table.clean th,
+article table.clean td {
+  padding: 0.55rem 0.4rem;
+  border: 1px solid var(--border);
+  text-align: left;
+  vertical-align: bottom;
+  font-weight: 400;
+}
+
+article table.clean td {
+  white-space: nowrap;
+}
+
+article table.clean th {
+  background: #f4f4f4;
+  font-weight: 600;
+}
+
+html[data-theme='dark'] article table.clean th {
+  background: #1e1d1b;
 }
 
 article blockquote {

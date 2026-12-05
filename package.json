@@ -14,7 +14,8 @@
     "recolor:covers": "node scripts/recolor-covers.mjs"
   },
   "dependencies": {
-    "astro": "^5.0.0"
+    "astro": "^5.0.0",
+    "katex": "^0.19.1"
   },
   "devDependencies": {
     "csv-parse": "^7.0.1",

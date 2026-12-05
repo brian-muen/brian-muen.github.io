@@ -1,0 +1,259 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 880" width="1180" height="880"><defs><marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2b2b2b"/></marker></defs><rect width="1180" height="880" fill="#ffffff"/><rect x="30" y="14" width="520" height="852" rx="10" fill="#f6f8f9" stroke="none" stroke-width="1.1"/>
+<g transform="translate(0,44)">
+<rect x="110" y="700" width="360" height="74" rx="6" fill="#fff" stroke="#c9ced4" stroke-width="1.1"/>
+<polyline points="140,748 188,724 286,728 382,730" fill="none" stroke="#e2574c" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="140,748 236,754 334,756" fill="none" stroke="#3b82c4" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="140" cy="748" r="7.5" fill="#fff" stroke="#2b2b2b" stroke-width="1.6"/>
+<polygon points="188,715.75 195.5,729.625 180.5,729.625" fill="#fff" stroke="#2b2b2b" stroke-width="1.6"/>
+<rect x="229.4" y="747.4" width="13.2" height="13.2" rx="0" fill="#fff" stroke="#2b2b2b" stroke-width="1.6"/>
+<circle cx="286" cy="728" r="7.5" fill="#fff" stroke="#2b2b2b" stroke-width="1.6"/>
+<polygon points="334,747.75 341.5,761.625 326.5,761.625" fill="#fff" stroke="#2b2b2b" stroke-width="1.6"/>
+<rect x="375.4" y="723.4" width="13.2" height="13.2" rx="0" fill="#fff" stroke="#2b2b2b" stroke-width="1.6"/>
+<text x="420" y="735" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#2b2b2b" font-weight="normal">game</text>
+<text x="420" y="752" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10.5" text-anchor="middle" fill="#6b7280" font-weight="normal">mm-current-13</text>
+<polygon points="60,694 520,694 440,648 140,648" fill="#fae9a6" stroke="#2b2b2b" stroke-width="1.1"/>
+<text x="290" y="670" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" text-anchor="middle" fill="#2b2b2b" font-weight="normal">MCP game server</text>
+<text x="290" y="686" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10.5" text-anchor="middle" fill="#6b7280" font-weight="normal">rules briefing in its instructions · state returned as text</text>
+<rect x="118" y="612" width="80" height="24" rx="12" fill="#fff6d2" stroke="#2b2b2b" stroke-width="1"/>
+<text x="158.0" y="628.5" font-family="Menlo, monospace" font-size="12" text-anchor="middle" fill="#2b2b2b" font-weight="normal">observe</text>
+<polyline points="158,636 158,648" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="158,600 158,612" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="206" y="612" width="80" height="24" rx="12" fill="#fff6d2" stroke="#2b2b2b" stroke-width="1"/>
+<text x="246.0" y="628.5" font-family="Menlo, monospace" font-size="12" text-anchor="middle" fill="#2b2b2b" font-weight="normal">act</text>
+<polyline points="246,636 246,648" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="246,600 246,612" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="294" y="612" width="80" height="24" rx="12" fill="#fff6d2" stroke="#2b2b2b" stroke-width="1"/>
+<text x="334.0" y="628.5" font-family="Menlo, monospace" font-size="12" text-anchor="middle" fill="#2b2b2b" font-weight="normal">advance</text>
+<polyline points="334,636 334,648" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="334,600 334,612" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="382" y="612" width="80" height="24" rx="12" fill="#fff6d2" stroke="#2b2b2b" stroke-width="1"/>
+<text x="422.0" y="628.5" font-family="Menlo, monospace" font-size="12" text-anchor="middle" fill="#2b2b2b" font-weight="normal">finish</text>
+<polyline points="422,636 422,648" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="422,600 422,612" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<text x="290" y="606" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="1" text-anchor="middle" fill="#2b2b2b" font-weight="normal"></text>
+<rect x="80" y="312" width="452" height="272" rx="16" fill="#fde4e7" stroke="#c98d99" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text x="524" y="324" font-family="Menlo, monospace" font-size="9" text-anchor="end" fill="#a0606e" font-weight="normal">s0-zero-shot</text>
+<rect x="72" y="320" width="452" height="272" rx="16" fill="#fde4e7" stroke="#c98d99" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text x="516" y="332" font-family="Menlo, monospace" font-size="9" text-anchor="end" fill="#a0606e" font-weight="normal">r1-a</text>
+<rect x="64" y="328" width="452" height="272" rx="16" fill="#f8cdd6" stroke="#2b2b2b" stroke-width="1.1"/>
+<text x="290" y="350" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" text-anchor="middle" fill="#2b2b2b" font-weight="normal">Harness slot  (swap in any candidate)</text>
+<rect x="84" y="362" width="300" height="222" rx="10" fill="#fde4e7" stroke="#c98d99" stroke-width="1.1"/>
+<text x="234" y="382" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" text-anchor="middle" fill="#2b2b2b" font-weight="normal">extension code  (here: r3-b autopilot)</text>
+<rect x="96" y="400" width="276" height="30" rx="6" fill="#fff" stroke="#c98d99" stroke-width="0.9"/>
+<text x="104" y="413" font-family="Menlo, monospace" font-size="11" text-anchor="start" fill="#2b2b2b" font-weight="bold">step(s)</text>
+<text x="104" y="425" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="9.5" text-anchor="start" fill="#6b7280" font-weight="normal">run time in 5 s chunks; housekeeping between chunks</text>
+<rect x="96" y="436" width="276" height="30" rx="6" fill="#fff" stroke="#c98d99" stroke-width="0.9"/>
+<text x="104" y="449" font-family="Menlo, monospace" font-size="11" text-anchor="start" fill="#2b2b2b" font-weight="bold">send_train</text>
+<text x="104" y="461" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="9.5" text-anchor="start" fill="#6b7280" font-weight="normal">aimed rescue drop chosen by the player</text>
+<rect x="96" y="472" width="276" height="30" rx="6" fill="#fff" stroke="#c98d99" stroke-width="0.9"/>
+<text x="104" y="485" font-family="Menlo, monospace" font-size="11" text-anchor="start" fill="#2b2b2b" font-weight="bold">before a call</text>
+<text x="104" y="497" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="9.5" text-anchor="start" fill="#6b7280" font-weight="normal">blocks advance; fleet guard on player acts</text>
+<rect x="96" y="508" width="276" height="30" rx="6" fill="#fff" stroke="#c98d99" stroke-width="0.9"/>
+<text x="104" y="521" font-family="Menlo, monospace" font-size="11" text-anchor="start" fill="#2b2b2b" font-weight="bold">after a call</text>
+<text x="104" y="533" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="9.5" text-anchor="start" fill="#6b7280" font-weight="normal">appends a digest: lines, free slots, timers</text>
+<rect x="96" y="544" width="276" height="30" rx="6" fill="#fff" stroke="#c98d99" stroke-width="0.9"/>
+<text x="104" y="557" font-family="Menlo, monospace" font-size="11" text-anchor="start" fill="#2b2b2b" font-weight="bold">game call</text>
+<text x="104" y="569" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="9.5" text-anchor="start" fill="#6b7280" font-weight="normal">the only path to the game (observe/act/advance)</text>
+<rect x="396" y="362" width="106" height="100" rx="10" fill="#fff" stroke="#c98d99" stroke-width="1.1"/>
+<text x="449" y="384" font-family="Menlo, monospace" font-size="12" text-anchor="middle" fill="#2b2b2b" font-weight="normal">prompt.md</text>
+<text x="449" y="402" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#6b7280" font-weight="normal">first message:</text>
+<text x="449" y="416" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#6b7280" font-weight="normal">plan, then</text>
+<text x="449" y="430" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#6b7280" font-weight="normal">step; handle</text>
+<text x="449" y="444" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#6b7280" font-weight="normal">each stop</text>
+<rect x="396" y="474" width="106" height="110" rx="10" fill="#fff" stroke="#c98d99" stroke-width="1.1"/>
+<text x="449" y="496" font-family="Menlo, monospace" font-size="12" text-anchor="middle" fill="#2b2b2b" font-weight="normal">tools.txt</text>
+<text x="449" y="514" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#6b7280" font-weight="normal">tools the</text>
+<text x="449" y="528" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#6b7280" font-weight="normal">extensions add:</text>
+<text x="449" y="542" font-family="Menlo, monospace" font-size="10" text-anchor="middle" fill="#6b7280" font-weight="normal">step</text>
+<text x="449" y="556" font-family="Menlo, monospace" font-size="10" text-anchor="middle" fill="#6b7280" font-weight="normal">send_train</text>
+<rect x="70" y="286" width="72" height="24" rx="12" fill="#eaf4fc" stroke="#2b2b2b" stroke-width="1"/>
+<text x="106.0" y="302.5" font-family="Menlo, monospace" font-size="12" text-anchor="middle" fill="#2b2b2b" font-weight="normal">observe</text>
+<polyline points="106.0,310 106.0,328" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="106.0,272 106.0,286" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="150" y="286" width="46" height="24" rx="12" fill="#eaf4fc" stroke="#2b2b2b" stroke-width="1"/>
+<text x="173.0" y="302.5" font-family="Menlo, monospace" font-size="12" text-anchor="middle" fill="#2b2b2b" font-weight="normal">act</text>
+<polyline points="173.0,310 173.0,328" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="173.0,272 173.0,286" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="204" y="286" width="52" height="24" rx="12" fill="#eaf4fc" stroke="#2b2b2b" stroke-width="1"/>
+<text x="230.0" y="302.5" font-family="Menlo, monospace" font-size="12" text-anchor="middle" fill="#2b2b2b" font-weight="normal">step</text>
+<polyline points="230.0,310 230.0,328" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="230.0,272 230.0,286" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="264" y="286" width="94" height="24" rx="12" fill="#eaf4fc" stroke="#2b2b2b" stroke-width="1"/>
+<text x="311.0" y="302.5" font-family="Menlo, monospace" font-size="12" text-anchor="middle" fill="#2b2b2b" font-weight="normal">send_train</text>
+<polyline points="311.0,310 311.0,328" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="311.0,272 311.0,286" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="366" y="286" width="62" height="24" rx="12" fill="#eaf4fc" stroke="#2b2b2b" stroke-width="1"/>
+<text x="397.0" y="302.5" font-family="Menlo, monospace" font-size="12" text-anchor="middle" fill="#2b2b2b" font-weight="normal">finish</text>
+<polyline points="397.0,310 397.0,328" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="397.0,272 397.0,286" fill="none" stroke="#2b2b2b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="436" y="286" width="74" height="24" rx="12" fill="#fff" stroke="#2b2b2b" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="473.0" y="302.5" font-family="Menlo, monospace" font-size="12" text-anchor="middle" fill="#2b2b2b" font-weight="normal">advance</text>
+<polyline points="442,298 504,298" fill="none" stroke="#e2574c" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="64" y="80" width="452" height="192" rx="16" fill="#a6d3f4" stroke="#7fb0d6" stroke-width="1.1"/>
+<text x="290" y="104" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" text-anchor="middle" fill="#2b2b2b" font-weight="normal">Player model</text>
+<text x="290" y="122" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#38546b" font-weight="normal">small LLM, low thinking · one continuous conversation</text>
+<rect x="86" y="160" width="26" height="26" rx="0" fill="#d3daf6" stroke="#2b2b2b" stroke-width="1"/>
+<text x="99" y="177" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="8.5" text-anchor="middle" fill="#2b2b2b" font-weight="normal">obs</text>
+<rect x="121" y="160" width="26" height="26" rx="0" fill="#d3daf6" stroke="#2b2b2b" stroke-width="1"/>
+<text x="134" y="177" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="8.5" text-anchor="middle" fill="#2b2b2b" font-weight="normal">act</text>
+<rect x="156" y="160" width="26" height="26" rx="0" fill="#fff" stroke="#2b2b2b" stroke-width="1"/>
+<text x="169" y="177" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="8.5" text-anchor="middle" fill="#2b2b2b" font-weight="normal">res</text>
+<rect x="191" y="160" width="26" height="26" rx="0" fill="#d3daf6" stroke="#2b2b2b" stroke-width="1"/>
+<text x="204" y="177" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="8.5" text-anchor="middle" fill="#2b2b2b" font-weight="normal">step</text>
+<rect x="226" y="160" width="26" height="26" rx="0" fill="#f9d4a7" stroke="#2b2b2b" stroke-width="1"/>
+<text x="239" y="177" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="8.5" text-anchor="middle" fill="#2b2b2b" font-weight="normal">stop</text>
+<rect x="261" y="160" width="26" height="26" rx="0" fill="#d3daf6" stroke="#2b2b2b" stroke-width="1"/>
+<text x="274" y="177" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="8.5" text-anchor="middle" fill="#2b2b2b" font-weight="normal">act</text>
+<rect x="296" y="160" width="26" height="26" rx="0" fill="#fff" stroke="#2b2b2b" stroke-width="1"/>
+<text x="309" y="177" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="8.5" text-anchor="middle" fill="#2b2b2b" font-weight="normal">res</text>
+<rect x="331" y="160" width="26" height="26" rx="0" fill="#d3daf6" stroke="#2b2b2b" stroke-width="1"/>
+<text x="344" y="177" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="8.5" text-anchor="middle" fill="#2b2b2b" font-weight="normal">step</text>
+<rect x="366" y="160" width="26" height="26" rx="0" fill="#f9d4a7" stroke="#2b2b2b" stroke-width="1"/>
+<text x="379" y="177" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="8.5" text-anchor="middle" fill="#2b2b2b" font-weight="normal">stop</text>
+<rect x="401" y="160" width="26" height="26" rx="0" fill="#d3daf6" stroke="#2b2b2b" stroke-width="1"/>
+<text x="414" y="177" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="8.5" text-anchor="middle" fill="#2b2b2b" font-weight="normal">send</text>
+<rect x="436" y="160" width="26" height="26" rx="0" fill="#fff" stroke="#2b2b2b" stroke-width="1"/>
+<text x="449" y="177" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="8.5" text-anchor="middle" fill="#2b2b2b" font-weight="normal">res</text>
+<rect x="471" y="160" width="26" height="26" rx="0" fill="#d3daf6" stroke="#2b2b2b" stroke-width="1"/>
+<text x="484" y="177" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="8.5" text-anchor="middle" fill="#2b2b2b" font-weight="normal">step</text>
+<text x="290" y="214" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10.5" text-anchor="middle" fill="#38546b" font-weight="normal">tool calls (lavender) · results (white) · interrupts from step (peach)</text>
+<rect x="150" y="228" width="280" height="30" rx="8" fill="#eaf4fc" stroke="#7fb0d6" stroke-width="1.1"/>
+<text x="290" y="248" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#2b2b2b" font-weight="normal">decides structure; autopilot does routine work</text>
+<polyline points="502,400 534,400 534,150 519,150" fill="none" stroke="#a0606e" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah)"/>
+<text x="544" y="280" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10.5" fill="#a0606e" text-anchor="middle" transform="rotate(-90 544 280)">prompt.md is the first message</text>
+<text x="290" y="40" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" text-anchor="middle" fill="#6b7280" font-weight="500">One game = one agent session</text>
+<text x="290" y="60" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#6b7280" font-weight="normal">played to game over; deliveries are the score</text>
+</g>
+<rect x="574" y="14" width="582" height="330" rx="0" fill="#fff6d2" stroke="#2b2b2b" stroke-width="1.4" stroke-dasharray="5 4"/>
+<rect x="574" y="344" width="582" height="522" rx="0" fill="#fde4e7" stroke="#2b2b2b" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="594" y="58" font-family="Menlo, monospace" font-size="12" text-anchor="start" fill="#2b2b2b" font-weight="normal">advance(30)</text>
+<text x="594" y="73" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10" text-anchor="start" fill="#6b7280" font-weight="normal">seed harnesses</text>
+<rect x="694" y="44" width="440" height="24" rx="0" fill="#e4e6e9" stroke="#2b2b2b" stroke-width="1"/>
+<text x="914.0" y="60" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#2b2b2b" font-weight="normal">one blind block: no stop for overcrowding</text>
+<polyline points="694,136 1134,136" fill="none" stroke="#ccc" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="694.0,122.2 782.0,115.3 870.0,108.4 958.0,101.5 1046.0,94.6 1134.0,87.7" fill="none" stroke="#e2574c" stroke-width="2" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="694,84.25 1134,84.25" fill="none" stroke="#e2574c" stroke-width="1" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="4 3"/>
+<text x="688" y="88.25" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="9.5" text-anchor="end" fill="#e2574c" font-weight="normal">game over</text>
+<text x="688" y="132" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="9.5" text-anchor="end" fill="#6b7280" font-weight="normal">station timer</text>
+<text x="826.0" y="130" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#e2574c" font-weight="normal">timer 12 s → 42 s inside one call</text>
+<text x="594" y="178" font-family="Menlo, monospace" font-size="12" text-anchor="start" fill="#2b2b2b" font-weight="normal">step(30)</text>
+<text x="594" y="193" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10" text-anchor="start" fill="#6b7280" font-weight="normal">r1-a onward</text>
+<rect x="695.0" y="164" width="71.33333333333333" height="24" rx="0" fill="#d3daf6" stroke="#2b2b2b" stroke-width="1"/>
+<rect x="768.3333333333334" y="164" width="71.33333333333333" height="24" rx="0" fill="#f6c1d7" stroke="#2b2b2b" stroke-width="1"/>
+<rect x="841.6666666666666" y="164" width="71.33333333333333" height="24" rx="0" fill="#bfebc4" stroke="#2b2b2b" stroke-width="1"/>
+<rect x="915.0" y="164" width="71.33333333333333" height="24" rx="0" fill="#f9d4a7" stroke="#2b2b2b" stroke-width="1"/>
+<rect x="988.3333333333333" y="164" width="71.33333333333333" height="24" rx="0" fill="#dacbf4" stroke="#2b2b2b" stroke-width="1"/>
+<rect x="1061.6666666666665" y="164" width="71.33333333333333" height="24" rx="0" fill="#d3daf6" stroke="#2b2b2b" stroke-width="1"/>
+<circle cx="767.3333333333334" cy="200" r="5" fill="#fff" stroke="#2b2b2b" stroke-width="1"/>
+<path d="M767.3333333333334,200 L767.3333333333334,195 A5,5 0 0 1 767.33,205.00 Z" fill="#4a4a4a" stroke="#2b2b2b" stroke-width="0.8"/>
+<circle cx="840.6666666666666" cy="200" r="5" fill="#fff" stroke="#2b2b2b" stroke-width="1"/>
+<circle cx="840.6666666666666" cy="200" r="5" fill="#4a4a4a" stroke="#2b2b2b" stroke-width="1"/>
+<circle cx="914.0" cy="200" r="5" fill="#fff" stroke="#2b2b2b" stroke-width="1"/>
+<path d="M914.0,200 L914.0,195 A5,5 0 0 1 914.00,205.00 Z" fill="#4a4a4a" stroke="#2b2b2b" stroke-width="0.8"/>
+<circle cx="987.3333333333333" cy="200" r="5" fill="#fff" stroke="#2b2b2b" stroke-width="1"/>
+<path d="M987.3333333333333,200 L987.3333333333333,195 A5,5 0 0 1 987.33,205.00 Z" fill="#4a4a4a" stroke="#2b2b2b" stroke-width="0.8"/>
+<circle cx="1060.6666666666665" cy="200" r="5" fill="#fff" stroke="#2b2b2b" stroke-width="1"/>
+<path d="M1060.6666666666665,200 L1060.6666666666665,195 A5,5 0 0 1 1060.67,205.00 Z" fill="#4a4a4a" stroke="#2b2b2b" stroke-width="0.8"/>
+<text x="730.6666666666666" y="180" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10.5" text-anchor="middle" fill="#2b2b2b" font-weight="normal">5 s</text>
+<text x="840.6666666666666" y="220" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="9.5" text-anchor="middle" fill="#6b7280" font-weight="normal">rescue: drop a spare train into the hop</text>
+<text x="840.6666666666666" y="232" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="9.5" text-anchor="middle" fill="#6b7280" font-weight="normal">leading to the crowded station</text>
+<polyline points="694,270 1134,270" fill="none" stroke="#ccc" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="694.0,256.2 767.3333333333334,250.45 840.6666666666666,244.7 848.0,244.7 899.3333333333333,265.4 914.0,270.0 1134.0,270.0" fill="none" stroke="#3b82c4" stroke-width="2" stroke-linejoin="round" stroke-linecap="butt"/>
+<text x="688" y="266" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="9.5" text-anchor="end" fill="#6b7280" font-weight="normal">station timer</text>
+<text x="1016.6666666666666" y="250" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#2b2b2b" font-weight="normal">returns early on: offer · new station · EMERGENCY</text>
+<circle cx="600" cy="220" r="5" fill="#fff" stroke="#2b2b2b" stroke-width="1"/>
+<circle cx="600" cy="220" r="5" fill="#4a4a4a" stroke="#2b2b2b" stroke-width="1"/>
+<text x="609" y="224" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="9.5" text-anchor="start" fill="#6b7280" font-weight="normal">acted</text>
+<circle cx="650" cy="220" r="5" fill="#fff" stroke="#2b2b2b" stroke-width="1"/>
+<path d="M650,220 L650,215 A5,5 0 0 1 650.00,225.00 Z" fill="#4a4a4a" stroke="#2b2b2b" stroke-width="0.8"/>
+<text x="659" y="224" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="9.5" text-anchor="start" fill="#6b7280" font-weight="normal">checked only</text>
+<polyline points="694,274 1134,274" fill="none" stroke="#999" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="694.0,274 694.0,278" fill="none" stroke="#999" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<text x="694.0" y="289" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="9.5" text-anchor="middle" fill="#6b7280" font-weight="normal">0</text>
+<polyline points="767.3333333333334,274 767.3333333333334,278" fill="none" stroke="#999" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<text x="767.3333333333334" y="289" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="9.5" text-anchor="middle" fill="#6b7280" font-weight="normal">5</text>
+<polyline points="840.6666666666666,274 840.6666666666666,278" fill="none" stroke="#999" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<text x="840.6666666666666" y="289" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="9.5" text-anchor="middle" fill="#6b7280" font-weight="normal">10</text>
+<polyline points="914.0,274 914.0,278" fill="none" stroke="#999" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<text x="914.0" y="289" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="9.5" text-anchor="middle" fill="#6b7280" font-weight="normal">15</text>
+<polyline points="987.3333333333333,274 987.3333333333333,278" fill="none" stroke="#999" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<text x="987.3333333333333" y="289" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="9.5" text-anchor="middle" fill="#6b7280" font-weight="normal">20</text>
+<polyline points="1060.6666666666665,274 1060.6666666666665,278" fill="none" stroke="#999" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<text x="1060.6666666666665" y="289" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="9.5" text-anchor="middle" fill="#6b7280" font-weight="normal">25</text>
+<polyline points="1134.0,274 1134.0,278" fill="none" stroke="#999" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt"/>
+<text x="1134.0" y="289" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="9.5" text-anchor="middle" fill="#6b7280" font-weight="normal">30</text>
+<text x="865.0" y="334" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#2b2b2b" font-weight="500">(a) Time control: blind advance vs step with housekeeping</text>
+<rect x="594" y="392" width="160" height="58" rx="10" fill="#d3daf6" stroke="#2b2b2b" stroke-width="1.1"/>
+<text x="674.0" y="417" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#2b2b2b" font-weight="normal">candidate folders</text>
+<text x="674.0" y="435" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#4b5563" font-weight="normal">prompt.md · *.ts · tools.txt</text>
+<rect x="785" y="392" width="160" height="58" rx="10" fill="#bfebc4" stroke="#2b2b2b" stroke-width="1.1"/>
+<text x="865.0" y="417" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#2b2b2b" font-weight="normal">score</text>
+<text x="865.0" y="435" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#4b5563" font-weight="normal">tune seeds 1–3, to game over</text>
+<rect x="976" y="392" width="160" height="58" rx="10" fill="#f9d4a7" stroke="#2b2b2b" stroke-width="1.1"/>
+<text x="1056.0" y="417" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#2b2b2b" font-weight="normal">evidence folder</text>
+<text x="1056.0" y="435" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#4b5563" font-weight="normal">scores · trajectories · code</text>
+<rect x="976" y="490" width="160" height="58" rx="10" fill="#dacbf4" stroke="#2b2b2b" stroke-width="1.1"/>
+<text x="1056.0" y="515" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#2b2b2b" font-weight="normal">proposer (Opus)</text>
+<text x="1056.0" y="533" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#4b5563" font-weight="normal">two candidates per round</text>
+<rect x="785" y="490" width="160" height="58" rx="10" fill="#e4e6e9" stroke="#2b2b2b" stroke-width="1.1"/>
+<text x="865.0" y="515" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#2b2b2b" font-weight="normal">audit</text>
+<text x="865.0" y="533" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#4b5563" font-weight="normal">every file read; rules check</text>
+<polyline points="754,421 783,421" fill="none" stroke="#2b2b2b" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah)"/>
+<polyline points="945,421 974,421" fill="none" stroke="#2b2b2b" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah)"/>
+<polyline points="1056,450 1056,488" fill="none" stroke="#2b2b2b" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah)"/>
+<polyline points="976,519 947,519" fill="none" stroke="#2b2b2b" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah)"/>
+<polyline points="785,519 674,519 674,452" fill="none" stroke="#2b2b2b" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah)"/>
+<text x="674" y="538" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#6b7280" font-weight="normal">next round</text>
+<text x="1066" y="473" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="9.5" text-anchor="start" fill="#6b7280" font-weight="normal">reads only its folder</text>
+<text x="594" y="582" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10.5" text-anchor="start" fill="#6b7280" font-weight="normal">round 0</text>
+<text x="594" y="632" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10.5" text-anchor="start" fill="#6b7280" font-weight="normal">round 1</text>
+<text x="594" y="682" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10.5" text-anchor="start" fill="#6b7280" font-weight="normal">rounds 2–3</text>
+<rect x="674" y="568" width="88" height="20" rx="4" fill="#fff" stroke="#2b2b2b" stroke-width="0.9"/>
+<text x="718" y="582" font-family="Menlo, monospace" font-size="9.5" text-anchor="middle" fill="#2b2b2b" font-weight="normal">s0-zero-shot</text>
+<rect x="770" y="568" width="88" height="20" rx="4" fill="#fff" stroke="#2b2b2b" stroke-width="0.9"/>
+<text x="814" y="582" font-family="Menlo, monospace" font-size="9.5" text-anchor="middle" fill="#2b2b2b" font-weight="normal">s1-one-shot</text>
+<rect x="866" y="568" width="88" height="20" rx="4" fill="#fff" stroke="#2b2b2b" stroke-width="0.9"/>
+<text x="910" y="582" font-family="Menlo, monospace" font-size="9.5" text-anchor="middle" fill="#2b2b2b" font-weight="normal">s2-few-shot</text>
+<rect x="962" y="568" width="88" height="20" rx="4" fill="#fae9a6" stroke="#2b2b2b" stroke-width="0.9"/>
+<text x="1006" y="582" font-family="Menlo, monospace" font-size="9.5" text-anchor="middle" fill="#2b2b2b" font-weight="normal">s3-plan-first</text>
+<rect x="1058" y="568" width="88" height="20" rx="4" fill="#fff" stroke="#2b2b2b" stroke-width="0.9"/>
+<text x="1102" y="582" font-family="Menlo, monospace" font-size="9.5" text-anchor="middle" fill="#2b2b2b" font-weight="normal">s4-tips</text>
+<polyline points="1006,588 854,618" fill="none" stroke="#2b2b2b" stroke-width="1" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="824" y="618" width="60" height="20" rx="4" fill="#fae9a6" stroke="#2b2b2b" stroke-width="0.9"/>
+<text x="854" y="632" font-family="Menlo, monospace" font-size="9.5" text-anchor="middle" fill="#2b2b2b" font-weight="normal">r1-a</text>
+<polyline points="1006,588 1004,618" fill="none" stroke="#2b2b2b" stroke-width="1" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="974" y="618" width="60" height="20" rx="4" fill="#fff" stroke="#2b2b2b" stroke-width="0.9"/>
+<text x="1004" y="632" font-family="Menlo, monospace" font-size="9.5" text-anchor="middle" fill="#2b2b2b" font-weight="normal">r1-b</text>
+<text x="1018" y="606" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10" text-anchor="start" fill="#6b7280" font-weight="normal">258</text>
+<text x="818" y="632" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10" text-anchor="end" fill="#6b7280" font-weight="normal">696</text>
+<polyline points="854,638 734,668" fill="none" stroke="#2b2b2b" stroke-width="1" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="704" y="668" width="60" height="20" rx="4" fill="#fff" stroke="#2b2b2b" stroke-width="0.9"/>
+<text x="734" y="682" font-family="Menlo, monospace" font-size="9.5" text-anchor="middle" fill="#2b2b2b" font-weight="normal">r2-a</text>
+<polyline points="854,638 824,668" fill="none" stroke="#2b2b2b" stroke-width="1" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="794" y="668" width="60" height="20" rx="4" fill="#fff" stroke="#2b2b2b" stroke-width="0.9"/>
+<text x="824" y="682" font-family="Menlo, monospace" font-size="9.5" text-anchor="middle" fill="#2b2b2b" font-weight="normal">r2-b</text>
+<polyline points="854,638 914,668" fill="none" stroke="#2b2b2b" stroke-width="1" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="884" y="668" width="60" height="20" rx="4" fill="#fff" stroke="#2b2b2b" stroke-width="0.9"/>
+<text x="914" y="682" font-family="Menlo, monospace" font-size="9.5" text-anchor="middle" fill="#2b2b2b" font-weight="normal">r3-a</text>
+<polyline points="854,638 1004,668" fill="none" stroke="#2b2b2b" stroke-width="1" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="974" y="668" width="60" height="20" rx="4" fill="#f8cdd6" stroke="#e2574c" stroke-width="1.8"/>
+<text x="1004" y="682" font-family="Menlo, monospace" font-size="9.5" text-anchor="middle" fill="#2b2b2b" font-weight="normal">r3-b</text>
+<text x="1074" y="682" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10.5" text-anchor="start" fill="#e2574c" font-weight="normal">final: r3-b</text>
+<text x="874" y="710" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="9.5" text-anchor="middle" fill="#6b7280" font-weight="normal">tune-seed means shown for the two harnesses the next round built on</text>
+<text x="865.0" y="734" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#2b2b2b" font-weight="500">(b) Meta-harness search</text>
+<polyline points="594,756 1136,756" fill="none" stroke="#d9a7b0" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="3 3"/>
+<text x="682" y="790" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" text-anchor="end" fill="#2b2b2b" font-weight="normal">luna player</text>
+<rect x="690" y="774" width="66.92131398013751" height="12" rx="0" fill="#e4e6e9" stroke="#2b2b2b" stroke-width="0.8"/>
+<rect x="690" y="787" width="198.7012987012987" height="12" rx="0" fill="#f8cdd6" stroke="#2b2b2b" stroke-width="0.8"/>
+<text x="760.9213139801375" y="784" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10" text-anchor="start" fill="#2b2b2b" font-weight="normal">292</text>
+<text x="892.7012987012987" y="797" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10" text-anchor="start" fill="#2b2b2b" font-weight="bold">867</text>
+<text x="682" y="824" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" text-anchor="end" fill="#2b2b2b" font-weight="normal">sol player</text>
+<rect x="690" y="808" width="119.17494270435446" height="12" rx="0" fill="#e4e6e9" stroke="#2b2b2b" stroke-width="0.8"/>
+<rect x="690" y="821" width="300.0" height="12" rx="0" fill="#f8cdd6" stroke="#2b2b2b" stroke-width="0.8"/>
+<text x="813.1749427043544" y="818" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10" text-anchor="start" fill="#2b2b2b" font-weight="normal">520</text>
+<text x="994.0" y="831" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10" text-anchor="start" fill="#2b2b2b" font-weight="bold">1309</text>
+<rect x="1044" y="778" width="12" height="10" rx="0" fill="#e4e6e9" stroke="#2b2b2b" stroke-width="0.8"/>
+<text x="1062" y="787" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10" text-anchor="start" fill="#2b2b2b" font-weight="normal">s0-zero-shot</text>
+<rect x="1044" y="796" width="12" height="10" rx="0" fill="#f8cdd6" stroke="#2b2b2b" stroke-width="0.8"/>
+<text x="1062" y="805" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10" text-anchor="start" fill="#2b2b2b" font-weight="normal">r3-b</text>
+<text x="865.0" y="854" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#2b2b2b" font-weight="500">(c) Held-out seeds 4–6: mean deliveries per game</text></svg>

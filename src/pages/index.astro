@@ -14,8 +14,7 @@ import PreviewLink from '../components/PreviewLink.astro';
   </p>
   <ul class="posts">
     <li>
-      <PreviewLink image="/previews/mini-metro.jpg" video="/previews/mini-metro.mp4" caption="Claude Opus 5.5 on London">RL for Mini Metro</PreviewLink>
-      <span class="soon">coming soon</span>
+      <PreviewLink href="/essays/mini-metro-rl/" image="/previews/mini-metro.jpg" video="/previews/mini-metro.mp4" caption="Claude Opus 5.5 on London">RL for Mini Metro</PreviewLink>
     </li>
     <li><PreviewLink href="https://princeton-prism.github.io/action-influence-maximization/" image="/previews/aim.jpg">Training controllable world models</PreviewLink></li>
   </ul>
@@ -36,11 +35,6 @@ import PreviewLink from '../components/PreviewLink.astro';
   }
   .posts {
     padding-left: 1.25em;
-  }
-  .soon {
-    margin-left: 0.4em;
-    color: var(--muted);
-    font-size: 0.875em;
   }
   /* Release the animation's containing block so previews stay viewport-aligned. */
   :global(main.home > p),

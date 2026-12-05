@@ -1,0 +1,234 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Top Runs vs Humans</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one column; headline, histogram with every 2,000+ agent run marked, then one ladder mixing human percentile milestones with agent runs. */
+:root {
+  --bg: #f5f7fa; --panel: #ffffff; --ink: #14202e; --ink-2: #566476; --ink-3: #8a97a8;
+  --rule: #dfe4ea; --grid: #edf0f4; --human: #b7c3d1; --human-strong: #6f8296;
+  --agent: #257de0; --agent-soft: #e3eefb;
+  --f-display: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #10161e; --panel: #171f29; --ink: #e8edf3; --ink-2: #a3afbe; --ink-3: #6d7a8b;
+  --rule: #2a3542; --grid: #1f2833; --human: #3a4757; --human-strong: #8597ab;
+  --agent: #338ced; --agent-soft: #16273d; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #10161e; --panel: #171f29; --ink: #e8edf3; --ink-2: #a3afbe; --ink-3: #6d7a8b;
+  --rule: #2a3542; --grid: #1f2833; --human: #3a4757; --human-strong: #8597ab;
+  --agent: #338ced; --agent-soft: #16273d; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-display); font-size: 15px; line-height: 1.5; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-block: 32px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 24px; }
+.eyebrow { font-family: var(--f-mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+h1 { font-size: clamp(28px, 4.2vw, 42px); font-weight: 800; letter-spacing: -.02em; margin: 2px 0 0; line-height: 1.1; text-wrap: balance; }
+h1 em { font-style: normal; color: var(--agent); }
+h2 { font-size: 19px; font-weight: 700; margin: 0; }
+.lede { color: var(--ink-2); max-width: 70ch; margin: 8px 0 0; }
+.card { background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; padding: 20px; display: grid; gap: 14px; min-width: 0; }
+.card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 20px; }
+.card-head p { margin: 2px 0 0; color: var(--ink-2); font-size: 13.5px; max-width: 70ch; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12.5px; color: var(--ink-2); }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -2px; margin-right: 6px; }
+.legend i.tick { width: 3px; height: 14px; border-radius: 2px; }
+svg text { fill: var(--ink-2); font-family: var(--f-display); font-size: 12px; }
+svg text.strong { fill: var(--ink); font-weight: 500; }
+.chart-box { position: relative; overflow-x: auto; }
+.chart-box svg { display: block; width: 100%; height: auto; min-width: 600px; }
+.tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--bg); font-size: 12.5px; padding: 8px 10px; border-radius: 6px; line-height: 1.4; max-width: 260px; z-index: 5; }
+.note { font-size: 12.5px; color: var(--ink-3); }
+.ladder { display: grid; gap: 0; }
+.row { display: grid; grid-template-columns: 4.2em 5.6em minmax(0, 1fr) 7.5em; gap: 4px 14px; align-items: center; padding: 8px 10px; border-bottom: 1px solid var(--grid); font-variant-numeric: tabular-nums; }
+.row.human { color: var(--ink-2); background: repeating-linear-gradient(135deg, transparent 0 6px, var(--grid) 6px 7px); }
+.row.agent .score { font-weight: 700; }
+.row.head { font-family: var(--f-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); border-bottom: 1px solid var(--rule); }
+.rank { font-family: var(--f-mono); font-size: 12px; color: var(--ink-3); }
+.score { text-align: right; }
+.who { min-width: 0; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+.who b { font-weight: 500; }
+.who .mono { font-family: var(--f-mono); font-size: 12px; color: var(--ink-2); }
+.badge { font-family: var(--f-mono); font-size: 11px; padding: 1px 7px; border-radius: 999px; background: var(--agent-soft); color: var(--ink); }
+.row.human .badge { background: transparent; border: 1px solid var(--rule); color: var(--ink-2); }
+.top { text-align: right; font-family: var(--f-mono); font-size: 12.5px; }
+.splits { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+.split-box { overflow-x: auto; min-width: 0; }
+.splits table { border-collapse: collapse; width: 100%; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.splits th { font-family: var(--f-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); font-weight: 400; text-align: right; padding: 6px 8px; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+.splits th:first-child, .splits td:first-child { text-align: left; }
+.splits td { text-align: right; padding: 7px 8px; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+.splits td:first-child { font-weight: 500; }
+.splits .bar { display: inline-block; height: 8px; border-radius: 0 4px 4px 0; background: var(--agent); vertical-align: 0; margin-right: 6px; }
+@media (max-width: 560px) { .row { grid-template-columns: 3em 4.6em minmax(0, 1fr); } .top { grid-column: 3; text-align: left; } .row.head .top { display: none; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Mini Metro · London · agent runs vs the human leaderboard</div>
+    <h1>Best agent run: <em>3,656</em>, ahead of all but <span id="heroPct">0.25%</span> of human players</h1>
+    <p class="lede">The 25 Claude agent games in <span style="font-family:var(--f-mono)">expert-trajectories/</span> that delivered 2,000 passengers or more, placed on Mini Metro's London human leaderboard of 1,224,071 players. Score is passengers delivered.</p>
+  </header>
+
+  <section class="card">
+    <div class="chart-box" id="histBox"></div>
+    <div class="note" hidden>Source: <span style="font-family:var(--f-mono)">docs/human_leaderboard.md</span>, the score histogram on London's in-game leaderboard screen (captured 2026-11-27). As in that doc, the 662 entries above 5,900, almost all fake, are left out, and percentiles interpolate linearly inside each band.</div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2>By model and harness</h2>
+        <p>All 40 collected games (1,800+). These are only the games that cleared the bar, so the counts show where top runs come from, not how often each setup succeeds.</p>
+      </div>
+    </div>
+    <div class="splits">
+      <div class="split-box"><table id="byModel"></table></div>
+      <div class="split-box"><table id="byHarness"></table></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2>One leaderboard</h2>
+        <p>Agent runs ranked among human percentile marks. "Humans ahead" is the estimated number of players on the human leaderboard with a higher score.</p>
+      </div>
+    </div>
+    <div class="ladder" id="ladder"></div>
+  </section>
+</div>
+
+<script>
+const B = [40649,16993,12670,10450,8449,8248,8083,7384,8061,8343,9040,9192,9103,8825,8965,9549,10961,11905,12661,12696,12571,12751,13136,13780,14847,15655,16159,16976,17116,16913,17096,17384,17957,18869,19654,19780,20073,20063,19917,19129,24759,23327,22844,22873,22745,22279,21517,20854,20355,19841,19396,18835,18117,17429,16876,15981,15440,14945,14116,13484,12804,12321,11624,11332,10696,10365,9591,9272,8781,8278,7644,7149,6905,6499,6039,5866,5497,5171,5071,4831,4779,4565,4505,4228,3849,3623,3407,3314,3148,3002,2753,2611,2788,2608,2486,2541,2552,2551,2386,2328,2277,2157,2075,1869,1707,1610,1414,1272,1281,1172,1090,975,936,898,823,810,694,720,599,597,588,527,494,484,452,411,393,384,345,322,279,310,281,276,283,277,265,227,231,242,217,167,178,208,194,164,179,163,125,140,107,109,121,107,102,87,94,91,86,71,72,68,68,71,68,62,59,46,48,46,41,31,46,29,43,33,31,27,15,27,21,23,20,19,15,21,17,21,18,18,10,16,9,13,18,7,9,12,7,9,13,12,9,12,9,12,6,10,10,10,11,6,8,7,5,9,5,5,11,8,6,10,5,3,5,7,4,8,3,3,4,2,7,6,2,1];
+const N = B.reduce((a, b) => a + b, 0), BS = 25, HIDDEN = 0;
+// [deliveries, model, effort, harness, seed, game seconds]
+const RUNS = [[3656,"opus-5-5","high","r3b-advise",46,1946],[3614,"fable-5-2","medium","r3-b",58,1991],[3430,"opus-5-5","medium","r3b-advise",103,1914],[3188,"opus-5-5","medium","r3b-advise",101,1790],[3173,"opus-5-5","high","r3b-advise",33,1810],[3138,"opus-5-5","high","r3b-rescue",42,1859],[3060,"fable-5-2","medium","r3b-rescue",62,1825],[2864,"opus-5-5","high","r3b-rescue",27,1740],[2620,"fable-5-2","medium","r3b-review",60,1721],[2605,"opus-5-5","medium","r3b-advise",100,1661],[2594,"opus-5-5","high","r3b-advise",32,1690],[2554,"opus-5-5","high","r3b-advise",30,1647],[2538,"opus-5-5","high","base",11,1611],[2494,"fable-5-2","medium","r3b-advise",64,1650],[2428,"opus-5-5","medium","r3b-advise",4,1600],[2415,"fable-5-2","medium","r3b-advise",63,1658],[2318,"opus-5-5","high","r3b-review",38,1601],[2257,"opus-5-5","high","r3-b",19,1579],[2174,"fable-5-2","medium","r3b-review",59,1576],[2136,"opus-5-5","high","r3b-review",23,1560],[2117,"opus-5-5","high","r3b-review",10,1502],[2090,"opus-5-5","medium","r3b-rescue",5,1488],[2086,"opus-5-5","high","r3b-rescue",25,1505],[2069,"opus-5-5","high","r3b-advise",31,1533],[2024,"opus-5-5","high","r3-b",16,1463]];
+const NS = "http://www.w3.org/2000/svg", fmt = n => Math.round(n).toLocaleString("en-US");
+const MODEL = m => ({ "fable-5-2": "Fable 5.2", "opus-5-5": "Opus 5.5", "sonnet-5-5": "Sonnet 5.5", "haiku-5-5": "Haiku 5.5" }[m] || m);
+function above(s) { let c = HIDDEN; const k = Math.floor(s / BS); for (let i = k + 1; i < B.length; i++) c += B[i]; if (k < B.length) c += B[k] * (1 - (s - k * BS) / BS); return c; }
+function scoreAtTop(f) { let t = f * N - HIDDEN; for (let i = B.length - 1; i >= 0; i--) { if (t <= B[i]) return (i + 1) * BS - BS * t / B[i]; t -= B[i]; } return 0; }
+const pct = s => { const p = 100 * above(s) / N; return "top " + (p < 1 ? p.toFixed(2) : p.toFixed(1)) + "%"; };
+const mmss = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+function el(tag, a, p) { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); p && p.appendChild(e); return e; }
+document.getElementById("heroPct").textContent = pct(RUNS[0][0]).replace("top ", "");
+
+/* Rank curve: the share of human players at or above each score, log scale, with every agent run on it */
+(() => {
+  const box = document.getElementById("histBox");
+  const W = 680, H = 340, m = { l: 74, r: 92, t: 16, b: 40 }, xMax = 4200, fMin = 0.0005;
+  const x = s => m.l + s / xMax * (W - m.l - m.r);
+  const y = f => m.t + Math.log10(1 / Math.max(f, fMin)) / Math.log10(1 / fMin) * (H - m.t - m.b);
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Share of London players at or above each score, with the 25 agent runs marked" }, box);
+  [[1, "everyone"], [.5, "top 50%"], [.1, "top 10%"], [.01, "top 1%"], [.001, "top 0.1%"]].forEach(([f, lab]) => {
+    el("line", { x1: m.l, x2: W - m.r, y1: y(f), y2: y(f), stroke: "var(--grid)" }, svg);
+    el("text", { x: m.l - 10, y: y(f) + 4, "text-anchor": "end" }, svg).textContent = lab;
+  });
+  for (let s = 0; s <= xMax; s += 1000) el("text", { x: x(s), y: H - m.b + 20, "text-anchor": "middle" }, svg).textContent = fmt(s);
+  el("text", { x: W - m.r, y: H - 6, "text-anchor": "end" }, svg).textContent = "passengers";
+  let d = "";
+  for (let s = 0; s <= xMax; s += 10) d += (s ? "L" : "M") + x(s).toFixed(1) + " " + y(above(s) / N).toFixed(1);
+  el("path", { d, fill: "none", stroke: "var(--human-strong)", "stroke-width": 2 }, svg);
+  el("text", { x: x(1200), y: y(above(1200) / N) - 12 }, svg).textContent = "1.2M human players";
+  [...RUNS].reverse().forEach(r => {
+    const cx = x(r[0]), cy = y(above(r[0]) / N);
+    el("circle", { cx, cy, r: 5, fill: "var(--agent)", stroke: "var(--panel)", "stroke-width": 1.5 }, svg);
+    const hit = el("circle", { cx, cy, r: 10, fill: "transparent", tabindex: 0, "aria-label": `${fmt(r[0])} deliveries, ${MODEL(r[1])}, ${pct(r[0])}` }, svg);
+    hit._r = r;
+  });
+  const best = RUNS[0], bx = x(best[0]), by = y(above(best[0]) / N);
+  el("text", { x: bx + 4, y: by - 26, class: "strong" }, svg).textContent = fmt(best[0]);
+  el("text", { x: bx + 4, y: by - 11 }, svg).textContent = pct(best[0]);
+  el("text", { x: x(2000) - 8, y: y(above(2000) / N) + 18, "text-anchor": "end", style: "fill: var(--agent)" }, svg).textContent = "agent runs";
+  const tip = document.createElement("div"); tip.className = "tip"; tip.hidden = true; box.appendChild(tip);
+  const show = (ev, html) => { tip.innerHTML = html; tip.hidden = false; const b = box.getBoundingClientRect(); let px = ev.clientX - b.left + box.scrollLeft + 14; if (px + tip.offsetWidth > box.scrollLeft + b.width) px -= tip.offsetWidth + 28; tip.style.left = px + "px"; tip.style.top = (ev.clientY - b.top + 14) + "px"; };
+  svg.addEventListener("mousemove", ev => {
+    const t = ev.target;
+    if (t._r) { const r = t._r; show(ev, `<b>${fmt(r[0])}</b> · ${pct(r[0])}<br>${MODEL(r[1])} · ${r[3]}`); }
+    else tip.hidden = true;
+  });
+  svg.addEventListener("mouseleave", () => tip.hidden = true);
+})();
+
+/* Splits: every collected game, [deliveries, model, effort, harness] */
+(() => {
+  const ALL = [[3656,"opus-5-5","high","r3b-advise"],[3614,"fable-5-2","medium","r3-b"],[3430,"opus-5-5","medium","r3b-advise"],[3188,"opus-5-5","medium","r3b-advise"],[3173,"opus-5-5","high","r3b-advise"],[3138,"opus-5-5","high","r3b-rescue"],[3060,"fable-5-2","medium","r3b-rescue"],[2864,"opus-5-5","high","r3b-rescue"],[2620,"fable-5-2","medium","r3b-review"],[2605,"opus-5-5","medium","r3b-advise"],[2594,"opus-5-5","high","r3b-advise"],[2554,"opus-5-5","high","r3b-advise"],[2538,"opus-5-5","high","base"],[2494,"fable-5-2","medium","r3b-advise"],[2428,"opus-5-5","medium","r3b-advise"],[2415,"fable-5-2","medium","r3b-advise"],[2318,"opus-5-5","high","r3b-review"],[2257,"opus-5-5","high","r3-b"],[2174,"fable-5-2","medium","r3b-review"],[2136,"opus-5-5","high","r3b-review"],[2117,"opus-5-5","high","r3b-review"],[2090,"opus-5-5","medium","r3b-rescue"],[2086,"opus-5-5","high","r3b-rescue"],[2069,"opus-5-5","high","r3b-advise"],[2024,"opus-5-5","high","r3-b"],[1998,"sonnet-5-5","high","r3b-advise"],[1991,"opus-5-5","high","r3b-rescue"],[1975,"sonnet-5-5","medium","r3-b"],[1972,"opus-5-5","medium","base"],[1964,"fable-5-2","medium","r3b-rescue"],[1944,"haiku-5-5","medium","r3b-review"],[1942,"opus-5-5","high","r3b-review"],[1896,"opus-5-5","high","r3b-review"],[1895,"sonnet-5-5","medium","r3b-review"],[1894,"sonnet-5-5","medium","r3-b"],[1859,"haiku-5-5","medium","r3-b"],[1851,"sonnet-5-5","high","r3b-review"],[1844,"haiku-5-5","medium","r3b-review2"],[1816,"opus-5-5","medium","r3b-loops-tunnels"],[1816,"sonnet-5-5","medium","r3b-review"]];
+  const median = a => { const s = [...a].sort((p, q) => p - q), n = s.length; return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2; };
+  function table(id, label, keyFn, nameFn) {
+    const groups = {};
+    ALL.forEach(g => (groups[keyFn(g)] ||= []).push(g[0]));
+    const rows = Object.entries(groups).sort((a, b) => b[1].filter(v => v >= 2000).length - a[1].filter(v => v >= 2000).length || Math.max(...b[1]) - Math.max(...a[1]));
+    const maxTop = Math.max(...rows.map(([, v]) => v.filter(x => x >= 2000).length));
+    document.getElementById(id).innerHTML = `<thead><tr><th>${label}</th><th>Games</th><th>2,000+</th><th>Best</th><th>Median</th></tr></thead><tbody>` +
+      rows.map(([k, v]) => { const top = v.filter(x => x >= 2000).length; return `<tr><td>${nameFn(k)}</td><td>${v.length}</td><td><span class="bar" style="width:${top ? Math.max(3, 48 * top / maxTop) : 0}px"></span>${top}</td><td>${fmt(Math.max(...v))}</td><td>${fmt(median(v))}</td></tr>`; }).join("") + "</tbody>";
+  }
+  table("byModel", "Model", g => g[1], MODEL);
+  table("byHarness", "Harness", g => g[3], k => `<span style="font-family:var(--f-mono);font-size:12.5px">${k}</span>`);
+})();
+
+/* Ladder */
+(() => {
+  const marks = [["Top 0.01% of players", .0001], ["Top 0.1% of players", .001], ["Top 0.5% of players", .005], ["Top 1% of players", .01], ["Top 3% of players", .03], ["Top 5% of players", .05], ["Top 10% of players", .1]];
+  const rows = [
+    ...marks.map(([lab, f]) => ({ kind: "human", score: scoreAtTop(f), lab, f })),
+    ...RUNS.map((r, i) => ({ kind: "agent", score: r[0], r, i })),
+  ].filter(r => r.kind === "agent" || r.score >= 1800).sort((a, b) => b.score - a.score);
+  let html = `<div class="row head"><span>Rank</span><span class="score">Score</span><span>Who</span><span class="top">Humans ahead</span></div>`;
+  for (const row of rows) {
+    if (row.kind === "human") {
+      html += `<div class="row human"><span class="rank">—</span><span class="score">${fmt(row.score)}</span><span class="who"><span class="badge">human</span><b>${row.lab}</b></span><span class="top">${fmt(row.f * N)}</span></div>`;
+    } else {
+      const r = row.r;
+      html += `<div class="row agent"><span class="rank">#${row.i + 1}</span><span class="score">${fmt(r[0])}</span><span class="who"><span class="badge">agent</span><b>${MODEL(r[1])} ${r[2]}</b><span class="mono">${r[3]} · seed ${r[4]} · lasted ${mmss(r[5])}</span></span><span class="top">${fmt(above(r[0]))}<br><span style="color:var(--ink-3)">${pct(r[0])}</span></span></div>`;
+    }
+  }
+  document.getElementById("ladder").innerHTML = html;
+})();
+</script>
+
+<!-- embed-mode -->
+<style>
+@font-face { font-family: 'Geist Serif'; src: url('/fonts/GeistSerif-Regular.woff2') format('woff2'); font-style: normal; font-weight: 400; size-adjust: 85%; font-display: swap; }
+html.embed { --f-mono: ui-monospace, SFMono-Regular, Menlo, monospace; }
+html.embed body { background: var(--bg); }
+html.embed .wrap { max-width: none; padding: 0; gap: 0; }
+html.embed .card { background: transparent; border: 0; border-radius: 0; padding: 0; }
+html.embed .card-head h2 { display: none; }
+html.embed .card-head p { font-size: 14px; color: var(--ink-3); }
+html.embed .chart-box svg { min-width: 0; }
+</style>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var only = q.get('only');
+  if (!only) return;
+  var keep = only.split(',').map(Number);
+  var root = document.documentElement;
+  root.classList.add('embed');
+  var header = document.querySelector('.wrap > header'); if (header) header.style.display = 'none';
+  document.querySelectorAll('.wrap > section.card').forEach(function (el, i) { if (keep.indexOf(i + 1) < 0) el.style.display = 'none'; });
+  // Take the host page's colours and type, and follow its light/dark toggle.
+  function apply() {
+    var host;
+    try { host = parent.document.documentElement; } catch (e) { return; }
+    var cs = getComputedStyle(host), get = function (n) { return cs.getPropertyValue(n).trim(); };
+    var text = get('--text'), muted = get('--muted'), border = get('--border'), bg = get('--bg');
+    if (!text || !bg) return;
+    var dark = host.getAttribute('data-theme') === 'dark';
+    var mix = function (p) { return 'color-mix(in srgb, ' + text + ' ' + p + '%, ' + bg + ')'; };
+    var agent = dark ? '#8aa8ff' : '#2457d6';
+    var s = root.style;
+    s.setProperty('--bg', bg); s.setProperty('--panel', bg);
+    s.setProperty('--ink', text); s.setProperty('--ink-2', mix(75)); s.setProperty('--ink-3', muted);
+    s.setProperty('--rule', border); s.setProperty('--grid', mix(8));
+    s.setProperty('--human', mix(22)); s.setProperty('--human-strong', muted);
+    s.setProperty('--agent', agent); s.setProperty('--agent-soft', 'color-mix(in srgb, ' + agent + ' 15%, ' + bg + ')');
+    var serif = get('--serif'); if (serif) s.setProperty('--f-display', serif);
+    root.setAttribute('data-theme', dark ? 'dark' : 'light');
+    s.colorScheme = dark ? 'dark' : 'light';
+  }
+  apply();
+  try { new MutationObserver(apply).observe(parent.document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'style', 'class'] }); } catch (e) {}
+})();
+</script>
+</body></html>

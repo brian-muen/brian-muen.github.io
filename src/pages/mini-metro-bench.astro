@@ -1,0 +1,475 @@
+---
+import Layout from '../layouts/Layout.astro';
+import data from '../data/benchmark.json';
+
+type Game = {
+  model: string;
+  harness: string;
+  seed: number;
+  deliveries: number;
+  calls: number;
+  game_s: number;
+  wall_s: number | null;
+  cost_usd: number | null;
+  cost_basis?: string;
+  output_tokens: number;
+};
+
+const games = data.games as Game[];
+const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
+
+// Vendor sets the bar colour (order fixed, checked for colour-blind separation) and the logo.
+const vendorOf: Record<string, string> = {
+  'Luna 6': 'OpenAI',
+  '6.1 Terra': 'OpenAI',
+  '6.2 Sol': 'OpenAI',
+  'DeepSeek V4.1 Flash': 'DeepSeek',
+  'GLM-5.3-Flash': 'Z.ai',
+  'Opus 5.5': 'Anthropic',
+  'Sonnet 5.5': 'Anthropic',
+  'Haiku 5.5': 'Anthropic',
+  'Gemini 4 Hydrogen': 'Google',
+  'Gemini 4 Neon': 'Google',
+};
+const vendors = ['OpenAI', 'DeepSeek', 'Z.ai', 'Anthropic', 'Google'];
+// Official marks, trimmed to the symbol only (see public/mini-metro-bench/logos/).
+const logo: Record<string, string | undefined> = {
+  OpenAI: '/mini-metro-bench/logos/openai.svg',
+  DeepSeek: '/mini-metro-bench/logos/deepseek.svg',
+  'Z.ai': '/mini-metro-bench/logos/zai.svg',
+  // The Anthropic symbol (Slate), from the press kit linked on anthropic.com/news.
+  Anthropic: '/mini-metro-bench/logos/anthropic.svg',
+  // The Google "G" mark, from Wikimedia Commons: File:Google_"G"_logo.svg.
+  Google: '/mini-metro-bench/logos/google.svg',
+};
+
+type Bar = { model: string; vendor: string; harness: string; value: number; tip: string };
+
+const perModel = [...new Set(games.map((g) => g.model))].map((model) => {
+  const rows = games.filter((g) => g.model === model);
+  const walls = rows.map((g) => g.wall_s).filter((w): w is number => w != null);
+  const priced = rows.every((g) => g.cost_usd != null);
+  return {
+    model,
+    vendor: vendorOf[model],
+    harness: rows[0].harness,
+    passengers: mean(rows.map((g) => g.deliveries)),
+    minutes: walls.length ? mean(walls) / 60 : null,
+    timedGames: walls.length,
+    cost: priced ? mean(rows.map((g) => g.cost_usd as number)) : null,
+    outTokens: mean(rows.map((g) => g.output_tokens)),
+  };
+});
+
+type Chart = {
+  id: string;
+  accent: string;
+  title: string;
+  subtitle: string;
+  note?: string;
+  bars: Bar[];
+  label: (v: number) => string;
+};
+
+const fmtTok = (v: number) => (v >= 1e6 ? `${(v / 1e6).toFixed(1)}M` : `${Math.round(v / 1e3)}k`);
+
+const charts: Chart[] = [
+  {
+    id: 'passengers',
+    accent: 'var(--a-pass)',
+    title: 'passengers',
+    subtitle: 'Mean passengers delivered over seeds 10–14 · Higher is better',
+    bars: perModel
+      .map((m) => ({ model: m.model, vendor: m.vendor, harness: m.harness, value: m.passengers, tip: `${m.model} · ${m.harness}\n${Math.round(m.passengers).toLocaleString('en-US')}` }))
+      .sort((a, b) => b.value - a.value),
+    label: (v) => Math.round(v).toLocaleString('en-US'),
+  },
+  {
+    id: 'time',
+    accent: 'var(--a-time)',
+    title: 'time per game',
+    subtitle: 'Wall-clock minutes per game · Lower is better',
+    bars: perModel
+      .filter((m) => m.minutes != null)
+      .map((m) => ({ model: m.model, vendor: m.vendor, harness: m.harness, value: m.minutes as number, tip: `${m.model} · ${m.harness}\n${(m.minutes as number).toFixed(1)} min` }))
+      .sort((a, b) => a.value - b.value),
+    label: (v) => v.toFixed(1),
+  },
+  {
+    id: 'cost',
+    accent: 'var(--a-cost)',
+    title: 'cost per game',
+    subtitle: 'Estimated USD per game at list price · Lower is better',
+    bars: perModel
+      .filter((m) => m.cost != null)
+      .map((m) => ({ model: m.model, vendor: m.vendor, harness: m.harness, value: m.cost as number, tip: `${m.model} · ${m.harness}\n$${(m.cost as number).toFixed(2)}` }))
+      .sort((a, b) => a.value - b.value),
+    label: (v) => `$${v.toFixed(2)}`,
+  },
+  {
+    id: 'tokens',
+    accent: 'var(--a-tok)',
+    title: 'output tokens',
+    subtitle: 'Mean output tokens per game, reasoning included · Lower is better',
+    bars: perModel
+      .map((m) => ({ model: m.model, vendor: m.vendor, harness: m.harness, value: m.outTokens, tip: `${m.model} · ${m.harness}\n${fmtTok(m.outTokens)} output tokens` }))
+      .sort((a, b) => a.value - b.value),
+    label: (v) => fmtTok(v),
+  },
+];
+
+// Scatter plots: one frame, an optional log x-axis, faint dots for single games and labelled dots
+// for each model's mean.
+type Pt = { x: number; y: number; vendor: string; tip: string; label?: string };
+type Scatter = {
+  id: string;
+  accent: string;
+  title: string;
+  subtitle: string;
+  note?: string;
+  xLabel: string;
+  log: boolean;
+  xTicks: number[];
+  xFmt: (v: number) => string;
+  games: Pt[];
+  means: Pt[];
+};
+const fmtInt = (v: number) => Math.round(v).toLocaleString('en-US');
+const scatters: Scatter[] = [
+  {
+    id: 'cost-vs-pass',
+    accent: 'var(--a-vs)',
+    title: 'score vs. cost',
+    subtitle: 'Mean passengers against cost per game · Up and left is better',
+    xLabel: 'Cost per game (log scale)',
+    log: true,
+    xTicks: [0.1, 1, 10, 100],
+    xFmt: (v) => (v < 1 ? `$${v.toFixed(2)}` : `$${v}`),
+    games: [],
+    means: perModel
+      .filter((m) => m.cost != null)
+      .map((m) => ({ x: m.cost as number, y: m.passengers, vendor: m.vendor, label: m.model, tip: `${m.model} · ${m.harness}\n${fmtInt(m.passengers)} · $${(m.cost as number).toFixed(2)}` })),
+  },
+];
+const switcher: { id: string; accent: string; title: string }[] = [
+  charts[0],
+  scatters[0],
+  ...charts.slice(1),
+];
+// Cheapest model first. A model joins the line when it delivers more passengers than every cheaper one.
+const frontier = (means: Pt[]) => {
+  const sorted = [...means].sort((a, b) => a.x - b.x || b.y - a.y);
+  const line: Pt[] = [];
+  let best = -Infinity;
+  for (const p of sorted) if (p.y > best) { line.push(p); best = p.y; }
+  return line;
+};
+const SW = 680, SH = 400, sL = 64, sR = 36, sT = 18, sB = 328;
+const scatterLayout = (s: Scatter) => {
+  const xs = [...s.games, ...s.means].map((p) => p.x);
+  const lo = s.log ? Math.min(s.xTicks[0] / 2, ...xs) : 0;
+  const hi = Math.max(s.xTicks[s.xTicks.length - 1], ...xs);
+  const tx = (v: number) => (s.log ? Math.log10(v) : v);
+  const X = (v: number) => sL + ((tx(v) - tx(lo)) / (tx(hi) - tx(lo))) * (SW - sL - sR);
+  // Round y ticks: steps of 1,000 passengers up to just above the highest game.
+  const yMax = Math.ceil(Math.max(...[...s.games, ...s.means].map((p) => p.y)) / 1000) * 1000;
+  const Y = (v: number) => sB - (v / yMax) * (sB - sT);
+  const yTicks = Array.from({ length: yMax / 1000 + 1 }, (_, i) => i * 1000);
+  // Place each mean's label to the right of its dot, or to the left if that would overlap a label
+  // already placed, then nudge down if both sides are taken.
+  // Every model dot is an obstacle from the start, so no label sits on a dot.
+  const boxes: { x0: number; x1: number; y0: number; y1: number }[] = s.means.map((p) => {
+    const cx = X(p.x), cy = Y(p.y);
+    return { x0: cx - 8, x1: cx + 8, y0: cy - 8, y1: cy + 8 };
+  });
+  const labels = s.means.map((p) => {
+    // About 5.2 units per character at the label's 12px size (measured), plus a little air.
+    const cx = X(p.x), cy = Y(p.y), w = (p.label?.length ?? 0) * 5.2 + 4;
+    const at = (right: boolean, dy: number) => {
+      const x0 = right ? cx + 10 : cx - 10 - w;
+      return { right, dy, b: { x0, x1: x0 + w, y0: cy + dy - 10, y1: cy + dy + 3 } };
+    };
+    // Score a candidate by how much it overlaps what is already placed; off-plot candidates lose.
+    const cost = (c: ReturnType<typeof at>) =>
+      (c.b.x0 < sL - 40 || c.b.x1 > SW || c.b.y0 < 0 || c.b.y1 > sB ? 1e6 : 0) +
+      boxes.reduce((t, o) => t + Math.max(0, Math.min(c.b.x1, o.x1) - Math.max(c.b.x0, o.x0)) * Math.max(0, Math.min(c.b.y1, o.y1) - Math.max(c.b.y0, o.y0)), 0);
+    const candidates = [4, -12, 20, -28, 36].flatMap((dy) => [at(true, dy), at(false, dy)]);
+    const pick = candidates.reduce((best, c) => (cost(c) < cost(best) ? c : best));
+    boxes.push(pick.b);
+    return { right: pick.right, dy: pick.dy };
+  });
+  return { X, Y, yTicks, xTicks: s.xTicks.filter((t) => t >= lo && t <= hi), labels };
+};
+
+// Axis label in two lines: long names break before their last word.
+const labelLines = (model: string): [string, string] => {
+  const words = model.split(' ');
+  return words.length >= 3
+    ? [words.slice(0, -1).join(' '), words[words.length - 1]]
+    : [model, ''];
+};
+
+// One chart frame. Bars share a column width across charts so they line up visually.
+const W = 420, H = 380, plotTop = 28, plotBottom = 230, side = 16;
+const plotH = plotBottom - plotTop;
+const layout = (bars: Bar[]) => {
+  const band = (W - side * 2) / bars.length;
+  const barW = Math.min(44, band * 0.74);
+  const max = Math.max(...bars.map((b) => b.value)) * 1.08;
+  return bars.map((b, i) => {
+    const cx = side + band * i + band / 2;
+    const h = Math.max(3, (b.value / max) * plotH);
+    return { ...b, cx, x: cx - barW / 2, w: barW, y: plotBottom - h, h };
+  });
+};
+// A bar with 4px rounded top corners, anchored to the baseline.
+const barPath = (x: number, y: number, w: number) =>
+  `M${x},${plotBottom} V${y + 4} Q${x},${y} ${x + 4},${y} H${x + w - 4} Q${x + w},${y} ${x + w},${y + 4} V${plotBottom} Z`;
+const gridLines = [0.25, 0.5, 0.75, 1].map((f) => plotBottom - f * plotH);
+---
+
+<Layout title="mini-metro-bench" description="Ten models, five seeds each: passengers delivered, time and cost per game.">
+  <main class="bm">
+    <script is:inline>
+      // ?embed: just the charts, one at a time, for an iframe in a post.
+      if (new URLSearchParams(location.search).has('embed')) document.documentElement.classList.add('bm-embed');
+    </script>
+    <header class="hero">
+      <p class="kicker">Mini Metro agent benchmark · seeds 10–14</p>
+      <h1>mini-metro-bench</h1>
+      <p class="lede">
+        Ten models play the same five games of Mini Metro, each through its own agent harness. The score is passengers
+        delivered before a station overcrowds and the game ends.
+      </p>
+    </header>
+
+    <nav class="switch" aria-label="Chart">
+      {switcher.map((c, i) => (
+        <button type="button" data-chart={c.id} style={`--mark:${c.accent}`} aria-pressed={i === 0 ? 'true' : 'false'}>{c.title}</button>
+      ))}
+    </nav>
+
+    <div class="cards bars">
+      {charts.map((c) => {
+        const bars = layout(c.bars);
+        return (
+          <article class="card" data-chart={c.id} aria-labelledby={`t-${c.id}`}>
+            <h2 id={`t-${c.id}`}><span class="swatch" style={`background:${c.accent}`}></span>{c.title}</h2>
+            {c.note && <p class="note">{c.note}</p>}
+            <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${c.title}: ${c.bars.map((b) => `${b.model} ${c.label(b.value)}`).join(', ')}`}>
+              {gridLines.map((y) => <line class="grid" x1={side} x2={W - side} y1={y} y2={y} />)}
+              {bars.map((b) => {
+                return (
+                  <g class="col" data-tip={b.tip}>
+                    <path class={`bar v-${vendors.indexOf(b.vendor)}`} d={barPath(b.x, b.y, b.w)} />
+                    <text class="val" x={b.cx} y={b.y - 8} text-anchor="middle">{c.label(b.value)}</text>
+                    {logo[b.vendor] && <g><title>{b.vendor}</title><image class={`logo logo-${vendors.indexOf(b.vendor)}`} href={logo[b.vendor]} x={b.cx - 11} y={plotBottom + 12} width="22" height="22" preserveAspectRatio="xMidYMid meet" /></g>}
+                    <text class="name" transform={`translate(${b.cx + 2}, ${plotBottom + 48}) rotate(-50)`} text-anchor="end">
+                      <tspan x="0" dy="0">{labelLines(b.model)[0]}</tspan>
+                      {labelLines(b.model)[1] && <tspan x="0" dy="1.2em">{labelLines(b.model)[1]}</tspan>}
+                    </text>
+                  </g>
+                );
+              })}
+            </svg>
+          </article>
+        );
+      })}
+    </div>
+
+    <div class="cards scatters">
+      {scatters.map((s) => {
+        const { X, Y, yTicks, xTicks, labels } = scatterLayout(s);
+        return (
+          <article class="card solo" data-chart={s.id} aria-labelledby={`t-${s.id}`}>
+            <h2 id={`t-${s.id}`}><span class="swatch" style={`background:${s.accent}`}></span>{s.title}</h2>
+            <svg viewBox={`0 0 ${SW} ${SH}`} role="img" aria-label={`${s.title}: ${s.means.map((p) => p.tip.replace('\n', ' ')).join('; ')}`}>
+              {yTicks.map((t) => <line class="grid" x1={sL} x2={SW - sR} y1={Y(t)} y2={Y(t)} />)}
+              {xTicks.map((t) => <line class="grid" x1={X(t)} x2={X(t)} y1={sT} y2={sB} />)}
+              {yTicks.map((t) => <text class="axis" x={sL - 10} y={Y(t) + 4} text-anchor="end">{fmtInt(t)}</text>)}
+              <line class="baseline" x1={sL} x2={SW - sR} y1={sB} y2={sB} />
+              {xTicks.map((t) => <text class="axis" x={X(t)} y={sB + 20} text-anchor="middle">{s.xFmt(t)}</text>)}
+              <text class="axis axis-title" x={(sL + SW - sR) / 2} y={sB + 42} text-anchor="middle">{s.xLabel}</text>
+              <polyline class="front" points={frontier(s.means).map((p) => `${X(p.x)},${Y(p.y)}`).join(' ')} />
+              {s.means.map((p, i) => {
+                const cx = X(p.x), cy = Y(p.y), { right, dy } = labels[i];
+                return (
+                  <g class={`pt mean v-${vendors.indexOf(p.vendor)}`} data-tip={p.tip}>
+                    <circle class="hit" cx={cx} cy={cy} r="12" />
+                    <circle class="dot" cx={cx} cy={cy} r="5.5" />
+                    <text class="plabel" x={right ? cx + 10 : cx - 10} y={cy + dy} text-anchor={right ? 'start' : 'end'}>{p.label}</text>
+                  </g>
+                );
+              })}
+            </svg>
+          </article>
+        );
+      })}
+    </div>
+
+    <footer class="method">
+      <h2>Method</h2>
+      <p>
+        Every game uses the same rules, the same London map and the same four game tools. A game counts once it ends on
+        its own; a game cut off by a usage limit is replayed from the start. Luna 6, 6.1 Terra and 6.2 Sol run in
+        OpenAI's Codex CLI; Opus 5.5, Sonnet 5.5 and Haiku 5.5 run in Claude Code; GLM-5.3-Flash runs in ZCode and DeepSeek V4.1 Flash 1017 in DeepSeek Harness, both through
+        Sail's API; Gemini 4 Hydrogen and Gemini 4 Neon run in Antigravity. Costs are estimates at list price, not bills: as Claude Code reports them for the Claude models, and from token counts for the rest. GLM-5.3-Flash uses Z.ai's price, since Sail publishes none for it, and the two Gemini models use the Gemini API's paid Standard price, though it played on an Antigravity subscription. Time is wall-clock
+        time for the whole game, model and game server together. Antigravity keeps its session, so a Hydrogen game cut off
+        by a usage limit resumes where it stopped instead; its time, and Neon's, is the sum of every call's model and game time, without
+        the waits between sessions. ZCode does not pass the game server's rules briefing to
+        the model, so GLM-5.3-Flash gets the same briefing at the top of its prompt instead.
+      </p>
+    </footer>
+
+    <div class="tip" role="tooltip" hidden></div>
+  </main>
+
+  <script>
+    const tip = document.querySelector<HTMLElement>('.bm .tip')!;
+    // .bm is transformed (it breaks out of the text column), which would make it the frame for a
+    // fixed-position child; on <body> the tooltip is placed against the viewport.
+    document.body.appendChild(tip);
+    document.querySelectorAll<SVGElement>('.bm [data-tip]').forEach((el) => {
+      el.addEventListener('pointerenter', () => {
+        tip.textContent = el.dataset.tip!;
+        tip.hidden = false;
+        el.classList.add('hot');
+        // Anchor to the bar: centred just above its top, or below it if there's no room.
+        const bar = (el.querySelector('.bar') ?? el).getBoundingClientRect();
+        const gap = 8, w = tip.offsetWidth, h = tip.offsetHeight;
+        const left = Math.min(Math.max(8, bar.left + bar.width / 2 - w / 2), window.innerWidth - w - 8);
+        const top = bar.top - h - gap >= 8 ? bar.top - h - gap : bar.bottom + gap;
+        tip.style.transform = `translate(${Math.round(left)}px, ${Math.round(top)}px)`;
+      });
+      el.addEventListener('pointerleave', () => { tip.hidden = true; el.classList.remove('hot'); });
+    });
+
+    if (document.documentElement.classList.contains('bm-embed')) {
+      const buttons = [...document.querySelectorAll<HTMLButtonElement>('.bm .switch button')];
+      const cards = [...document.querySelectorAll<HTMLElement>('.bm .bars .card, .bm .scatters .card')];
+      const show = (id: string) => {
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.chart === id)));
+        cards.forEach((c) => c.classList.toggle('is-on', c.dataset.chart === id));
+      };
+      buttons.forEach((b) => b.addEventListener('click', () => show(b.dataset.chart!)));
+      show(buttons[0].dataset.chart!);
+      // Follow the post's light/dark toggle.
+      try {
+        const host = parent.document.documentElement;
+        const sync = () => document.documentElement.setAttribute('data-theme', host.getAttribute('data-theme') || 'light');
+        sync();
+        new MutationObserver(sync).observe(host, { attributes: true, attributeFilter: ['data-theme'] });
+      } catch {}
+    }
+  </script>
+
+  <style>
+    .bm {
+      /* OpenAI black and DeepSeek blue, both taken from their logo files; Z.ai gold. */
+      --v0: #1c1b19; --v1: #4d6bfe; --v2: #dfa82a; --v3: #c15f3c; --v4: #2a9d8f;
+      --a-pass: #f0c400; --a-time: #f39200; --a-cost: #e8392f; --a-tok: #8a6dd8; --a-vs: #3b6cff;
+      /* Wider than the site's text column: three charts need the room. Centred on the viewport. */
+      width: min(78rem, calc(100vw - 2.5rem));
+      position: relative; left: 50%; transform: translateX(-50%);
+      padding: 2.5rem 0 4rem;
+    }
+    /* On the dark theme a black bar would vanish, so OpenAI flips to off-white. */
+    :global(html[data-theme='dark']) .bm { --v0: #e9e6df; --v1: #4d6bfe; --v2: #e5b23a; --v3: #d97757; --v4: #3fb8a8; }
+    .hero { max-width: 42rem; margin-bottom: 2rem; }
+    .kicker { font-size: 0.82rem; color: var(--muted); margin: 0 0 0.6rem; }
+    h1 { font-size: 2.1rem; line-height: 1.12; margin: 0 0 0.9rem; font-weight: 500; }
+    .lede { font-size: 1.05rem; line-height: 1.55; margin: 0; }
+
+    .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    .cards.bars { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    @media (max-width: 1100px) { .cards.bars { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .card { border: 1px solid var(--border); border-radius: 14px; padding: 1.4rem 1.4rem 0.6rem; background: var(--bg); }
+    .card h2 { display: flex; align-items: center; gap: 0.6rem; font-size: 1.75rem; font-weight: 500; line-height: 1.1; margin: 0 0 0.75rem; }
+    .swatch { width: 1.05rem; height: 1.05rem; flex: none; }
+    .sub { color: var(--muted); font-size: 0.9rem; line-height: 1.4; margin: 0; }
+    .note { color: var(--muted); font-size: 0.8rem; line-height: 1.4; margin: 0.3rem 0 0; opacity: 0.85; }
+
+    svg { width: 100%; height: auto; display: block; overflow: visible; margin-top: 0.5rem; }
+    .grid { stroke: var(--border); stroke-width: 1.5; stroke-dasharray: 2 5; stroke-linecap: round; }
+    .v-0 { --c: var(--v0); } .v-1 { --c: var(--v1); } .v-2 { --c: var(--v2); } .v-3 { --c: var(--v3); } .v-4 { --c: var(--v4); }
+    .bar { fill: var(--c); }
+    .col { cursor: default; }
+    .col.hot .bar { opacity: 0.82; }
+    .val { fill: var(--text); font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+    /* The OpenAI mark is black; flip it to white on the dark theme so it stays visible. */
+    :global(html[data-theme='dark']) .bm .logo-0,
+    :global(html[data-theme='dark']) .bm .logo-3 { filter: invert(1); }
+    .name { fill: var(--text); font-size: 13px; }
+
+    .scatters { width: min(52rem, 100%); margin: 1rem auto 0; grid-template-columns: minmax(0, 1fr); }
+    .front { fill: none; stroke: #b5b5b5; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    :global(html[data-theme='dark']) .bm .front { stroke: #6e6a62; }
+    .axis { fill: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+    .axis-title { font-size: 11px; }
+    .baseline { stroke: var(--muted); stroke-width: 1; opacity: 0.6; }
+    .pt { cursor: default; }
+    .pt .hit { fill: transparent; }
+    .pt .dot { fill: var(--c); stroke: var(--bg); stroke-width: 2; }
+    .pt.game .dot { opacity: 0.45; }
+    .pt.hot .dot { opacity: 1; stroke: var(--text); }
+    .plabel { fill: var(--c); font-size: 13px; font-weight: 600; paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
+
+    .method { margin-top: 2.5rem; max-width: 42rem; }
+    .method h2 { font-size: 1.05rem; font-weight: 600; margin: 0; }
+    .method p { color: var(--muted); line-height: 1.6; font-size: 0.92rem; margin: 0.5rem 0 0; }
+    .tip { position: fixed; left: 0; top: 0; z-index: 10; pointer-events: none; white-space: pre-line; background: var(--text); color: var(--bg); font-size: 0.8rem; line-height: 1.4; padding: 0.45rem 0.65rem; border-radius: 6px; max-width: 20rem; }
+
+    /* Embedded in a post: the text column's width, one chart at a time, picked from a row of tabs. */
+    .switch { display: none; }
+    :global(html.bm-embed) .switch { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 0.85rem; }
+    .switch button {
+      all: unset;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      color: var(--muted);
+      font-size: 0.84rem;
+      line-height: 1.2;
+      padding: 0.32rem 0.7rem 0.32rem 0.48rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+    }
+    .switch button::before {
+      content: "";
+      width: 0.55rem;
+      height: 0.55rem;
+      border-radius: 1px;
+      background: var(--mark, var(--border));
+      flex: none;
+    }
+    .switch button:hover { color: var(--text); border-color: var(--muted); }
+    .switch button:focus-visible { outline: 1px solid var(--muted); outline-offset: 2px; }
+    .switch button[aria-pressed='true'] { color: var(--bg); background: var(--text); border-color: var(--text); }
+    :global(html.bm-embed) .bm { width: auto; position: static; left: auto; transform: none; padding: 0; }
+    :global(html.bm-embed) .hero,
+    :global(html.bm-embed) .method { display: none; }
+    :global(html.bm-embed) .cards { display: block; max-width: none; margin: 0; }
+    :global(html.bm-embed) .card { border: 0; border-radius: 0; padding: 0; background: transparent; }
+    :global(html.bm-embed) .bars .card:not(.is-on),
+    :global(html.bm-embed) .scatters .card:not(.is-on) { display: none; }
+    :global(html.bm-embed) .bars .card h2,
+    :global(html.bm-embed) .scatters .card h2 { display: none; }
+    :global(html.bm-embed) .scatters { width: auto; margin-top: 0; }
+    :global(html.bm-embed) .note { margin: 0; }
+    :global(html.bm-embed .site-header),
+    :global(html.bm-embed .content > .social),
+    :global(html.bm-embed .font-playground) { display: none !important; }
+    :global(html.bm-embed .content) { max-width: none; min-height: 0; margin: 0; padding: 0; }
+    :global(html.bm-embed .content > main) { animation: none; margin: 0; padding: 0; }
+    :global(html.bm-embed), :global(html.bm-embed body) { margin: 0; padding: 0; min-height: 0; height: auto; }
+
+    @media (max-width: 980px) {
+      .cards.bars { grid-template-columns: 1fr; max-width: 34rem; }
+    }
+    @media (max-width: 560px) {
+      h1 { font-size: 1.6rem; }
+      .card h2 { font-size: 1.4rem; }
+    }
+  </style>
+</Layout>
