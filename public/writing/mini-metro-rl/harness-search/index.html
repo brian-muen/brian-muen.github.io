@@ -616,12 +616,13 @@ function makeFilm(o) {
     else btn.textContent = playing ? 'Pause' : 'Play';
   }
   function stop() { if (timer) { clearInterval(timer); timer = null; } setPlayIcon(false); }
+  const labelOf = (sd) => (o.labels && o.labels[sd] != null ? o.labels[sd] : sd);
   function setSeed(sd) {
     stop(); seedShown = sd; idx = 0; const scrub = q('filmscrub'); if (scrub) scrub.max = o.counts[sd] - 1; load(sd);
     const a = G[gk(BASE, sd)], b = G[gk(FINAL, sd)];
-    q('gifcap').textContent = `Seed ${sd}: original ${fmt(a.deliveries)} delivered in ${fmt(a.seconds)} s${a.end === 'game_over' ? '' : ' (player stopped early)'}, final ${fmt(b.deliveries)} in ${fmt(b.seconds)} s. Each frame is ${o.step} s of game time.`;
+    q('gifcap').textContent = `Seed ${labelOf(sd)}: original ${fmt(a.deliveries)} delivered in ${fmt(a.seconds)} s${a.end === 'game_over' ? '' : ' (player stopped early)'}, final ${fmt(b.deliveries)} in ${fmt(b.seconds)} s. Each frame is ${o.step} s of game time.`;
     const tabs = q('giftabs'); tabs.replaceChildren();
-    for (const k of o.seeds) { const bt = el('button', { type: 'button', 'aria-pressed': String(k === sd), text: `Seed ${k}` }); bt.onclick = () => setSeed(k); tabs.append(bt); }
+    for (const k of o.seeds) { const bt = el('button', { type: 'button', 'aria-pressed': String(k === sd), text: `Seed ${labelOf(k)}` }); bt.onclick = () => setSeed(k); tabs.append(bt); }
     draw();
   }
   q('filmplay').onclick = () => {
@@ -634,7 +635,7 @@ function makeFilm(o) {
 }
 const onlyParts = new URLSearchParams(location.search).get('only');
 const showPart = (id) => !onlyParts || onlyParts.split(',').includes(id);
-if (showPart('watch')) makeFilm({ pre: '', suffix: '', dir: 'frames/s', counts: FILM, step: FILM_STEP, seeds: [4, 5, 6] });
+if (showPart('watch')) makeFilm({ pre: '', suffix: '', dir: 'frames/s', counts: FILM, step: FILM_STEP, seeds: [4, 6], labels: { 4: 1, 6: 2 } });
 const SOLFILM = { 4: 81, 5: 82, 6: 68 }; /* frame counts per seed, filled in once the Sol frames are rendered */
 if (showPart('check') && SOLFILM) makeFilm({ pre: 'sol', suffix: '@sol', dir: 'frames/sol', counts: SOLFILM, step: FILM_STEP, seeds: [4, 5, 6] });
 else $('solfilmbox')?.remove();
