@@ -1526,6 +1526,10 @@ p.muted:has(+ .repo) {
   text-decoration: none;
 }
 
+.repo a + a {
+  margin-left: 1rem;
+}
+
 .repo a:hover,
 .repo a:focus-visible {
   color: var(--text);

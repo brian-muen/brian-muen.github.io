@@ -1,10 +1,11 @@
 ---
 title: Training an agent to play Mini Metro
-date: 2026-11-27
+date: 2026-12-05
 description: Representing Mini Metro as a graph, cloning LLM experts, and fine-tuning with RL.
 draft: false
 authors: [Brian Wang, Conan Chen, Caleb Kha-Uong]
 repo: https://github.com/brian-muen/mini-metro-bench
+x: https://x.com/brianmuen/status/2129239154215329857
 ---
 
 <!-- Draft skeleton from the outline doc. Bullets are notes to turn into prose. -->

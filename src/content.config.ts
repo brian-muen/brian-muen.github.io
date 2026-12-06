@@ -13,6 +13,8 @@ const writing = defineCollection({
     authors: z.array(z.string()).optional(),
     /** Code link shown above the rule under the byline. */
     repo: z.string().url().optional(),
+    /** X post shown beside the repo link. */
+    x: z.string().url().optional(),
   }),
 });
 

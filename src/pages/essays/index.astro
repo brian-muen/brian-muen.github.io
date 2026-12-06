@@ -9,7 +9,7 @@ const byDate = (a: typeof allPosts[0], b: typeof allPosts[0]) =>
 const posts = allPosts.filter((p) => !p.id.startsWith('archive/')).sort(byDate);
 const archive = allPosts.filter((p) => p.id.startsWith('archive/')).sort(byDate);
 
-const fmt = new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+const fmt = new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
 ---
 
 <Layout title="Essays — brian wang" description="Essays">
