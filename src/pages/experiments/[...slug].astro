@@ -218,7 +218,7 @@ const bibtex = [
     const tocExp = document.querySelector<HTMLAnchorElement>('.toc a[data-slug="experiments"]');
     if (tocExp) {
       const sub = questions
-        .map((h, i) => `<li><a href="#${h.id}" data-slug="${h.id}"><span class="mark">${h.dataset.status === 'Answered' ? '●' : '○'}</span>${i + 1}. ${qtexts[i]}</a></li>`)
+        .map((h, i) => `<li><a href="#${h.id}" data-slug="${h.id}"><span class="mark">${h.dataset.status === 'Answered' ? '●' : '○'}</span>${qtexts[i]}</a></li>`)
         .join('');
       tocExp.insertAdjacentHTML('afterend', `<ol>${sub}</ol>`);
     }

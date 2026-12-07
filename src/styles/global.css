@@ -3733,9 +3733,9 @@ article details.more[open] > summary { margin-bottom: 0.5rem; }
   font-size: 0.75rem;
 }
 .toc .mark { margin-right: 0.3rem; }
+.toc ol ol { list-style: none; }
 .toc ol ol a {
   display: block;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+  text-decoration: none;
+  line-height: 1.35;
 }
