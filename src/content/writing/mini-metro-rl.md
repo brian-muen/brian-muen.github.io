@@ -12,7 +12,7 @@ x: https://x.com/brianmuen/status/2129239154215329857
 
 <video src="/writing/mini-metro-rl/title.mp4" width="1920" height="980" autoplay muted loop playsinline></video>
 
-We trained a 1M parameter GNN policy that can play Mini Metro. It is able to achieve an average score of 2,165 deliveries (n=128), and reaches a maximum score of 3,808. Along the way, we made a replication of the Mini Metro game environment, benchmarked frontier models, and made a meta-harness for better model gameplay.
+We trained a 1M parameter GNN policy ([HuggingFace](https://huggingface.co/brownian-m/mini-metro-rl)) that can play Mini Metro. It is able to achieve an average score of 2,165 deliveries (n=128), and reaches a maximum score of 3,808. Along the way, we made a replication of the Mini Metro game environment, benchmarked frontier models, and made a meta-harness for better model gameplay.
 
 ## Introduction
 
@@ -307,6 +307,8 @@ Another main thing we focused on was making our PPO updates fast. Given the grap
 After plateauing at around 1.3k deliveries with no clear path forward, we used Neon to make the final push towards our final best score of 2,100. We gave it access to some L40s and had it try out different small experiments before deciding on the best way to make a breakthrough. It ended up using around 251 GPU-hours to get the final policy.
 
 The main thing that allowed the policy to escape the 1.3k plateau was using larger batch sizes. Initially, each batch was 12 parallel environments rolled out for 128 steps (1,536 samples / update). The weights were then updated using minibatches of 64 over 4 epochs. The later updates used 256 parallel environments rolled out for 128 steps (32,768 samples / update, and minibatches of 4,096 over 1 epoch). This bigger batch size resulted in richer gradients and allowed the policy to quickly climb to ~1.7k deliveries.
+
+<video src="/writing/mini-metro-rl/policy-seed1000.mp4" width="1920" height="1080" autoplay muted loop playsinline style="cursor: pointer; width: 100%; height: auto;" onclick="this.paused ? this.play() : this.pause()" title="Click to pause or play"></video>
 
 <img src="/writing/mini-metro-rl/ppo-validation-places.png" alt="Mean validation deliveries against PPO decisions since behaviour cloning. Dashed lines mark where a score sits on the London leaderboard. The red run ends at the champion.">
 

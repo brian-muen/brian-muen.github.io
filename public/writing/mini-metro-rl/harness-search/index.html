@@ -489,10 +489,10 @@ function drawFlow(animate) {
     svg.append(path); FLN.edges.push({ c, par, path });
     const lab = FLOW.label[c]; if (lab) { const t = svgel('text', { x: cx + 2, y: cy - 6, class: 'el', 'data-round': round(c) }); t.textContent = lab; svg.append(t); FLN.labels[c] = t; } }
   for (const c of MAIN) { const [x, y] = at(c); const m = tune(c).mean; const g = svgel('g', { class: 'node', tabindex: '0', role: 'button', 'data-round': round(c), 'aria-label': `${c}, tuning mean ${fmt(m)}. Press Enter for details` });
-    const box = svgel('rect', { x, y, width: NW, height: NH, rx: 8 }); box.style.fill = `color-mix(in srgb, ${COLOR(c)} 34%, var(--card))`; box.dataset.base = COLOR(c); g.append(box); FLN.rects[c] = box;
-    const t1 = svgel('text', { x: x + 12, y: y + 20, class: 'nt' }); t1.textContent = c; g.append(t1);
-    if (c === FINAL) { const fb = svgel('text', { x: x + NW - 12, y: y + 20, class: 'ns', 'text-anchor': 'end', style: 'fill:var(--accent)' }); fb.textContent = 'final'; g.append(fb); }
-    const t2 = svgel('text', { x: x + 12, y: y + 42, class: 'nscore' }); t2.textContent = fmt(m); g.append(t2);
+    const ink = round(c) === 3 ? '#111' : '#fff'; const box = svgel('rect', { x, y, width: NW, height: NH, rx: 8 }); box.style.fill = COLOR(c); box.dataset.base = COLOR(c); g.append(box); FLN.rects[c] = box;
+    const t1 = svgel('text', { x: x + 12, y: y + 20, class: 'nt', style: `fill:${ink}` }); t1.textContent = c; g.append(t1);
+    if (c === FINAL) { const fb = svgel('text', { x: x + NW - 12, y: y + 20, class: 'ns', 'text-anchor': 'end', style: `fill:${ink}` }); fb.textContent = 'final'; g.append(fb); }
+    const t2 = svgel('text', { x: x + 12, y: y + 42, class: 'nscore', style: `fill:${ink}` }); t2.textContent = fmt(m); g.append(t2);
     /* hover and selection only toggle styles: rebuilding the chart here would swap the element under the cursor and eat the click */
     const on = () => { if (flowBusy || arm === c) return; clearTimeout(hideTimer); flowHover = c; applyFlowState(); reveal(c); }, off = () => { if (arm === c) arm = null; if (flowBusy) return; flowHover = null; applyFlowState(); settle(); };
     g.addEventListener('mouseenter', on); g.addEventListener('mouseleave', off); g.addEventListener('focus', () => { if (g.matches(':focus-visible')) on(); }); g.addEventListener('blur', off);
@@ -586,7 +586,7 @@ function startBuild(svg) {
 }
 $('flowplay').onclick = () => { if (!flowBusy) drawFlow(true); };
 (function () {
-  const k = $('flowkey'); const sw = (c) => el('i', { style: `background:color-mix(in srgb, ${COLOR(c)} 34%, var(--card));border-color:${COLOR(c)}` });
+  const k = $('flowkey'); const sw = (c) => el('i', { style: `background:${COLOR(c)};border-color:${COLOR(c)}` });
   for (const [name, c] of [['round 0', BASE], ['round 1', 'r1-a'], ['round 2', 'r2-a'], ['round 3', FINAL]]) k.append(el('span', {}, [sw(c), name]));
 })();
 
