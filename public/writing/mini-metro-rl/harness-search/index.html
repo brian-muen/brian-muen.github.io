@@ -476,7 +476,7 @@ const FLOW = {
   label: { 'r1-a': 'step tool: autopilot', 'r1-b': 'wait tool: advisor', 'r2-a': 'line architect', 'r2-b': 'fleet guard', 'r3-a': 'aim the drops', 'r3-b': 'aim and escalate' },
 };
 const NW = 178, NH = 52, COLX = [10, 258, 506, 754];
-let flowHover = null, picked = null, ladderSel = FINAL, flowBusy = false;
+let flowHover = null, picked = null, ladderSel = FINAL, flowBusy = false, arm = null, buildGen = 0;
 const ancestry = (c) => { const out = new Set(); while (c) { out.add(c); c = C[c].parent; } return out; };
 let FLN = null;
 function drawFlow(animate) {
@@ -494,9 +494,10 @@ function drawFlow(animate) {
     if (c === FINAL) { const fb = svgel('text', { x: x + NW - 12, y: y + 20, class: 'ns', 'text-anchor': 'end', style: 'fill:var(--accent)' }); fb.textContent = 'final'; g.append(fb); }
     const t2 = svgel('text', { x: x + 12, y: y + 42, class: 'nscore' }); t2.textContent = fmt(m); g.append(t2);
     /* hover and selection only toggle styles: rebuilding the chart here would swap the element under the cursor and eat the click */
-    const on = () => { if (flowBusy) return; clearTimeout(hideTimer); flowHover = c; applyFlowState(); reveal(c); }, off = () => { if (flowBusy) return; flowHover = null; applyFlowState(); settle(); };
+    const on = () => { if (flowBusy || arm === c) return; clearTimeout(hideTimer); flowHover = c; applyFlowState(); reveal(c); }, off = () => { if (arm === c) arm = null; if (flowBusy) return; flowHover = null; applyFlowState(); settle(); };
     g.addEventListener('mouseenter', on); g.addEventListener('mouseleave', off); g.addEventListener('focus', () => { if (g.matches(':focus-visible')) on(); }); g.addEventListener('blur', off);
-    g.addEventListener('click', () => { if (!flowBusy) pickHarness(c); }); g.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !flowBusy) { e.preventDefault(); pickHarness(c); } });
+    const pick = () => { if (flowBusy) { buildGen++; flowBusy = false; } if (picked === c) { if (g.matches(':hover')) arm = c; closeFlow(); } else { arm = null; pickHarness(c); } };
+    g.addEventListener('click', pick); g.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); pick(); } });
     svg.append(g); FLN.nodes[c] = g; }
   applyFlowState();
   if (animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) startBuild(svg);
@@ -533,16 +534,45 @@ function showBelow(c) {
   $('flowdetail').replaceChildren(...harnessNodes(c, false));
 }
 function pickHarness(c) { picked = c; ladderSel = c; drawLadder(); drawDetail(); applyFlowState(); reveal(c); }
-document.addEventListener('click', (e) => {
-  if (flowBusy) return;
-  if (e.target.closest('.node, #flowbelow')) return;
-  if (picked === null && !$('flowbelow').classList.contains('on')) return;
-  picked = null;
-  applyFlowState();
-  settle();
-});
+function closeFlow() {
+  picked = null; flowHover = null; clearTimeout(hideTimer);
+  if (FLN) applyFlowState();
+  const box = $('flowbelow'); box.classList.remove('on'); box.setAttribute('aria-hidden', 'true'); shown = null;
+}
+/* pointerdown, not click: opening the card shifts the page and the click never fires. */
+function dismissFlow(e) {
+  if (e) {
+    if (e.button != null && e.button !== 0) return;
+    const t = e.target;
+    if (t instanceof Element) {
+      if (t.closest('.node') || t.closest('#ladder .row')) return;
+      if (t.closest('#flowbelow') && t.closest('summary, pre, a, button, input')) return;
+    }
+  }
+  if (flowBusy) { buildGen++; flowBusy = false; }
+  arm = null;
+  if (picked == null && !$('flowbelow').classList.contains('on')) return;
+  closeFlow();
+}
+document.addEventListener('pointerdown', dismissFlow, true);
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') dismissFlow(null); });
+if (window.parent !== window && (new URLSearchParams(location.search).get('only') || '').split(',').includes('flow')) {
+  try {
+    const parentDoc = window.parent.document;
+    const onParent = (e) => {
+      if (e.type === 'keydown' && e.key !== 'Escape') return;
+      if (e.type === 'pointerdown' && e.button !== 0) return;
+      const frame = window.frameElement, t = e.target;
+      if (frame && (t === frame || (t instanceof Element && frame.contains(t)))) return;
+      dismissFlow(null);
+    };
+    parentDoc.addEventListener('pointerdown', onParent, true);
+    parentDoc.addEventListener('keydown', onParent, true);
+    window.addEventListener('pagehide', () => { parentDoc.removeEventListener('pointerdown', onParent, true); parentDoc.removeEventListener('keydown', onParent, true); });
+  } catch (e) {}
+}
 function startBuild(svg) {
-  flowBusy = true; const D = 1100, ease = 'cubic-bezier(0.22, 1, 0.36, 1)';
+  flowBusy = true; const gen = ++buildGen, D = 1100, ease = 'cubic-bezier(0.22, 1, 0.36, 1)';
   for (let r = 0; r <= 3; r++) {
     const t0 = r * D;
     svg.querySelectorAll(`.edge[data-round="${r}"]`).forEach((p, i) => { const len = p.getTotalLength(); p.style.strokeDasharray = len;
@@ -552,7 +582,7 @@ function startBuild(svg) {
       g.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 440, delay: t0 + 320 + i * 100, easing: ease, fill: 'backwards' });
     });
   }
-  setTimeout(() => { flowBusy = false; flowHover = null; pickHarness(FINAL); }, 4 * D + 700);
+  setTimeout(() => { if (gen !== buildGen) return; flowBusy = false; flowHover = null; pickHarness(FINAL); }, 4 * D + 700);
 }
 $('flowplay').onclick = () => { if (!flowBusy) drawFlow(true); };
 (function () {
