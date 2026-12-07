@@ -303,6 +303,49 @@ The baseline is the <a href="https://github.com/brian-muen/dynamically-chunked-w
 <figcaption>Will show whether rollouts without the KV cache close the gap. The full grid should score the same both ways.</figcaption>
 </figure>
 
+<h3 class="question" data-status="Answered" data-date="Dec 7">Does grouping reach a given loss with less compute?</h3>
+<p class="answer">No: the grouped model spends fewer FLOPs per step but needs more steps, and the two reach every loss level at about the same total compute.</p>
+
+<figure class="fig">
+<svg class="chart" viewBox="0 0 680 300" role="img" aria-label="Training loss against cumulative training FLOPs for both models, log loss scale.">
+<line class="baseline" x1="56" x2="662" y1="260" y2="260"/>
+<text class="tick" x="48" y="264.0" text-anchor="end">0.03</text>
+<line class="grid" x1="56" x2="662" y1="199.5" y2="199.5"/>
+<text class="tick" x="48" y="203.5" text-anchor="end">0.1</text>
+<line class="grid" x1="56" x2="662" y1="139.0" y2="139.0"/>
+<text class="tick" x="48" y="143.0" text-anchor="end">0.3</text>
+<line class="grid" x1="56" x2="662" y1="78.5" y2="78.5"/>
+<text class="tick" x="48" y="82.5" text-anchor="end">1</text>
+<line class="grid" x1="56" x2="662" y1="18.0" y2="18.0"/>
+<text class="tick" x="48" y="22.0" text-anchor="end">3</text>
+<text class="tick" x="56.0" y="284" text-anchor="middle">0</text>
+<text class="tick" x="177.2" y="284" text-anchor="middle">100</text>
+<text class="tick" x="298.4" y="284" text-anchor="middle">200</text>
+<text class="tick" x="419.6" y="284" text-anchor="middle">300</text>
+<text class="tick" x="540.8" y="284" text-anchor="middle">400</text>
+<text class="tick" x="662.0" y="284" text-anchor="middle">500</text>
+<text class="axis-title" x="359.0" y="298" text-anchor="middle">Training compute (PFLOPs)</text>
+<text class="axis-title" x="14" y="139.0" text-anchor="middle" transform="rotate(-90 14 139.0)">Flow-matching loss</text>
+<polyline class="series" fill="none" stroke="var(--series-1)" pathLength="1" points="56.3,18.0 59.9,18.0 63.3,18.0 66.9,18.0 70.3,19.1 73.9,40.6 77.3,61.8 80.9,83.1 84.5,103.4 87.9,121.6 91.5,130.1 94.9,146.5 98.5,158.4 101.9,165.7 105.5,174.9 108.9,179.9 112.5,185.1 116.2,187.6 119.5,190.0 123.2,191.5 126.5,194.4 130.2,196.4 133.5,196.7 137.2,197.8 140.8,198.7 144.2,199.7 147.8,199.9 151.2,201.6 154.8,201.9 158.2,202.2 161.8,204.6 165.5,203.4 168.8,205.4 172.5,205.4 175.8,205.6 179.5,206.9 182.8,206.4 186.4,208.0 190.1,208.4 193.4,209.0 197.1,209.6 200.4,210.1 204.1,210.7 207.4,209.6 211.1,210.4 214.4,210.9 218.1,213.2 221.7,213.6 225.1,213.1 228.7,214.0 232.1,214.6 235.7,215.5 239.1,216.7 242.7,214.9 246.4,214.9 249.7,216.2 253.4,215.5 256.7,214.7 260.4,214.9 263.7,215.0 267.4,213.9 271.0,215.3 274.4,216.7 278.0,217.3 281.4,216.9 285.0,217.7 288.3,218.3 292.0,220.6 295.3,220.4 299.0,220.3 302.6,221.2 306.0,220.3 309.6,220.4 313.0,221.2 316.6,220.6 320.0,220.4 323.6,222.2 327.3,222.2 330.6,223.5 334.3,222.8 337.6,221.9 341.3,221.8 344.6,220.9 348.3,222.5 351.9,222.3 355.3,221.9 358.9,222.3 362.3,224.0 365.9,224.0 369.3,224.1 372.9,223.7 376.5,223.7 379.9,224.3 383.5,224.9 386.9,225.0 390.5,226.5 393.9,224.9 397.5,224.4 400.9,225.3 404.5,226.0 408.2,226.4 411.5,226.2 415.2,227.4 418.5,227.3 422.2,226.1 425.5,226.1 429.2,227.0 432.8,227.0 436.2,227.3 439.8,226.7 443.2,226.1 446.8,226.5 450.2,227.4 453.8,227.1 457.4,227.9 460.8,227.1 464.4,225.9 467.8,226.4 471.4,227.5 474.8,227.7 478.4,228.7 481.8,229.1 485.4,230.1 489.1,230.4 492.4,231.1 496.1,232.1 499.4,231.9 503.1,231.9 506.4,232.3 510.1,231.5 513.7,231.2 517.1,231.4 520.7,230.6 524.1,230.8 527.7,231.6 531.1,231.5 534.7,232.0 538.3,231.8 541.7,231.4 545.3,232.8 548.7,231.9 552.3,231.9 555.7,232.1 559.3,231.7 563.0,233.4 566.3,232.8 570.0,231.9 573.3,231.4 577.0,232.3 580.3,233.8 584.0,233.6 587.3,232.9 591.0,233.8 594.6,234.2 598.0,233.1 601.6,233.3 605.0,233.3 608.6,233.0 612.0,234.6 615.6,233.0"/>
+<polyline class="series" fill="none" stroke="var(--series-2)" pathLength="1" points="56.2,18.0 58.6,18.0 60.8,18.0 63.2,18.0 65.5,18.0 67.9,24.1 70.1,47.9 72.5,71.9 75.0,93.1 77.2,104.9 79.6,123.3 81.8,138.8 84.2,151.5 86.5,18.0 88.9,36.0 91.1,65.3 93.5,95.0 96.0,121.0 98.2,141.1 100.6,157.7 102.8,169.6 105.3,160.3 107.5,168.5 109.9,177.1 112.3,182.4 114.5,185.5 117.0,187.5 119.2,190.3 121.6,190.4 123.8,191.0 126.3,193.0 128.7,192.3 130.9,194.8 133.3,195.2 135.6,195.5 138.0,196.5 140.2,196.1 142.6,192.0 145.0,188.4 147.3,193.3 149.7,197.0 151.9,198.6 154.3,200.2 156.6,199.7 159.0,200.6 161.2,201.1 163.6,203.1 166.0,204.1 168.3,203.8 170.7,91.8 172.9,64.3 175.3,95.8 177.6,123.0 180.0,148.0 182.4,168.5 184.6,183.0 187.0,192.6 189.3,197.9 191.7,201.3 193.9,203.6 196.3,203.5 198.7,205.3 201.0,206.9 203.4,207.7 205.6,207.6 208.0,208.6 210.3,209.2 212.7,211.0 214.9,211.2 217.3,211.3 219.8,212.0 222.0,211.2 224.4,211.5 226.6,212.5 229.0,211.9 231.3,211.8 233.7,213.6 236.1,213.8 238.3,215.1 240.8,214.2 243.0,188.8 245.4,199.4 247.6,203.4 250.0,208.3 252.5,210.3 254.7,211.9 257.1,213.2 259.3,215.2 261.8,215.4 264.0,215.5 266.4,215.0 268.8,215.2 271.1,215.9 273.5,216.6 275.7,216.7 278.1,218.1 280.3,216.8 282.8,216.6 285.0,217.5 287.4,218.5 289.8,218.8 292.1,218.6 294.5,219.8 296.7,219.8 299.1,218.4 301.4,218.9 303.8,219.7 306.2,219.6 308.4,219.6 310.8,219.0 313.1,218.8 315.5,218.9 317.7,219.6 320.1,219.5 322.5,220.3 324.8,219.6 327.2,218.9 329.4,219.3 331.8,220.4 334.1,220.6 336.5,221.3 338.7,221.9 341.1,222.8 343.5,222.9 345.8,223.7 348.2,224.7 350.4,224.6 352.8,224.8 355.1,224.9 357.5,224.2 359.9,224.1 362.1,224.1 364.5,223.7 366.8,223.8 369.2,224.4 371.4,224.5 373.8,224.9 376.3,225.0 378.5,224.7 380.9,225.5 383.1,224.9 385.6,225.1 387.8,225.0 390.2,224.7 392.6,226.4 394.8,226.0 397.3,225.0 399.5,224.4 401.9,225.6 404.1,226.8 406.6,226.8 408.8,226.4 411.2,227.7 413.6,227.9 415.8,226.3 418.3,226.9 420.5,226.6 422.9,226.7 425.1,228.2 427.6,226.6"/>
+<line x1="492" x2="512" y1="28" y2="28" stroke="var(--series-1)" stroke-width="2.25"/>
+<text class="tick" x="518" y="32" text-anchor="start">Full grid</text>
+<line x1="492" x2="512" y1="44" y2="44" stroke="var(--series-2)" stroke-width="2.25"/>
+<text class="tick" x="518" y="48" text-anchor="start">Grouped</text>
+</svg>
+<figcaption>Training loss, smoothed, against cumulative training compute. Curves that overlap mean the same loss for the same FLOPs.</figcaption>
+</figure>
+
+<details class="more">
+<summary>Details</summary>
+
+- FLOPs are counted from the architecture, not measured: the transformer's matmuls, the router and its pooling, times 3 for forward and backward. Gradient-checkpointing recompute and the frozen VAE encoder are the same per step for both models and are left out.
+- Per training step: 4.62 TFLOPs for the full grid, 3.07 for the grouped model, 34% fewer. Static shapes pad the middle layers to the 128-group cap; at the mean of 64 groups it would be 2.31 TFLOPs, half the full grid.
+- PFLOPs to first reach a smoothed loss of 0.1 / 0.08 / 0.07 / 0.06: full grid 72 / 130 / 191 / 274, grouped 80 / 129 / 189 / 277.
+- Wall-clock hours to the same losses: full grid 0.6 / 1.1 / 1.6 / 2.2, grouped 1.2 / 1.9 / 2.7 / 3.8. The CPU clustering makes the grouped run slower in time even though it does less GPU arithmetic.
+
+</details>
+
 ## Takeaways
 
 <p class="muted">Written when the project finishes.</p>
@@ -325,12 +368,12 @@ Compute on Princeton Research Computing's Della cluster.
 <details class="rq"><summary><span class="no">1</span>Does the ratio loss hold the token budget?<span class="rq-meta">1 run · 4.2 A100 80GB-hours</span></summary>
 <div class="table-scroll"><table class="clean"><thead><tr><th>Run</th><th class="n">A100 80GBs</th><th class="n">Hours</th><th>Time</th><th>Figures</th><th>Code</th></tr></thead><tbody>
 <tr class="group"><td colspan="5"><b>Grouped world model, groups chosen per frame</b> <span>Push-T, 100k steps, batch 8, target 64 groups, cap 128</span></td></tr>
-<tr><td>training</td><td class="n">1</td><td class="n">4.2</td><td>12-07 05:23 → 12-07 09:36</td><td><a href="#fig-1">1</a>, <a href="#fig-2">2</a>, <a href="#fig-3">3</a></td><td><a href="https://github.com/brian-muen/dynamically-chunked-world-models/tree/47a5cbc" target="_blank" rel="noopener">code</a></td></tr>
+<tr><td>training</td><td class="n">1</td><td class="n">4.2</td><td>12-07 05:23 → 12-07 09:36</td><td><a href="#fig-1">1</a>, <a href="#fig-2">2</a>, <a href="#fig-3">3</a>, <a href="#fig-7">7</a></td><td><a href="https://github.com/brian-muen/dynamically-chunked-world-models/tree/47a5cbc" target="_blank" rel="noopener">code</a></td></tr>
 </tbody></table></div></details>
 <details class="rq"><summary><span class="no">2</span>What does grouping cost in loss and speed?<span class="rq-meta">1 run · 3.7 A100 80GB-hours</span></summary>
 <div class="table-scroll"><table class="clean"><thead><tr><th>Run</th><th class="n">A100 80GBs</th><th class="n">Hours</th><th>Time</th><th>Figures</th><th>Code</th></tr></thead><tbody>
 <tr class="group"><td colspan="5"><b>Full-grid world model, 256 tokens per frame</b> <span>Push-T, 100k steps, batch 8</span></td></tr>
-<tr><td>training</td><td class="n">1</td><td class="n">3.7</td><td>12-07 07:27 → 12-07 11:11</td><td><a href="#fig-2">2</a>, <a href="#fig-3">3</a></td><td><a href="https://github.com/brian-muen/dynamically-chunked-world-models/tree/47a5cbc" target="_blank" rel="noopener">code</a></td></tr>
+<tr><td>training</td><td class="n">1</td><td class="n">3.7</td><td>12-07 07:27 → 12-07 11:11</td><td><a href="#fig-2">2</a>, <a href="#fig-3">3</a>, <a href="#fig-7">7</a></td><td><a href="https://github.com/brian-muen/dynamically-chunked-world-models/tree/47a5cbc" target="_blank" rel="noopener">code</a></td></tr>
 </tbody></table></div></details>
 <details class="rq"><summary><span class="no">3</span>Does the action change the grouping?<span class="rq-meta">1 run · 0.0 A100 80GB-hours</span></summary>
 <div class="table-scroll"><table class="clean"><thead><tr><th>Run</th><th class="n">A100 80GBs</th><th class="n">Hours</th><th>Time</th><th>Figures</th><th>Code</th></tr></thead><tbody>
