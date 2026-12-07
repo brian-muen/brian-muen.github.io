@@ -188,6 +188,42 @@ const bibtex = [
     });
   });
 
+  // Question-first pages: number the figures and the questions, draw the questions map
+  // after Setup, and nest the questions under Experiments in the side contents.
+  document.querySelectorAll<HTMLElement>('article figure.fig').forEach((fig, i) => {
+    fig.id ||= `fig-${i + 1}`;
+    const cap = fig.querySelector('figcaption');
+    if (cap && !cap.querySelector('.figno')) cap.insertAdjacentHTML('afterbegin', `<b class="figno">Figure ${i + 1}.</b> `);
+  });
+  const questions = [...document.querySelectorAll<HTMLHeadingElement>('article h3.question')];
+  const qtext = (h: HTMLElement) => h.textContent?.trim() ?? '';
+  const qtexts = questions.map(qtext);
+  questions.forEach((h, i) => {
+    h.id ||= `q${i + 1}`;
+    h.insertAdjacentHTML('afterbegin', `<span class="qno">Question ${i + 1}</span>`);
+  });
+  const expH2 = document.getElementById('experiments');
+  if (questions.length && expH2) {
+    const firstClause = (h: HTMLElement) => {
+      const p = h.nextElementSibling;
+      if (h.dataset.status !== 'Answered' || !p?.classList.contains('answer')) return 'Testing';
+      const t = p.textContent?.trim() ?? '';
+      const m = t.match(/^[^.:;]+[.:;]?/);
+      return (m ? m[0] : t).replace(/[:;]$/, '.');
+    };
+    const items = questions
+      .map((h, i) => `<li><span class="no">${i + 1}</span><a href="#${h.id}">${qtexts[i]}</a><span class="a">${firstClause(h)}${h.dataset.date ? ` · ${h.dataset.date}` : ''}</span></li>`)
+      .join('');
+    expH2.insertAdjacentHTML('beforebegin', `<h2 id="questions">Questions</h2><ol class="qmap">${items}</ol>`);
+    const tocExp = document.querySelector<HTMLAnchorElement>('.toc a[data-slug="experiments"]');
+    if (tocExp) {
+      const sub = questions
+        .map((h, i) => `<li><a href="#${h.id}" data-slug="${h.id}"><span class="mark">${h.dataset.status === 'Answered' ? '●' : '○'}</span>${i + 1}. ${qtexts[i]}</a></li>`)
+        .join('');
+      tocExp.insertAdjacentHTML('afterend', `<ol>${sub}</ol>`);
+    }
+  }
+
   // Mark the section currently being read.
   const links = [...document.querySelectorAll<HTMLAnchorElement>('.toc a')];
   if (links.length) {

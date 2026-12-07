@@ -3605,3 +3605,137 @@ html[data-theme='dark'] .taste-delta-down .taste-rank-delta {
     grid-column: 1 / -1;
   }
 }
+
+/* ---------- Experiment pages (question-first template) ---------- */
+:root {
+  --series-1: var(--course-intro);
+  --series-2: var(--course-mid);
+  --series-3: var(--course-upper);
+  --series-4: var(--course-grad);
+}
+
+.chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.chart .grid { stroke: var(--border); stroke-width: 1; }
+.chart .baseline { stroke: var(--muted); stroke-width: 1; opacity: 0.55; }
+.chart .ref { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 3; }
+.chart .tick,
+.chart .axis-title { fill: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.chart .dots { fill-opacity: 0.22; }
+.chart .series { stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.chart .marker { stroke: var(--bg); stroke-width: 1.5; }
+.chart .status { fill: var(--muted); font-size: 15px; letter-spacing: 0.02em; }
+
+/* The cover: the page's main figure, drawn in. */
+figure.cover .series {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: chart-draw 2.4s var(--ease-out) 0.2s forwards;
+}
+figure.cover .dots { animation: page-in-fade 1.2s ease 1.6s backwards; }
+@keyframes chart-draw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  figure.cover .series { animation: none; stroke-dashoffset: 0; }
+  figure.cover .dots { animation: none; }
+}
+
+figure.pending .chart { opacity: 0.75; }
+
+/* Question headings: a status tag before the question, the answer right under it. */
+article h3.question {
+  margin-top: 2.75rem;
+  line-height: 1.35;
+}
+article h3.question::before {
+  content: attr(data-status);
+  display: inline-block;
+  margin-right: 0.55rem;
+  padding: 0.05rem 0.5rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  vertical-align: 0.2em;
+  color: var(--muted);
+}
+article h3.question[data-status='Answered']::before { color: var(--course-intro); }
+article h3.question .qno {
+  display: block;
+  margin-bottom: 0.2rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+article p.answer { margin-top: 0.35rem; }
+
+/* Questions map, drawn by the page script from the h3.question headings. */
+.qmap {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+  font-size: 0.875rem;
+}
+.qmap li {
+  display: grid;
+  grid-template-columns: 1.5rem 1fr;
+  gap: 0 0.5rem;
+}
+.qmap .no { color: var(--muted); font-variant-numeric: tabular-nums; }
+.qmap a { color: var(--text); }
+.qmap .a { grid-column: 2; color: var(--muted); }
+
+/* Details folds: what leaves the main text goes here, nothing is deleted. */
+article details.more {
+  margin: 0.5rem 0 1.5rem;
+  font-size: 0.875rem;
+}
+article details.more > summary {
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+article details.more[open] > summary { margin-bottom: 0.5rem; }
+
+/* Experiment record */
+.record details.rq { border-top: 1px solid var(--border); padding: 0.6rem 0; }
+.record details.rq > summary {
+  cursor: pointer;
+  display: flex;
+  gap: 0.6rem;
+  align-items: baseline;
+  font-size: 0.9375rem;
+}
+.record .no { color: var(--muted); font-variant-numeric: tabular-nums; }
+.record .rq-meta { margin-left: auto; color: var(--muted); font-size: 0.75rem; white-space: nowrap; }
+.record .table-scroll { margin: 0.75rem 0 0.25rem; overflow-x: auto; }
+.record tr.group td { white-space: normal; }
+.record tr.group span { color: var(--muted); margin-left: 0.4rem; }
+.record td.n,
+.record th.n { text-align: right; }
+.record .state { color: var(--muted); }
+.record .cost {
+  border-top: 1px solid var(--border);
+  padding-top: 0.75rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+/* Side contents: questions nest under Experiments. */
+.toc ol ol {
+  margin: 0.45rem 0 0 0.6rem;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+}
+.toc .mark { margin-right: 0.3rem; }
+.toc ol ol a {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
