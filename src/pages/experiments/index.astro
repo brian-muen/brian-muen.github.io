@@ -1,0 +1,59 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+
+const posts = (await getCollection('experiments'))
+  .filter((p) => import.meta.env.DEV || !p.data.draft)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf() || a.data.title.localeCompare(b.data.title));
+
+// One group per day, newest first.
+const dayFmt = new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+const groups: { day: string; iso: string; posts: typeof posts }[] = [];
+for (const post of posts) {
+  const iso = post.data.date.toISOString().slice(0, 10);
+  const last = groups[groups.length - 1];
+  if (last && last.iso === iso) last.posts.push(post);
+  else groups.push({ day: dayFmt.format(post.data.date), iso, posts: [post] });
+}
+---
+
+<Layout title="Experiments — brian wang" description="Experiment logs, by date">
+  <h1>Experiments</h1>
+  {groups.length === 0 && <p class="muted">Nothing here yet.</p>}
+  {groups.map((g) => (
+    <section class="day">
+      <h2><time datetime={g.iso}>{g.day}</time></h2>
+      <ul>
+        {g.posts.map((post) => (
+          <li>
+            <a href={`/experiments/${post.id}/`}>{post.data.title}</a>
+            {post.data.description && <p class="muted small">{post.data.description}</p>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</Layout>
+
+<style>
+  .day {
+    margin-top: 2rem;
+  }
+  .day h2 {
+    margin: 0 0 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 400;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .day ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+  }
+  .day p {
+    margin: 0.2rem 0 0;
+  }
+</style>
