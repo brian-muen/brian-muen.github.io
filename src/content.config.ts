@@ -61,4 +61,17 @@ const bookshelf = defineCollection({
   }),
 });
 
-export const collections = { writing, reading, bookshelf };
+const experiments = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/experiments' }),
+  schema: z.object({
+    title: z.string(),
+    date: z.coerce.date(),
+    description: z.string().optional(),
+    draft: z.boolean().optional(),
+    authors: z.array(z.string()).optional(),
+    repo: z.string().url().optional(),
+    x: z.string().url().optional(),
+  }),
+});
+
+export const collections = { writing, reading, bookshelf, experiments };
