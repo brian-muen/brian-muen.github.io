@@ -201,6 +201,19 @@ The task is ManiSkill's Push-T: an arm pushes a T-shaped block onto a matching t
 
 </details>
 
+<details class="more">
+<summary>Videos: the policy in the simulator and in its world model</summary>
+
+The same behavior-cloned policy, started from the same first frame. The left panel is the real simulator; the right panel is the frozen world model, stepped closed-loop with the policy choosing actions from its imagined frames. Neither episode reaches the goal. In seed 0 the simulator return is 13.9; in seed 1 it is 9.3. The two panels do not yet match: the arm position and framing differ, so the world model is not a faithful copy of the simulator here.
+
+<p><b>Seed 0</b></p>
+<video src="/experiments/dreamirl/bc-seed0.mp4" controls muted loop playsinline width="100%"></video>
+
+<p><b>Seed 1</b></p>
+<video src="/experiments/dreamirl/bc-seed1.mp4" controls muted loop playsinline width="100%"></video>
+
+</details>
+
 <h3 class="question" data-status="Answered" data-date="Dec 7">Do model-free methods on the real simulator do better?</h3>
 <p class="answer">No: both stay flat, PPO on the simulator's own reward included, so the learned reward is not the only limit.</p>
 
