@@ -316,7 +316,8 @@ Even though our policy began to consistently score 2k+ on validation games, its 
 
 The final champion was actually a 70/30 model soup of the two best checkpoints that failed on different maps. One of the checkpoints was derived from a MCTS teacher distillation run while the other was from plain PPO. The champion averages 2,165 deliveries on 128 unseen maps, reaching a peak of 3,808 deliveries (which would place it in the top 0.25% of human players).
 
-<video src="/writing/mini-metro-rl/policy-seed1000.mp4" width="1920" height="1080" autoplay muted onloadedmetadata="this.playbackRate=2" loop playsinline style="cursor: pointer; width: 100%; height: auto;" onclick="this.paused ? this.play() : this.pause()" title="Click to pause or play"></video>
+<video src="/writing/mini-metro-rl/policy-seed1007.mp4" width="1920" height="1080" autoplay muted onloadedmetadata="this.playbackRate=3" loop playsinline style="cursor: pointer; width: 100%; height: auto;" onclick="this.paused ? this.play() : this.pause()" title="Click to pause or play"></video>
+<p class="caption">a 2,323 delivery run</p>
 
 <figure>
 <svg class="score-hist" viewBox="0 0 680 272" role="img" aria-label="Histogram of deliveries on 128 held-out games. Mean 2,165, from 946 to 3,808.">
