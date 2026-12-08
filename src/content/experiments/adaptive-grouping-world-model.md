@@ -96,6 +96,7 @@ The baseline is the <a href="https://github.com/brian-muen/dynamically-chunked-w
 
 - The batch mean starts at 108, falls to 75 by step 2k and stays between 68 and 72 from step 10k on. Over the last 20 logged points it is 70.0, 9% above the target.
 - Late in training the smallest frame in a batch uses about 21 groups and the largest about 104.
+- The count depends on how noisy the frame is. On 12 held-out frames the mean rises steadily from 40 groups at noise level 0.95 to 70 at 0.45 and 97 at 0.05, so the router spends tokens on detail only once there is detail to see. The viewer in the next question plays this sweep.
 - The CPU-clustering run, with exact average linkage, settled at 63.5 groups, with 46 to 91 per frame. GPU clustering cuts at the same threshold but finds slightly more groups.
 - Compression target R = 4, so 256 / 4 = 64 groups on average, capped at 128.
 
@@ -185,6 +186,13 @@ The baseline is the <a href="https://github.com/brian-muen/dynamically-chunked-w
 <p class="answer">Partly: flipping or masking the action rearranges about half of each frame's grouping, but which regions move is not yet checked.</p>
 
 <figure class="fig">
+<div class="gv" data-src="/experiments/dcwm/groups/"></div>
+<noscript><p class="muted">The group viewer needs JavaScript.</p></noscript>
+<figcaption>Groups the grouped model forms as a held-out frame goes from pure noise to clean, or over 24 steps of an episode. Hover or tap a patch to follow its group; white lines are group boundaries.</figcaption>
+</figure>
+<script src="/experiments/dcwm/group-viewer.js" defer></script>
+
+<figure class="fig">
 <svg class="chart" viewBox="0 0 680 300" role="img" aria-label="Agreement between the grouping under the real action and under a flipped or masked action, for four held-out frames.">
 <line class="baseline" x1="56" x2="662" y1="260" y2="260"/>
 <text class="tick" x="48" y="264.0" text-anchor="end">0</text>
@@ -229,7 +237,9 @@ The baseline is the <a href="https://github.com/brian-muen/dynamically-chunked-w
 - Groups per frame, real / flipped / masked: frame 0, 90 / 93 / 89; frame 1, 63 / 91 / 72; frame 2, 60 / 85 / 73; frame 3, 71 / 70 / 71. The flipped action asks for more groups in three of four frames.
 - Frames come from the held-out interaction set at noise level 0.1, using the step-100k EMA weights.
 - There is no reference for two noise draws under the same action, so how much of the change the action alone explains is open.
-- These maps come from the CPU-clustering run and have not been redrawn for the GPU-clustering run.
+- The agreement chart comes from the CPU-clustering run. The viewer uses the GPU-clustering model; over its 12 frames at noise level 0.05, agreement with the real-action grouping is 0.58 with the action flipped and 0.46 with it masked, and it falls to about 0.35 at middle noise levels.
+- In the viewer, only the newest frame is noised; the three context frames stay clean, as during a rollout. "Router input" shows the VAE decode of the noised latent the router saw. Episodes use noise level 0.1 and a window that slides one frame at a time.
+- Shading runs from warm for single patches to cool for groups of 64 or more.
 
 </details>
 
@@ -434,29 +444,31 @@ Compute on Princeton Research Computing's Della cluster.
 <details class="rq"><summary><span class="no">1</span>Does the ratio loss hold the token budget?<span class="rq-meta">1 run · 3.1 A100 80GB-hours</span></summary>
 <div class="table-scroll"><table class="clean"><thead><tr><th>Run</th><th class="n">A100 80GBs</th><th class="n">Hours</th><th>Time</th><th>Figures</th><th>Code</th></tr></thead><tbody>
 <tr class="group"><td colspan="5"><b>Grouped world model, clustering on the GPU</b> <span>Push-T, 100k steps, batch 8, target 64 groups, cap 128</span></td></tr>
-<tr><td>training</td><td class="n">1</td><td class="n">3.1</td><td>12-07 14:49 → 12-07 17:56</td><td><a href="#fig-1">1</a>, <a href="#fig-2">2</a>, <a href="#fig-3">3</a>, <a href="#fig-8">8</a></td><td><a href="https://github.com/brian-muen/dynamically-chunked-world-models/tree/3eed074" target="_blank" rel="noopener">code</a></td></tr>
+<tr><td>training</td><td class="n">1</td><td class="n">3.1</td><td>12-07 14:49 → 12-07 17:56</td><td><a href="#fig-1">1</a>, <a href="#fig-2">2</a>, <a href="#fig-3">3</a>, <a href="#fig-9">9</a></td><td><a href="https://github.com/brian-muen/dynamically-chunked-world-models/tree/3eed074" target="_blank" rel="noopener">code</a></td></tr>
 </tbody></table></div></details>
 <details class="rq"><summary><span class="no">2</span>What does grouping cost in loss and speed?<span class="rq-meta">2 runs · 7.9 A100 80GB-hours</span></summary>
 <div class="table-scroll"><table class="clean"><thead><tr><th>Run</th><th class="n">A100 80GBs</th><th class="n">Hours</th><th>Time</th><th>Figures</th><th>Code</th></tr></thead><tbody>
 <tr class="group"><td colspan="5"><b>Full-grid world model, 256 tokens per frame</b> <span>Push-T, 100k steps, batch 8</span></td></tr>
-<tr><td>training</td><td class="n">1</td><td class="n">3.7</td><td>12-07 07:27 → 12-07 11:11</td><td><a href="#fig-2">2</a>, <a href="#fig-3">3</a>, <a href="#fig-8">8</a></td><td><a href="https://github.com/brian-muen/dynamically-chunked-world-models/tree/47a5cbc" target="_blank" rel="noopener">code</a></td></tr>
+<tr><td>training</td><td class="n">1</td><td class="n">3.7</td><td>12-07 07:27 → 12-07 11:11</td><td><a href="#fig-2">2</a>, <a href="#fig-3">3</a>, <a href="#fig-9">9</a></td><td><a href="https://github.com/brian-muen/dynamically-chunked-world-models/tree/47a5cbc" target="_blank" rel="noopener">code</a></td></tr>
 <tr class="group"><td colspan="5"><b>Grouped world model, clustering on the CPU</b> <span>Push-T, 100k steps, batch 8, target 64 groups, cap 128</span></td></tr>
 <tr><td>training</td><td class="n">1</td><td class="n">4.2</td><td>12-07 05:23 → 12-07 09:36</td><td><a href="#fig-2">2</a>, <a href="#fig-3">3</a></td><td><a href="https://github.com/brian-muen/dynamically-chunked-world-models/tree/47a5cbc" target="_blank" rel="noopener">code</a></td></tr>
 </tbody></table></div></details>
-<details class="rq"><summary><span class="no">3</span>Does the action change the grouping?<span class="rq-meta">1 run · 0.0 A100 80GB-hours</span></summary>
+<details class="rq"><summary><span class="no">3</span>Does the action change the grouping?<span class="rq-meta">2 runs · 0.1 A100 80GB-hours</span></summary>
 <div class="table-scroll"><table class="clean"><thead><tr><th>Run</th><th class="n">A100 80GBs</th><th class="n">Hours</th><th>Time</th><th>Figures</th><th>Code</th></tr></thead><tbody>
+<tr class="group"><td colspan="5"><b>Export the GPU-clustering checkpoint&#x27;s groups for the viewer</b> <span>12 held-out frames at 10 noise levels, 3 episodes of 24 steps, 3 actions</span></td></tr>
+<tr><td>group viewer</td><td class="n">1</td><td class="n">0.1</td><td>12-08 01:02 → 12-08 01:05</td><td><a href="#fig-4">4</a></td><td><a href="https://github.com/brian-muen/dynamically-chunked-world-models/tree/3eed074" target="_blank" rel="noopener">code</a></td></tr>
 <tr class="group"><td colspan="5"><b>Export the CPU-clustering checkpoint and draw grouping maps</b> <span>four held-out frames, noise level 0.1</span></td></tr>
-<tr><td>group maps</td><td class="n">1</td><td class="n">0.0</td><td>12-07 11:27 → 12-07 11:29</td><td><a href="#fig-4">4</a></td><td><a href="https://github.com/brian-muen/dynamically-chunked-world-models/tree/47a5cbc" target="_blank" rel="noopener">code</a></td></tr>
+<tr><td>group maps</td><td class="n">1</td><td class="n">0.0</td><td>12-07 11:27 → 12-07 11:29</td><td><a href="#fig-5">5</a></td><td><a href="https://github.com/brian-muen/dynamically-chunked-world-models/tree/47a5cbc" target="_blank" rel="noopener">code</a></td></tr>
 </tbody></table></div></details>
 <details class="rq"><summary><span class="no">4</span>Do imagined rollouts hold up?<span class="rq-meta">1 run · 0.6 A100 80GB-hours</span></summary>
 <div class="table-scroll"><table class="clean"><thead><tr><th>Run</th><th class="n">A100 80GBs</th><th class="n">Hours</th><th>Time</th><th>Figures</th><th>Code</th></tr></thead><tbody>
 <tr class="group"><td colspan="5"><b>4-step rollouts, 128 sampler steps, KV cache on</b> <span>3 held-out sets, 4 sequences each</span></td></tr>
-<tr><td>both models</td><td class="n">1</td><td class="n">0.6</td><td>12-07 23:44 → 12-08 00:18</td><td><a href="#fig-5">5</a>, <a href="#fig-6">6</a>, <a href="#fig-7">7</a></td><td><a href="https://github.com/brian-muen/dynamically-chunked-world-models/tree/3eed074" target="_blank" rel="noopener">code</a></td></tr>
+<tr><td>both models</td><td class="n">1</td><td class="n">0.6</td><td>12-07 23:44 → 12-08 00:18</td><td><a href="#fig-6">6</a>, <a href="#fig-7">7</a>, <a href="#fig-8">8</a></td><td><a href="https://github.com/brian-muen/dynamically-chunked-world-models/tree/3eed074" target="_blank" rel="noopener">code</a></td></tr>
 </tbody></table></div></details>
 <details class="rq"><summary><span class="no">5</span>Is the gap in the model or in the eval?<span class="rq-meta">1 run · 0.5 A100 80GB-hours</span></summary>
 <div class="table-scroll"><table class="clean"><thead><tr><th>Run</th><th class="n">A100 80GBs</th><th class="n">Hours</th><th>Time</th><th>Figures</th><th>Code</th></tr></thead><tbody>
 <tr class="group"><td colspan="5"><b>8-step rollouts, 16 sampler steps, KV cache on</b> <span>3 held-out sets, 24 sequences each</span></td></tr>
-<tr><td>both models</td><td class="n">1</td><td class="n">0.5</td><td>12-07 20:24 → 12-07 20:52</td><td><a href="#fig-7">7</a></td><td><a href="https://github.com/brian-muen/dynamically-chunked-world-models/tree/3eed074" target="_blank" rel="noopener">code</a></td></tr>
+<tr><td>both models</td><td class="n">1</td><td class="n">0.5</td><td>12-07 20:24 → 12-07 20:52</td><td><a href="#fig-8">8</a></td><td><a href="https://github.com/brian-muen/dynamically-chunked-world-models/tree/3eed074" target="_blank" rel="noopener">code</a></td></tr>
 </tbody></table></div></details>
-<p class="cost">Main runs: 12.1 A100 80GB-hours, 6 jobs<br>Other compute: 4.9 A100 80GB-hours, 34 jobs</p>
+<p class="cost">Main runs: 12.2 A100 80GB-hours, 7 jobs<br>Other compute: 5.4 A100 80GB-hours, 38 jobs</p>
 </div>
