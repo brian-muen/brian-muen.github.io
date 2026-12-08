@@ -242,20 +242,42 @@ The baseline is the <a href="https://github.com/brian-muen/dynamically-chunked-w
 <text class="tick" x="561.0" y="284" text-anchor="middle">Push-away</text>
 <text class="axis-title" x="359.0" y="298" text-anchor="middle">Held-out set</text>
 <text class="axis-title" x="14" y="139.0" text-anchor="middle" transform="rotate(-90 14 139.0)">PSNR, 8-step rollout (dB)</text>
-<polyline class="series" fill="none" stroke-opacity="0" stroke="var(--series-1)" pathLength="1" points="157.0,61.1 359.0,110.4 561.0,55.8"/>
-<circle class="marker" cx="157.0" cy="61.1" r="3.5" fill="var(--series-1)"/>
-<circle class="marker" cx="359.0" cy="110.4" r="3.5" fill="var(--series-1)"/>
-<circle class="marker" cx="561.0" cy="55.8" r="3.5" fill="var(--series-1)"/>
-<polyline class="series" fill="none" stroke-opacity="0" stroke="var(--series-2)" pathLength="1" points="157.0,177.0 359.0,168.9 561.0,180.0"/>
-<circle class="marker" cx="157.0" cy="177.0" r="3.5" fill="var(--series-2)"/>
-<circle class="marker" cx="359.0" cy="168.9" r="3.5" fill="var(--series-2)"/>
-<circle class="marker" cx="561.0" cy="180.0" r="3.5" fill="var(--series-2)"/>
+<polyline class="series" fill="none" stroke-opacity="0" stroke="var(--series-1)" pathLength="1" points="157.0,65.5 359.0,105.5 561.0,56.5"/>
+<circle class="marker" cx="157.0" cy="65.5" r="3.5" fill="var(--series-1)"/>
+<circle class="marker" cx="359.0" cy="105.5" r="3.5" fill="var(--series-1)"/>
+<circle class="marker" cx="561.0" cy="56.5" r="3.5" fill="var(--series-1)"/>
+<polyline class="series" fill="none" stroke-opacity="0" stroke="var(--series-2)" pathLength="1" points="157.0,108.8 359.0,108.0 561.0,105.8"/>
+<circle class="marker" cx="157.0" cy="108.8" r="3.5" fill="var(--series-2)"/>
+<circle class="marker" cx="359.0" cy="108.0" r="3.5" fill="var(--series-2)"/>
+<circle class="marker" cx="561.0" cy="105.8" r="3.5" fill="var(--series-2)"/>
 <line x1="492" x2="512" y1="28" y2="28" stroke="var(--series-1)" stroke-width="2.25"/>
 <text class="tick" x="518" y="32" text-anchor="start">Full grid</text>
 <line x1="492" x2="512" y1="44" y2="44" stroke="var(--series-2)" stroke-width="2.25"/>
-<text class="tick" x="518" y="48" text-anchor="start">Grouped</text>
+<text class="tick" x="518" y="48" text-anchor="start">Dynamic grouping</text>
 </svg>
 <figcaption>Rollout PSNR after 8 imagined steps on three held-out sets, KV cache on.</figcaption>
+</figure>
+
+<figure class="fig">
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;">
+  <div>
+    <video controls loop muted playsinline style="width:100%;border-radius:6px;" src="/experiments/dcwm/bc_1pct_ep0.mp4"></video>
+    <div style="font-size:12px;opacity:0.75;margin-top:2px;">BC 1% (ep 0): Ground Truth | Dynamic Grouping | Full Grid</div>
+  </div>
+  <div>
+    <video controls loop muted playsinline style="width:100%;border-radius:6px;" src="/experiments/dcwm/bc_1pct_ep1.mp4"></video>
+    <div style="font-size:12px;opacity:0.75;margin-top:2px;">BC 1% (ep 1): Ground Truth | Dynamic Grouping | Full Grid</div>
+  </div>
+  <div>
+    <video controls loop muted playsinline style="width:100%;border-radius:6px;" src="/experiments/dcwm/interaction_ep0.mp4"></video>
+    <div style="font-size:12px;opacity:0.75;margin-top:2px;">Interaction (ep 0): Ground Truth | Dynamic Grouping | Full Grid</div>
+  </div>
+  <div>
+    <video controls loop muted playsinline style="width:100%;border-radius:6px;" src="/experiments/dcwm/interaction_ep1.mp4"></video>
+    <div style="font-size:12px;opacity:0.75;margin-top:2px;">Interaction (ep 1): Ground Truth | Dynamic Grouping | Full Grid</div>
+  </div>
+</div>
+<figcaption>Side-by-side 8-step imagined rollouts (4 fps) from the on-device Dynamic Grouping checkpoint vs. the Full-Grid baseline against Ground Truth.</figcaption>
 </figure>
 
 <details class="more">
