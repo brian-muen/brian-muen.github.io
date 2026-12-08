@@ -281,24 +281,26 @@ The baseline is the <a href="https://github.com/brian-muen/dynamically-chunked-w
 <figcaption>Rollout PSNR after 4 imagined steps on three held-out sets. The dashed line is the VAE's own reconstruction PSNR, a ceiling for both models.</figcaption>
 </figure>
 
-<figure class="fig">
-<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;">
-  <div>
-    <video controls loop muted playsinline style="width:100%;border-radius:6px;" src="/experiments/dcwm/128steps/bc_1pct_ep0.mp4"></video>
-    <div style="font-size:12px;opacity:0.75;margin-top:2px;">BC 1%, sequence 1</div>
-  </div>
-  <div>
-    <video controls loop muted playsinline style="width:100%;border-radius:6px;" src="/experiments/dcwm/128steps/bc_1pct_ep1.mp4"></video>
-    <div style="font-size:12px;opacity:0.75;margin-top:2px;">BC 1%, sequence 2</div>
-  </div>
-  <div>
-    <video controls loop muted playsinline style="width:100%;border-radius:6px;" src="/experiments/dcwm/128steps/interaction_ep0.mp4"></video>
-    <div style="font-size:12px;opacity:0.75;margin-top:2px;">Interaction, sequence 1</div>
-  </div>
-  <div>
-    <video controls loop muted playsinline style="width:100%;border-radius:6px;" src="/experiments/dcwm/128steps/interaction_ep1.mp4"></video>
-    <div style="font-size:12px;opacity:0.75;margin-top:2px;">Interaction, sequence 2</div>
-  </div>
+<figure class="fig rollouts">
+<div class="rollout-clip">
+  <div class="rollout-labels"><span>Ground truth</span><span>Grouped</span><span>Full grid</span></div>
+  <video autoplay loop muted playsinline preload="auto" src="/experiments/dcwm/128steps/bc_1pct_ep0.mp4" aria-label="BC 1%, sequence 1: ground truth, grouped model and full grid, left to right"></video>
+  <div class="rollout-name">BC 1%, sequence 1</div>
+</div>
+<div class="rollout-clip">
+  <div class="rollout-labels"><span>Ground truth</span><span>Grouped</span><span>Full grid</span></div>
+  <video autoplay loop muted playsinline preload="auto" src="/experiments/dcwm/128steps/bc_1pct_ep1.mp4" aria-label="BC 1%, sequence 2: ground truth, grouped model and full grid, left to right"></video>
+  <div class="rollout-name">BC 1%, sequence 2</div>
+</div>
+<div class="rollout-clip">
+  <div class="rollout-labels"><span>Ground truth</span><span>Grouped</span><span>Full grid</span></div>
+  <video autoplay loop muted playsinline preload="auto" src="/experiments/dcwm/128steps/interaction_ep0.mp4" aria-label="Interaction, sequence 1: ground truth, grouped model and full grid, left to right"></video>
+  <div class="rollout-name">Interaction, sequence 1</div>
+</div>
+<div class="rollout-clip">
+  <div class="rollout-labels"><span>Ground truth</span><span>Grouped</span><span>Full grid</span></div>
+  <video autoplay loop muted playsinline preload="auto" src="/experiments/dcwm/128steps/interaction_ep1.mp4" aria-label="Interaction, sequence 2: ground truth, grouped model and full grid, left to right"></video>
+  <div class="rollout-name">Interaction, sequence 2</div>
 </div>
 <figcaption>Imagined 4-step rollouts at 4 frames per second. Each clip shows the real frames, the grouped model and the full grid, left to right.</figcaption>
 </figure>
