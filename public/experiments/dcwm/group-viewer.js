@@ -65,6 +65,11 @@
   }
 
   // Shade by group size: singletons warm, large merged regions cool.
+  // One hue per group, spread by the golden angle so neighbouring ids differ.
+  function groupColour(id, alpha) {
+    return `hsla(${(id * 137.508) % 360},72%,58%,${alpha})`;
+  }
+
   function sizeColour(size, alpha) {
     const u = Math.min(1, Math.log(size) / Math.log(64));
     const stops = [[22, 85, 58], [48, 80, 60], [160, 45, 55], [215, 55, 62]];
@@ -105,7 +110,7 @@
     const hasEpisodes = Array.isArray(data.episodes) && data.episodes.length > 0;
     const S = {
       mode: "denoise", item: 0, step: 0, action: "real", view: "noisy",
-      bounds: true, shade: true, hover: null, playing: false,
+      bounds: true, shade: true, colour: "group", hover: null, playing: false,
     };
     const cache = {};
     const img = (name) => {
@@ -166,6 +171,8 @@
     side.className = "gv-side";
     const actionSeg = seg("Leading action", data.actions.map((a) => [a, ACTION_NAMES[a] || a]), S.action,
       (v) => { S.action = v; jump(S.step, false); });
+    const colourSeg = seg("Colour", [["group", "By group"], ["size", "By size"]], S.colour,
+      (v) => { S.colour = v; paint(); });
     const viewSeg = seg("Show", [["noisy", "Router input"], ["clean", "Clean frame"]], S.view,
       (v) => { S.view = v; jump(S.step, false); });
     const count = document.createElement("div");
@@ -177,7 +184,7 @@
     sparkNote.style.cssText = "margin-top:-.55rem;font-size:.72rem";
     const checks = document.createElement("div");
     checks.style.cssText = "display:flex;flex-direction:column;gap:.35rem";
-    for (const [key, text] of [["shade", "Shade by group size"], ["bounds", "Group boundaries"]]) {
+    for (const [key, text] of [["shade", "Fill groups"], ["bounds", "Group outlines"]]) {
       const l = document.createElement("label");
       l.className = "gv-check";
       const c = document.createElement("input");
@@ -191,7 +198,7 @@
     legend.className = "gv-legend";
     legend.innerHTML = "<span>1 patch</span><i></i><span>64+</span>";
     checks.appendChild(legend);
-    side.append(actionSeg, viewSeg, count, spark, sparkNote, checks);
+    side.append(actionSeg, colourSeg, viewSeg, count, spark, sparkNote, checks);
 
     const thumbs = document.createElement("div");
     thumbs.className = "gv-thumbs";
@@ -340,6 +347,9 @@
         ctx.drawImage(L.img, 0, 0, size, size);
       }
       ctx.globalAlpha = 1;
+      legend.innerHTML = S.colour === "size"
+        ? "<span>1 patch</span><i></i><span>64+</span>"
+        : "<span>Each colour is one group. Colours repeat for distant groups.</span>";
       const cw = size / gw, ch = size / gh;
       for (const [L, a] of layers) {
         const lab = L.labels;
@@ -348,13 +358,15 @@
           const sizes = new Map();
           lab.forEach((g) => sizes.set(g, (sizes.get(g) || 0) + 1));
           for (let r = 0; r < gh; r++) for (let c = 0; c < gw; c++) {
-            ctx.fillStyle = sizeColour(sizes.get(at(r, c)), 0.3 * a);
+            ctx.fillStyle = S.colour === "group"
+              ? groupColour(at(r, c), 0.42 * a)
+              : sizeColour(sizes.get(at(r, c)), 0.3 * a);
             ctx.fillRect(c * cw, r * ch, cw + 0.5, ch + 0.5);
           }
         }
         if (S.bounds) {
-          ctx.strokeStyle = `rgba(255,255,255,${0.88 * a})`;
-          ctx.lineWidth = Math.max(1, dpr);
+          ctx.strokeStyle = `rgba(255,255,255,${0.95 * a})`;
+          ctx.lineWidth = Math.max(1.5, 1.5 * dpr);
           ctx.beginPath();
           for (let r = 0; r < gh; r++) for (let c = 0; c < gw; c++) {
             const g = at(r, c);
