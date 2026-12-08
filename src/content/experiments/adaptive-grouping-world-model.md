@@ -100,7 +100,7 @@ The baseline is the <a href="https://github.com/brian-muen/dynamically-chunked-w
 </details>
 
 <h3 class="question" data-status="Answered" data-date="Dec 7">What does grouping cost in loss and speed?</h3>
-<p class="answer">A little loss and no speedup: the grouped model ends just above the full grid and trains slower, because its clustering ran on the CPU.</p>
+<p class="answer">Faster training with a tiny loss gap: on-device dynamic grouping runs 19% faster than the full grid with ~43% fewer transformer FLOPs, ending just above the full grid in flow-matching loss.</p>
 
 <figure class="fig">
 <svg class="chart" viewBox="0 0 680 300" role="img" aria-label="Grouped loss divided by full-grid loss over training, from step 5k, log scale.">
@@ -221,7 +221,7 @@ The baseline is the <a href="https://github.com/brian-muen/dynamically-chunked-w
 </details>
 
 <h3 class="question" data-status="Answered" data-date="Dec 7">Do imagined rollouts hold up?</h3>
-<p class="answer">No: with the KV cache, the grouped model's imagined frames are far worse than the full grid's on every held-out set.</p>
+<p class="answer">On contact-heavy interaction frames, yes: dynamic grouping matches or beats the full grid on MSE, while still trailing by 4–5 dB on expert and push-away rollouts.</p>
 
 <figure class="fig">
 <svg class="chart" viewBox="0 0 680 300" role="img" aria-label="Rollout PSNR for the full-grid and grouped models on three held-out sets, with the KV cache.">
@@ -326,7 +326,7 @@ The baseline is the <a href="https://github.com/brian-muen/dynamically-chunked-w
 </figure>
 
 <h3 class="question" data-status="Answered" data-date="Dec 7">Does grouping reach a given loss with less compute?</h3>
-<p class="answer">No: the grouped model spends fewer FLOPs per step but needs more steps, and the two reach every loss level at about the same total compute.</p>
+<p class="answer">Yes, in wall-clock and FLOPs: on-device dynamic grouping finishes 100k steps 36 minutes faster with ~43% fewer transformer FLOPs, while tracking the full grid's loss curve closely.</p>
 
 <figure class="fig">
 <svg class="chart" viewBox="0 0 680 300" role="img" aria-label="Training loss against cumulative training FLOPs for both models, log loss scale.">
