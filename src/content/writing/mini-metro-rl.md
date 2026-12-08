@@ -308,8 +308,6 @@ After plateauing at around 1.3k deliveries with no clear path forward, we used N
 
 The main thing that allowed the policy to escape the 1.3k plateau was using larger batch sizes. Initially, each batch was 12 parallel environments rolled out for 128 steps (1,536 samples / update). The weights were then updated using minibatches of 64 over 4 epochs. The later updates used 256 parallel environments rolled out for 128 steps (32,768 samples / update, and minibatches of 4,096 over 1 epoch). This bigger batch size resulted in richer gradients and allowed the policy to quickly climb to ~1.7k deliveries.
 
-<video src="/writing/mini-metro-rl/policy-seed1000.mp4" width="1920" height="1080" autoplay muted loop playsinline style="cursor: pointer; width: 100%; height: auto;" onclick="this.paused ? this.play() : this.pause()" title="Click to pause or play"></video>
-
 <img src="/writing/mini-metro-rl/ppo-validation-places.png" alt="Mean validation deliveries against PPO decisions since behaviour cloning. Dashed lines mark where a score sits on the London leaderboard. The red run ends at the champion.">
 
 Another strategy it ended up using was a MCTS-like idea where it uses the policy to roll-out the top-k most likely candidate actions for 30 seconds and keep the best one. This results in episodes that reach 2.4k+ deliveries, which it then distilled back into the policy through BC.
@@ -317,6 +315,8 @@ Another strategy it ended up using was a MCTS-like idea where it uses the policy
 Even though our policy began to consistently score 2k+ on validation games, its gameplay did not really converge to all the behaviors characteristic of experts. One thing that is similar is its frequent use of the `move_train` action at ~10 / min. However, it still barely makes loops. When we tried using shaped rewards, the score worsened, and potential-based shaping had no observable effect.
 
 The final champion was actually a 70/30 model soup of the two best checkpoints that failed on different maps. One of the checkpoints was derived from a MCTS teacher distillation run while the other was from plain PPO. The champion averages 2,165 deliveries on 128 unseen maps, reaching a peak of 3,808 deliveries (which would place it in the top 0.25% of human players).
+
+<video src="/writing/mini-metro-rl/policy-seed1000.mp4" width="1920" height="1080" autoplay muted onloadedmetadata="this.playbackRate=2" loop playsinline style="cursor: pointer; width: 100%; height: auto;" onclick="this.paused ? this.play() : this.pause()" title="Click to pause or play"></video>
 
 <figure>
 <svg class="score-hist" viewBox="0 0 680 272" role="img" aria-label="Histogram of deliveries on 128 held-out games. Mean 2,165, from 946 to 3,808.">
