@@ -33,10 +33,10 @@
 .gv-legend{display:flex;align-items:center;gap:.45rem;color:var(--muted);font-size:.75rem}
 .gv-legend i{display:block;width:4.5rem;height:.5rem;border-radius:2px;background:linear-gradient(90deg,hsl(22,85%,58%),hsl(48,80%,60%),hsl(160,45%,55%),hsl(215,55%,62%))}
 .gv-thumbs{grid-column:1/-1;display:flex;gap:.5rem;overflow-x:auto;padding-bottom:.2rem}
-.gv-thumbs button{flex:0 0 auto;border:1px solid var(--border);border-radius:5px;padding:0;background:none;cursor:pointer;width:3.6rem;opacity:.6;color:inherit}
+.gv-thumbs button{flex:0 0 auto;border:1px solid var(--border);border-radius:5px;padding:0;background:none;cursor:pointer;width:5.2rem;opacity:.6;color:inherit}
 .gv-thumbs button[aria-pressed="true"]{opacity:1;outline:1.5px solid var(--text);outline-offset:1px}
-.gv-thumbs img{display:block;width:100%;border-radius:4px}
-.gv-thumbs small{display:block;color:var(--muted);font-size:.66rem;padding:.1rem 0 .15rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gv-thumbs img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px}
+.gv-thumbs small{display:block;color:var(--muted);font-size:.7rem;line-height:1.25;padding:.2rem .3rem .3rem;white-space:normal}
 `;
   const ACCENT = "#e8833a";
   const ACTION_NAMES = { real: "Real", flipped: "Flipped", masked: "Masked" };
@@ -215,13 +215,13 @@
       thumbs.innerHTML = "";
       const items = S.mode === "denoise"
         ? data.frames.map((f) => [`f${f.id}.jpg`, f.set])
-        : data.episodes.map((e) => [`e${e.id}_t0.jpg`, `${e.set} episode`]);
+        : data.episodes.map((e) => [`e${e.id}_t0.jpg`, e.set]);
       thumbs.setAttribute("aria-label", S.mode === "denoise" ? "Held-out frame" : "Episode");
       items.forEach(([src, lab], i) => {
         const b = document.createElement("button");
         b.type = "button";
         b.setAttribute("aria-pressed", String(i === S.item));
-        b.setAttribute("aria-label", `${lab} ${i + 1}`);
+        b.setAttribute("aria-label", `${lab}, ${S.mode === "denoise" ? "frame" : "episode"} ${i + 1}`);
         b.innerHTML = `<img src="${base}${src}" alt="" loading="lazy"><small>${lab}</small>`;
         b.addEventListener("click", () => {
           [...thumbs.children].forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
