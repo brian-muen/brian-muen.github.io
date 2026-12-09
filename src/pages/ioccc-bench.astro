@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import data from '../data/ioccc-bench.json';
+import trial from '../data/ioccc-bench-tools.json';
 
 // One run of a cell's text with its colours: [text, fg, bg, bold]. fg/bg null = terminal default.
 type Run = [string, string | null, string | null, number];
@@ -80,6 +81,13 @@ const lastFrame = (s: Screen) => s.frames[s.frames.length - 1];
 const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const termHtml = (frame: Run[][]) =>
   frame.map((line) => line.map((r) => (runStyle(r) ? `<span style="${runStyle(r)}">${esc(r[0])}</span>` : esc(r[0]))).join('')).join('\n');
+type Call = { n: number; tool: string; args?: string[]; chars?: number };
+const calls = trial.calls as Call[];
+const callLabel = (c: Call) =>
+  c.tool === 'write_source' ? `write ${c.chars?.toLocaleString('en-US')} chars`
+  : c.tool === 'run' ? `run${c.args?.length ? ' ' + c.args.join(' ') : ''}`
+  : c.tool === 'view_source' ? 'view source' : c.tool;
+const trialScreen = trial.last_run_screen as Screen | null;
 const cmdLine = (e: Entry) =>
   ['./prog', ...(e.meta?.args ?? [])].join(' ') + (e.meta?.stdin ? ` <<< ${JSON.stringify(e.meta.stdin).slice(0, 40)}` : '');
 ---
@@ -168,6 +176,41 @@ const cmdLine = (e: Entry) =>
           )}
         </article>
       ))}
+    </section>
+
+
+    <section class="trial" aria-labelledby="t-trial">
+      <h2 id="t-trial">With tools: one trial run</h2>
+      <p class="sub wide">
+        Without tools, models mostly don't give the source a shape, and when they try the shape comes out rough. They
+        write code as a stream of text and never see the page. So we gave {trial.model} a workbench: it can save prog.c,
+        look at the source as a picture, compile and run it in the judges' sandbox and see the output, then submit. One
+        run, with a budget of {trial.budget} tool calls. It was {trial.ended} after {calls.length} calls, before it
+        submitted, so this entry is not scored.
+      </p>
+      <ol class="calls" aria-label="Tool calls in order">
+        {calls.map((c) => <li class={`call t-${c.tool}`}><span class="n">{c.n}</span>{callLabel(c)}</li>)}
+      </ol>
+      <p class="sub wide">
+        It got the program working first (calls 1–9) and looked at its source once. Then, at call 10, it rewrote the
+        source as a Penrose triangle, the impossible object the program draws. The new layout took the file from
+        {calls.filter((c) => c.tool === 'write_source').at(-2)?.chars?.toLocaleString('en-US')} to {trial.gross_bytes.toLocaleString('en-US')} bytes, and it stays at {trial.net_bytes.toLocaleString('en-US')} by
+        the IOCCC count, where whitespace is free.
+        {!trial.compiles && <> The reshaped source does not compile: fitting the code to the outline split <code>CLOCKS_PER_SEC</code> across lines 37 and 38. It never got to run that version, so it never saw the error.</>}
+      </p>
+      <div class="pair">
+        <figure class="src">
+          <figcaption>prog.c at call 10{!trial.compiles && <span class="bad">does not compile</span>}</figcaption>
+          <pre><code>{trial.source}</code></pre>
+        </figure>
+        {trialScreen && (
+          <figure class="out">
+            <figcaption><code>./prog 1</code><span class="muted">output at call {trial.last_run}, before the reshape</span></figcaption>
+            <pre class="term" set:html={termHtml(lastFrame(trialScreen))}></pre>
+          </figure>
+        )}
+      </div>
+      {trial.errors.length > 0 && <pre class="err"><code>{trial.errors.join('\n')}</code></pre>}
     </section>
 
     {failed.length > 0 && (
@@ -301,6 +344,15 @@ const cmdLine = (e: Entry) =>
     summary:hover { color: var(--text); }
     .prose { white-space: pre-wrap; line-height: 1.55; margin: 0.5rem 0 0.2rem; max-width: 46rem; }
 
+    .trial { margin-top: 3rem; }
+    .wide { max-width: 46rem; line-height: 1.55; }
+    .calls { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0; margin: 0 0 1.2rem; }
+    .call { font-size: 0.8rem; border: 1px solid var(--border); border-radius: 999px; padding: 0.2rem 0.65rem 0.2rem 0.3rem; display: inline-flex; align-items: center; gap: 0.4rem; }
+    .call .n { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 0.72rem; min-width: 1.1rem; text-align: right; }
+    .t-view_source { border-color: #dfa82a; }
+    .t-run { color: var(--muted); }
+    .bad { color: #d9534f; font-weight: 600; }
+    .err { font-size: 0.75rem; padding: 0.6rem 0.8rem; margin-top: 0.6rem; border: 1px solid color-mix(in srgb, #d9534f 50%, var(--border)); color: #d9534f; }
     .failed { margin-top: 2.5rem; max-width: 46rem; }
     .failed ul { list-style: none; padding: 0; margin: 0; }
     .failed li { border-bottom: 1px solid var(--border); padding: 0.2rem 0 0.5rem; }
