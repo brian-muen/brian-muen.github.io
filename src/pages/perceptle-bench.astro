@@ -1,0 +1,274 @@
+---
+import Layout from '../layouts/Layout.astro';
+import data from '../data/perceptle-bench.json';
+
+type Answer = { answer: number; raw: number | null; error_px: number };
+type Run = { id: string; name: string; vendor: string; harness: string; answers: Record<string, Answer> };
+type Frame = { t: number; x: number; y: number };
+type Puzzle = {
+  number: number; date: string; variant: string; x0: number; vx: number; vy: number; g: number; T: number;
+  landing_x: number; frames: Frame[]; seen: [number, number][]; unseen: [number, number][];
+};
+
+const puzzles = data.puzzles as Puzzle[];
+const runs = data.runs as Run[];
+const models = runs.filter((r) => r.vendor !== 'baseline');
+const middle = runs.find((r) => r.id === 'baseline_middle');
+const { w: CW, ground: GY, walls: [WL, WR] } = data.canvas;
+const maxErr = (id: string) => Math.max(...Object.values(runs.find((r) => r.id === id)!.answers).map((a) => a.error_px));
+const sol = Math.ceil(maxErr('codex_sol'));
+const terra = Math.ceil(maxErr('codex_terra'));
+const games = puzzles.length;
+const hardGames = puzzles.filter((p) => p.variant === 'friday').length;
+
+// One colour per model, kept across both figures.
+const colour: Record<string, string> = { codex_sol: 'var(--m-sol)', codex_terra: 'var(--m-terra)', codex_luna: 'var(--m-luna)', baseline_middle: 'var(--muted)' };
+const median = (xs: number[]) => {
+  const s = [...xs].sort((a, b) => a - b), m = s.length >> 1;
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+};
+const fmtPx = (v: number) => (v < 10 ? v.toFixed(1) : Math.round(v).toString());
+const fmtDate = (iso: string) =>
+  new Date(iso + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' });
+
+// --- The puzzle figure: the site's 800x500 canvas plus a strip below the ground for the answers ---
+const rowH = 22, FH = GY + 18 + models.length * rowH + 8;
+const path = (pts: [number, number][]) => pts.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
+
+// --- The error figure: one row per model, a dot per game, on a square-root axis ---
+const EW = 680, eL = 120, eR = 24, rowE = 46, eTop = 16;
+const errRows = [...models, ...(middle ? [middle] : [])].map((r) => {
+  const errs = Object.entries(r.answers).map(([k, a]) => ({ k: Number(k), e: a.error_px, a }));
+  return { run: r, errs, med: median(errs.map((x) => x.e)), max: Math.max(...errs.map((x) => x.e)) };
+});
+const eMax = 400;
+const EX = (v: number) => eL + Math.sqrt(Math.min(v, eMax) / eMax) * (EW - eL - eR);
+const eTicks = [0, 5, 25, 50, 100, 200, 300, 400];
+const EH = eTop + errRows.length * rowE + 40;
+---
+
+<Layout title="perceptle-bench" description="Models watch a ball fly for half a second and say where it lands: Perceptle's Track game as a benchmark.">
+  <main class="pb">
+    <header class="hero">
+      <p class="kicker">Perceptle Track benchmark · smoke test · {games} games, #{puzzles[0].number}–#{puzzles[puzzles.length - 1].number}</p>
+      <h1>perceptle-bench</h1>
+      <p class="lede">
+        <a href="https://perceptle.com">Perceptle</a> is a daily game of five small perception tests. In Track, a ball is
+        launched across the screen and vanishes before it lands; you click where it will come down. Here models get the same
+        puzzles as still frames and answer with a pixel. Sol is within {sol} px on all {games} games, and Terra within {terra} px.
+      </p>
+    </header>
+
+    <article class="card" aria-labelledby="t-task">
+      <div class="card-head">
+        <h2 id="t-task">the task</h2>
+        <nav class="switch" aria-label="Game">
+          {puzzles.map((p, i) => (
+            <button type="button" data-puzzle={p.number} aria-pressed={i === 0 ? 'true' : 'false'}>#{p.number}</button>
+          ))}
+        </nav>
+      </div>
+      <p class="sub">
+        The model sees the six bright frames: the first {Math.round(data.visible_frac * 100)}% of the flight, timestamped.
+        The faint dashes are the part it never sees.
+      </p>
+      {puzzles.map((p, i) => {
+        const truth = p.landing_x;
+        return (
+          <figure class="puzzle" data-puzzle={p.number} hidden={i !== 0}>
+            <svg viewBox={`0 0 ${CW} ${FH}`} role="img"
+              aria-label={`Game #${p.number}: lands at x = ${Math.round(truth)}. ` + models.map((m) => `${m.name} answered ${m.answers[p.number].raw ?? m.answers[p.number].answer}`).join(', ')}>
+              <rect class="stage" x="0" y="0" width={CW} height={FH} rx="10" />
+              <line class="ground-faint" x1="0" x2={CW} y1={GY} y2={GY} />
+              <line class="ground" x1="30" x2="770" y1={GY} y2={GY} />
+              <line class="ground-faint" x1={p.x0} x2={p.x0} y1={GY - 7} y2={GY + 7} />
+              {p.variant === 'friday' && [WL, WR].map((x) => <line class="wall" x1={x} x2={x} y1="18" y2={GY} />)}
+              <polyline class="unseen" points={path(p.unseen)} />
+              <polyline class="seen" points={path(p.seen)} />
+              {p.frames.map((f, k) => (
+                <g>
+                  <circle class="ball" cx={f.x} cy={f.y} r="7" />
+                  {k > 0 && <text class="ftime" x={f.x - 12} y={f.y - 12} text-anchor="end">{Math.round(f.t * 1000)} ms</text>}
+                </g>
+              ))}
+              <circle class="truth" cx={truth} cy={GY} r="5.5" />
+              <text class="truth-label" x={truth} y={GY - 16} text-anchor="middle">lands at {Math.round(truth)}</text>
+              {models.map((m, j) => {
+                const a = m.answers[p.number];
+                const y = GY + 18 + j * rowH + 12;
+                const off = a.raw != null && a.raw > CW;
+                const err = Math.round(a.answer - truth);
+                const text = `${m.name}  ${off ? `${Math.round(a.raw as number)} (off canvas)` : `${err >= 0 ? '+' : '−'}${Math.abs(err)} px`}`;
+                const right = a.answer > CW - 170;
+                return (
+                  <g class="guess" style={`--c:${colour[m.id]}`}>
+                    <line x1={a.answer} x2={a.answer} y1={GY} y2={y - 4} />
+                    <circle cx={a.answer} cy={GY} r="3.5" />
+                    <text x={right ? a.answer - 8 : a.answer + 8} y={y} text-anchor={right ? 'end' : 'start'}>{text}</text>
+                  </g>
+                );
+              })}
+            </svg>
+            <figcaption>#{p.number} · {fmtDate(p.date)} · launch at x = {Math.round(p.x0)}, lands at x = {truth.toFixed(1)}</figcaption>
+          </figure>
+        );
+      })}
+    </article>
+
+    <article class="card" aria-labelledby="t-err">
+      <h2 id="t-err">pixel error</h2>
+      <p class="sub">Distance from the true landing spot, one dot per game · Lower is better · Square-root axis</p>
+      <svg viewBox={`0 0 ${EW} ${EH}`} role="img"
+        aria-label={'Median pixel error: ' + errRows.map((r) => `${r.run.name} ${fmtPx(r.med)} px`).join(', ')}>
+        {eTicks.map((t) => <line class="grid" x1={EX(t)} x2={EX(t)} y1={eTop - 6} y2={eTop + errRows.length * rowE} />)}
+        {eTicks.map((t) => <text class="axis" x={EX(t)} y={eTop + errRows.length * rowE + 18} text-anchor="middle">{t}</text>)}
+        <text class="axis axis-title" x={(eL + EW - eR) / 2} y={EH - 4} text-anchor="middle">pixels from the landing spot</text>
+        {errRows.map((r, i) => {
+          const cy = eTop + i * rowE + rowE / 2;
+          const base = r.run.vendor === 'baseline';
+          return (
+            <g class={base ? 'erow base' : 'erow'} style={`--c:${colour[r.run.id]}`}>
+              <text class="rname" x={eL - 14} y={cy - 2} text-anchor="end">{r.run.name}</text>
+              <text class="rsub" x={eL - 14} y={cy + 13} text-anchor="end">median {fmtPx(r.med)} px</text>
+              <line class="track" x1={EX(0)} x2={EX(r.max)} y1={cy} y2={cy} />
+              <line class="med" x1={EX(r.med)} x2={EX(r.med)} y1={cy - 11} y2={cy + 11} />
+              {r.errs.map((x) => (
+                <g class="pt" data-tip={`${r.run.name} · #${x.k}\n${x.a.raw != null && x.a.raw > CW ? `answered ${Math.round(x.a.raw)}, clamped to ${CW}\n` : ''}${fmtPx(x.e)} px off`}>
+                  <circle class="hit" cx={EX(x.e)} cy={cy} r="11" />
+                  <circle class="dot" cx={EX(x.e)} cy={cy} r="5.5" />
+                </g>
+              ))}
+            </g>
+          );
+        })}
+      </svg>
+    </article>
+
+    <footer class="method">
+      <h2>Method</h2>
+      <p>
+        Perceptle seeds every daily puzzle from its date, so the benchmark regenerates the site's own Track puzzles: a Python
+        port of its generator matches the original on all {data.archive.latest} days so far. That is {data.archive.normal} normal
+        games and {data.archive.friday} Friday games, where gravity is weaker and the ball bounces off the side walls. This
+        smoke test uses five normal games and the {hardGames} most recent Friday games, {puzzles.filter((p) => p.variant === 'friday').map((p) => `#${p.number}`).join(', ')}.
+      </p>
+      <p>
+        The site animates the ball for the first {Math.round(data.visible_frac * 100)}% of its flight. A model gets that part as
+        {' '}{data.frames_shown} still frames of the same 800 × 500 canvas, each stamped with its time, and is told only that the ball
+        flies under constant gravity. It answers with an x coordinate, clamped to the canvas as a click would be. Luna 6, 6.1
+        Terra and 6.2 Sol run in OpenAI's Codex CLI with every tool switched off, so the answer comes from reading the
+        images, not from code. Sol's replies show the method: measure the ball's step between frames, fit the parabola,
+        solve for the ground.
+      </p>
+      <p>
+        Two baselines frame the range. An exact fit to the true ball positions in the frames lands within a pixel on every normal game,
+        so the frames hold all the information needed; always clicking the middle of the landing range misses by
+        {' '}{middle ? Math.round(median(Object.values(middle.answers).map((a) => a.error_px))) : '—'} px at the median. The
+        Claude models are not in yet. Perceptle does not publish players' scores, so there is no human line.
+      </p>
+    </footer>
+
+    <div class="tip" role="tooltip" hidden></div>
+  </main>
+
+  <script>
+    const buttons = [...document.querySelectorAll<HTMLButtonElement>('.pb .switch button')];
+    const figs = [...document.querySelectorAll<HTMLElement>('.pb figure.puzzle')];
+    buttons.forEach((b) =>
+      b.addEventListener('click', () => {
+        buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        figs.forEach((f) => (f.hidden = f.dataset.puzzle !== b.dataset.puzzle));
+      }),
+    );
+
+    const tip = document.querySelector<HTMLElement>('.pb .tip')!;
+    document.body.appendChild(tip);
+    document.querySelectorAll<SVGElement>('.pb [data-tip]').forEach((el) => {
+      el.addEventListener('pointerenter', () => {
+        tip.textContent = el.dataset.tip!;
+        tip.hidden = false;
+        el.classList.add('hot');
+        const r = (el.querySelector('.dot') ?? el).getBoundingClientRect();
+        const w = tip.offsetWidth, h = tip.offsetHeight;
+        const left = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), window.innerWidth - w - 8);
+        const top = r.top - h - 8 >= 8 ? r.top - h - 8 : r.bottom + 8;
+        tip.style.transform = `translate(${Math.round(left)}px, ${Math.round(top)}px)`;
+      });
+      el.addEventListener('pointerleave', () => { tip.hidden = true; el.classList.remove('hot'); });
+    });
+  </script>
+
+  <style>
+    .pb {
+      --m-sol: #3b6cff; --m-terra: #e07a00; --m-luna: #8a6dd8;
+      width: min(52rem, calc(100vw - 2.5rem));
+      position: relative; left: 50%; transform: translateX(-50%);
+      padding: 2.5rem 0 4rem;
+    }
+    :global(html[data-theme='dark']) .pb { --m-sol: #6f93ff; --m-terra: #f39a2e; --m-luna: #a993e6; }
+    .hero { max-width: 42rem; margin-bottom: 2rem; }
+    .kicker { font-size: 0.82rem; color: var(--muted); margin: 0 0 0.6rem; }
+    h1 { font-size: 2.1rem; line-height: 1.12; margin: 0 0 0.9rem; font-weight: 500; }
+    .lede { font-size: 1.05rem; line-height: 1.55; margin: 0; }
+
+    .card { border: 1px solid var(--border); border-radius: 14px; padding: 1.4rem 1.4rem 1rem; background: var(--bg); margin-bottom: 1rem; }
+    .card-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    .card h2 { font-size: 1.75rem; font-weight: 500; line-height: 1.1; margin: 0; }
+    .sub { color: var(--muted); font-size: 0.9rem; line-height: 1.4; margin: 0.6rem 0 0; }
+    svg { width: 100%; height: auto; display: block; overflow: visible; margin-top: 0.9rem; }
+    figure { margin: 0; }
+    figcaption { color: var(--muted); font-size: 0.8rem; margin: 0.5rem 0 0; font-variant-numeric: tabular-nums; }
+
+    /* The puzzle is drawn in the game's own dark palette in both themes. */
+    .stage { fill: #0c1014; }
+    .ground { stroke: rgba(230, 237, 243, 0.55); stroke-width: 2; }
+    .ground-faint { stroke: rgba(230, 237, 243, 0.16); stroke-width: 2; }
+    .seen { fill: none; stroke: rgba(230, 237, 243, 0.3); stroke-width: 1.5; }
+    .unseen { fill: none; stroke: rgba(230, 237, 243, 0.35); stroke-width: 2; stroke-dasharray: 2 8; stroke-linecap: round; }
+    .wall { stroke: rgba(230, 237, 243, 0.55); stroke-width: 2; }
+    .ball { fill: #e6edf3; }
+    .ftime { fill: rgba(230, 237, 243, 0.5); font-size: 13px; font-variant-numeric: tabular-nums; }
+    .truth { fill: #4bd88a; }
+    .truth-label { fill: #4bd88a; font-size: 15px; font-weight: 600; }
+    .guess line { stroke: var(--c); stroke-width: 2; }
+    .guess circle { fill: var(--c); }
+    .guess text { fill: var(--c); font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: pre; }
+    .pb { --m-sol-dark: #6f93ff; }
+    .puzzle .guess { --c-fallback: #fff; }
+    /* Brighter model colours on the dark stage. */
+    .puzzle { --m-sol: #6f93ff; --m-terra: #f39a2e; --m-luna: #b39cf0; }
+
+    .grid { stroke: var(--border); stroke-width: 1.5; stroke-dasharray: 2 5; stroke-linecap: round; }
+    .axis { fill: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+    .axis-title { font-size: 11px; }
+    .rname { fill: var(--c); font-size: 14px; font-weight: 600; }
+    .erow.base .rname { fill: var(--muted); font-weight: 500; }
+    .rsub { fill: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+    .track { stroke: var(--c); stroke-width: 2; opacity: 0.25; }
+    .med { stroke: var(--c); stroke-width: 3; stroke-linecap: round; }
+    .pt { cursor: default; }
+    .pt .hit { fill: transparent; }
+    .pt .dot { fill: var(--c); stroke: var(--bg); stroke-width: 2; opacity: 0.85; }
+    .erow.base .pt .dot { opacity: 0.6; }
+    .pt.hot .dot { opacity: 1; stroke: var(--text); }
+
+    .switch { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .switch button {
+      all: unset; cursor: pointer; color: var(--muted); font-size: 0.84rem; line-height: 1.2;
+      padding: 0.32rem 0.7rem; border: 1px solid var(--border); border-radius: 999px; font-variant-numeric: tabular-nums;
+    }
+    .switch button:hover { color: var(--text); border-color: var(--muted); }
+    .switch button:focus-visible { outline: 1px solid var(--muted); outline-offset: 2px; }
+    .switch button[aria-pressed='true'] { color: var(--bg); background: var(--text); border-color: var(--text); }
+
+    .method { margin-top: 2.5rem; max-width: 42rem; }
+    .method h2 { font-size: 1.05rem; font-weight: 600; margin: 0; }
+    .method p { color: var(--muted); line-height: 1.6; font-size: 0.92rem; margin: 0.5rem 0 0; }
+    .tip { position: fixed; left: 0; top: 0; z-index: 10; pointer-events: none; white-space: pre-line; background: var(--text); color: var(--bg); font-size: 0.8rem; line-height: 1.4; padding: 0.45rem 0.65rem; border-radius: 6px; max-width: 20rem; }
+
+    @media (max-width: 560px) {
+      h1 { font-size: 1.6rem; }
+      .card h2 { font-size: 1.4rem; }
+    }
+  </style>
+</Layout>
