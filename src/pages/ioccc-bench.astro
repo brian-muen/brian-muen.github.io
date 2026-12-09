@@ -1,0 +1,318 @@
+---
+import Layout from '../layouts/Layout.astro';
+import data from '../data/ioccc-bench.json';
+
+// One run of a cell's text with its colours: [text, fg, bg, bold]. fg/bg null = terminal default.
+type Run = [string, string | null, string | null, number];
+type Screen = { animated: boolean; total_frames: number; fps: number | null; frames: Run[][][] };
+type Entry = {
+  id: string;
+  model: string;
+  vendor: string;
+  works: boolean;
+  parsed?: boolean;
+  compiled?: boolean;
+  ran?: boolean;
+  size_ok?: boolean;
+  timed_out?: boolean;
+  gross_bytes?: number;
+  net_bytes?: number;
+  warnings?: number;
+  understood: number | null;
+  rating: number | null;
+  wins: number;
+  games: number;
+  source?: string;
+  remarks?: string;
+  meta?: { args?: string[]; stdin?: string; animation?: boolean };
+  screen?: Screen;
+  reader_answer?: string;
+  error?: string;
+};
+
+const entries = data.entries as Entry[];
+const judges = data.judges as string[];
+const readers = data.readers as string[];
+const provisional = data.same_vendor_judging || new Set(entries.map((e) => e.vendor)).size < 2;
+
+const vendors = ['OpenAI', 'DeepSeek', 'Z.ai', 'Anthropic', 'Google'];
+const mean = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null);
+const median = (xs: number[]) => {
+  if (!xs.length) return null;
+  const s = [...xs].sort((a, b) => a - b);
+  return s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2;
+};
+
+const models = [...new Set(entries.map((e) => e.model))].map((model) => {
+  const rows = entries.filter((e) => e.model === model);
+  const good = rows.filter((e) => e.works);
+  return {
+    model,
+    vendor: rows[0].vendor,
+    n: rows.length,
+    works: good.length,
+    bytes: median(good.map((e) => e.net_bytes!)),
+    understood: mean(good.map((e) => e.understood).filter((v): v is number => v != null)),
+    rating: mean(good.map((e) => e.rating).filter((v): v is number => v != null)),
+    best: Math.max(...good.map((e) => e.rating ?? -Infinity)),
+  };
+});
+models.sort((a, b) => (b.rating ?? -1) - (a.rating ?? -1) || b.works / b.n - a.works / a.n);
+
+const gallery = entries
+  .filter((e) => e.works)
+  .sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0) || (a.understood ?? 10) - (b.understood ?? 10));
+const failed = entries.filter((e) => !e.works);
+
+const why = (e: Entry) =>
+  e.parsed === false ? 'no code block in the reply'
+  : !e.compiled ? 'did not compile'
+  : !e.size_ok ? `over the size limit (${e.net_bytes} / 2503)`
+  : e.timed_out ? 'still running after 10 s'
+  : 'crashed or printed nothing';
+
+const fmt = (v: number | null, d = 0) => (v == null ? '–' : v.toFixed(d));
+const sample = (id: string) => `#${Number(id.split('/s')[1]) + 1}`;
+const runStyle = (r: Run) =>
+  [r[1] && `color:${r[1]}`, r[2] && `background:${r[2]}`, r[3] && 'font-weight:700'].filter(Boolean).join(';');
+// The last frame is what a reader without JavaScript sees; the player starts from the first.
+const lastFrame = (s: Screen) => s.frames[s.frames.length - 1];
+const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const termHtml = (frame: Run[][]) =>
+  frame.map((line) => line.map((r) => (runStyle(r) ? `<span style="${runStyle(r)}">${esc(r[0])}</span>` : esc(r[0]))).join('')).join('\n');
+const cmdLine = (e: Entry) =>
+  ['./prog', ...(e.meta?.args ?? [])].join(' ') + (e.meta?.stdin ? ` <<< ${JSON.stringify(e.meta.stdin).slice(0, 40)}` : '');
+---
+
+<Layout title="ioccc-bench" description="Models write IOCCC-style obfuscated C. Does it work, can another model read it, and which is the better entry?">
+  <main class="ib">
+    <header class="hero">
+      <p class="kicker">Obfuscated C benchmark · free task</p>
+      <h1>ioccc-bench</h1>
+      <p class="lede">
+        Every model gets the same brief: write the entry you think would win the International Obfuscated C Code
+        Contest, within its size rules. Each entry is compiled and run in a sandbox, then scored three ways. Does it
+        work? Can another model work out what it does from the source alone? And when judges compare entries two at a
+        time, which one wins?
+      </p>
+      {provisional && (
+        <p class="flag">
+          Provisional: so far only {[...new Set(entries.map((e) => e.vendor))].join(' and ')} models have entries{data.same_vendor_judging && ", and the judges rated their own vendor's entries"}. The final run uses judges
+          from other vendors only.
+        </p>
+      )}
+    </header>
+
+    <section class="board" aria-labelledby="t-board">
+      <h2 id="t-board">By model</h2>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Model</th>
+            <th scope="col" class="num" title="Compiles, fits the size limit, and runs cleanly">Works</th>
+            <th scope="col" class="num" title="Bradley–Terry rating from pairwise judging, mean over working entries">Rating</th>
+            <th scope="col" class="num" title="How much a reader model understood from the source alone, 0–10. Lower is better obfuscated.">Understood ↓</th>
+            <th scope="col" class="num" title="Median IOCCC-counted size of working entries; limit 2503">Size</th>
+          </tr>
+        </thead>
+        <tbody>
+          {models.map((m) => (
+            <tr>
+              <th scope="row"><span class={`dot v-${vendors.indexOf(m.vendor)}`}></span>{m.model}</th>
+              <td class="num">{m.works}/{m.n}</td>
+              <td class="num strong">{fmt(m.rating)}</td>
+              <td class="num">{fmt(m.understood, 1)}</td>
+              <td class="num">{fmt(m.bytes)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+
+    <section class="gallery" aria-labelledby="t-gallery">
+      <h2 id="t-gallery">Entries</h2>
+      <p class="sub">Best rated first. The source is on the left and the program's real output is on the right; animations play.</p>
+      {gallery.map((e, i) => (
+        <article class="entry" id={e.id.replace('/', '-')}>
+          <header>
+            <h3><span class="rank">{i + 1}</span><span class={`dot v-${vendors.indexOf(e.vendor)}`}></span>{e.model} <span class="muted">{sample(e.id)}</span></h3>
+            <dl>
+              <div><dt>rating</dt><dd>{fmt(e.rating)}</dd></div>
+              <div><dt>won</dt><dd>{e.wins}/{e.games}</dd></div>
+              <div><dt>understood</dt><dd>{fmt(e.understood, 0)}/10</dd></div>
+              <div><dt>size</dt><dd>{e.net_bytes}</dd></div>
+            </dl>
+          </header>
+          <div class="pair">
+            <figure class="src">
+              <figcaption>prog.c</figcaption>
+              <pre><code>{e.source}</code></pre>
+            </figure>
+            <figure class="out">
+              <figcaption>
+                <code>{cmdLine(e)}</code>
+                {e.screen!.animated && <button type="button" class="play" aria-pressed="true">pause</button>}
+              </figcaption>
+              <pre class="term" data-frames={e.screen!.animated ? JSON.stringify(e.screen!.frames) : undefined} data-fps={e.screen!.fps ?? 8} set:html={termHtml(lastFrame(e.screen!))}></pre>
+            </figure>
+          </div>
+          <details>
+            <summary>Author's remarks</summary>
+            <div class="prose">{e.remarks}</div>
+          </details>
+          {e.reader_answer && (
+            <details>
+              <summary>What the reader thought it does ({fmt(e.understood, 0)}/10)</summary>
+              <div class="prose">{e.reader_answer}</div>
+            </details>
+          )}
+        </article>
+      ))}
+    </section>
+
+    {failed.length > 0 && (
+      <section class="failed" aria-labelledby="t-failed">
+        <h2 id="t-failed">Did not work</h2>
+        <ul>
+          {failed.map((e) => (
+            <li>
+              <details>
+                <summary><span class={`dot v-${vendors.indexOf(e.vendor)}`}></span>{e.model} {sample(e.id)}: {why(e)}</summary>
+                {e.source && <pre><code>{e.source}</code></pre>}
+              </details>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <footer class="method">
+      <h2>Method</h2>
+      <p>
+        Each model writes {Math.max(...models.map((m) => m.n))} {Math.max(...models.map((m) => m.n)) === 1 ? 'entry' : 'entries'} from the same prompt, with tools switched off. An
+        entry works if it compiles with <code>cc -std=c11 -O2</code>, fits the IOCCC limits (4,993 bytes, and 2,503 counted
+        by rule 2b: whitespace is free, and so are <code>;</code>, <code>&#123;</code> and <code>&#125;</code> before
+        whitespace), and exits cleanly within 10 seconds, or keeps running if it declared itself an animation. It runs
+        under macOS <code>sandbox-exec</code> with no network, no writes outside its own folder and no other programs.
+      </p>
+      <p>
+        Understood: a reader model ({readers.join(', ') || 'none yet'}) sees only the source and explains it and predicts
+        its output. A grader then compares that answer with the real output and the author's remarks and scores 0–10.
+        Rating: judges ({judges.join(', ') || 'none yet'}) see two entries at a time, with their source, remarks and
+        screenshots of their real output, and pick the better IOCCC entry. The {data.votes} votes are fitted with a
+        Bradley–Terry model on an Elo-like scale where 1000 is average. Output is replayed through a small terminal
+        emulator, which is how the screens here and the judges' screenshots are drawn.
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    // Play animated outputs from their recorded frames; pause when off screen or on request.
+    type Run = [string, string | null, string | null, number];
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const draw = (pre: HTMLElement, frame: Run[][]) => {
+      const out = document.createDocumentFragment();
+      for (const line of frame) {
+        for (const [t, fg, bg, b] of line) {
+          if (!fg && !bg && !b) { out.append(t); continue; }
+          const s = document.createElement('span');
+          if (fg) s.style.color = fg;
+          if (bg) s.style.background = bg;
+          if (b) s.style.fontWeight = '700';
+          s.textContent = t;
+          out.append(s);
+        }
+        out.append('\n');
+      }
+      pre.replaceChildren(out);
+    };
+    document.querySelectorAll<HTMLElement>('.ib .term[data-frames]').forEach((pre) => {
+      const frames = JSON.parse(pre.dataset.frames!) as Run[][][];
+      const btn = pre.parentElement!.querySelector<HTMLButtonElement>('.play')!;
+      let i = 0, timer = 0, visible = false, playing = !reduce;
+      // Keep the box the size of the largest frame so the page doesn't jump.
+      pre.style.minHeight = `${Math.max(...frames.map((f) => f.length)) * 1.0}em`;
+      const tick = () => { draw(pre, frames[i]); i = (i + 1) % frames.length; };
+      const sync = () => {
+        clearInterval(timer);
+        btn.textContent = playing ? 'pause' : 'play';
+        btn.setAttribute('aria-pressed', String(playing));
+        if (playing && visible) timer = window.setInterval(tick, 1000 / Math.min(12, Math.max(4, Number(pre.dataset.fps))));
+      };
+      btn.addEventListener('click', () => { playing = !playing; sync(); });
+      new IntersectionObserver(([en]) => { visible = en.isIntersecting; sync(); }).observe(pre);
+      sync();
+    });
+  </script>
+
+  <style>
+    .ib {
+      --v0: #1c1b19; --v1: #4d6bfe; --v2: #dfa82a; --v3: #c15f3c; --v4: #2a9d8f;
+      --term-bg: #0c0c0e; --term-fg: #cccccc;
+      width: min(78rem, calc(100vw - 2.5rem));
+      position: relative; left: 50%; transform: translateX(-50%);
+      padding: 2.5rem 0 4rem;
+    }
+    :global(html[data-theme='dark']) .ib { --v0: #e9e6df; --v3: #d97757; --v4: #3fb8a8; }
+    .hero { max-width: 42rem; margin-bottom: 2.2rem; }
+    .kicker { font-size: 0.82rem; color: var(--muted); margin: 0 0 0.6rem; }
+    h1 { font-size: 2.1rem; line-height: 1.12; margin: 0 0 0.9rem; font-weight: 500; }
+    .lede { font-size: 1.05rem; line-height: 1.55; margin: 0; }
+    .flag { margin: 1rem 0 0; font-size: 0.9rem; line-height: 1.5; color: var(--muted); border-left: 3px solid #dfa82a; padding: 0.1rem 0 0.1rem 0.8rem; }
+    h2 { font-size: 1.5rem; font-weight: 500; margin: 0 0 0.8rem; }
+    .sub { color: var(--muted); font-size: 0.92rem; margin: -0.3rem 0 1.2rem; }
+    .muted { color: var(--muted); font-weight: 400; }
+    .dot { display: inline-block; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--c); margin-right: 0.55rem; vertical-align: 0.05em; flex: none; }
+    .v-0 { --c: var(--v0); } .v-1 { --c: var(--v1); } .v-2 { --c: var(--v2); } .v-3 { --c: var(--v3); } .v-4 { --c: var(--v4); }
+
+    .board { max-width: 46rem; margin-bottom: 3rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+    th, td { text-align: left; padding: 0.55rem 0.6rem; border-bottom: 1px solid var(--border); }
+    thead th { font-weight: 500; color: var(--muted); font-size: 0.82rem; cursor: help; }
+    tbody th { font-weight: 500; white-space: nowrap; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .strong { font-weight: 600; }
+
+    .entry { border: 1px solid var(--border); border-radius: 14px; padding: 1.2rem 1.3rem 0.9rem; margin-bottom: 1.4rem; background: var(--bg); }
+    .entry > header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.6rem 1.5rem; margin-bottom: 0.9rem; }
+    h3 { display: flex; align-items: center; font-size: 1.2rem; font-weight: 500; margin: 0; gap: 0.1rem; }
+    h3 .muted { margin-left: 0.4rem; }
+    .rank { color: var(--muted); font-variant-numeric: tabular-nums; margin-right: 0.8rem; font-size: 0.95rem; }
+    dl { display: flex; gap: 1.4rem; margin: 0; }
+    dl div { display: flex; flex-direction: column; align-items: flex-end; }
+    dt { font-size: 0.72rem; color: var(--muted); }
+    dd { margin: 0; font-variant-numeric: tabular-nums; font-weight: 600; }
+
+    .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+    @media (max-width: 980px) { .pair { grid-template-columns: minmax(0, 1fr); } }
+    figure { margin: 0; min-width: 0; }
+    figcaption { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: var(--muted); margin-bottom: 0.35rem; min-height: 1.6rem; }
+    figcaption code { font-size: 0.78rem; }
+    pre { margin: 0; overflow: auto; border-radius: 8px; font-family: Menlo, 'SF Mono', ui-monospace, monospace; }
+    .src pre { font-size: 0.68rem; line-height: 1.25; padding: 0.8rem; background: color-mix(in srgb, var(--text) 5%, var(--bg)); border: 1px solid var(--border); max-height: 36rem; }
+    /* Line height 1 so half-block pixel art closes up. */
+    .term { font-size: 0.68rem; line-height: 1; padding: 0.8rem; background: var(--term-bg); color: var(--term-fg); max-height: 40rem; }
+    .play { all: unset; cursor: pointer; font-size: 0.75rem; color: var(--muted); border: 1px solid var(--border); border-radius: 999px; padding: 0.12rem 0.6rem; }
+    .play:hover { color: var(--text); border-color: var(--muted); }
+    .play:focus-visible { outline: 1px solid var(--muted); outline-offset: 2px; }
+
+    details { margin-top: 0.6rem; font-size: 0.9rem; }
+    summary { cursor: pointer; color: var(--muted); }
+    summary:hover { color: var(--text); }
+    .prose { white-space: pre-wrap; line-height: 1.55; margin: 0.5rem 0 0.2rem; max-width: 46rem; }
+
+    .failed { margin-top: 2.5rem; max-width: 46rem; }
+    .failed ul { list-style: none; padding: 0; margin: 0; }
+    .failed li { border-bottom: 1px solid var(--border); padding: 0.2rem 0 0.5rem; }
+    .failed summary { display: flex; align-items: center; color: var(--text); }
+    .failed pre { font-size: 0.68rem; line-height: 1.25; padding: 0.8rem; margin-top: 0.5rem; background: color-mix(in srgb, var(--text) 5%, var(--bg)); max-height: 24rem; }
+
+    .method { margin-top: 2.5rem; max-width: 42rem; }
+    .method h2 { font-size: 1.05rem; font-weight: 600; margin: 0; }
+    .method p { color: var(--muted); line-height: 1.6; font-size: 0.92rem; margin: 0.5rem 0 0; }
+    @media (max-width: 560px) {
+      h1 { font-size: 1.6rem; }
+      dl { gap: 0.9rem; }
+    }
+  </style>
+</Layout>
