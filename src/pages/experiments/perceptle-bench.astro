@@ -1,6 +1,6 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import data from '../data/perceptle-bench.json';
+import Layout from '../../layouts/Layout.astro';
+import data from '../../data/perceptle-bench.json';
 
 type Answer = { answer: number; raw: number | null; error_px: number };
 type Run = { id: string; name: string; vendor: string; harness: string; answers: Record<string, Answer> };
