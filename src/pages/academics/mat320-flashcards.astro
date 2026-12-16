@@ -1,0 +1,610 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import katex from 'katex';
+import 'katex/dist/katex.min.css';
+import { cards, topics } from '../../data/mat320-flashcards';
+
+// Render \( \) and $$ $$ math to static KaTeX HTML at build time.
+function renderMath(src: string) {
+  return src
+    .replace(/\$\$([\s\S]+?)\$\$/g, (_, tex) =>
+      katex.renderToString(tex, { displayMode: true, throwOnError: false }),
+    )
+    .replace(/\\\(([\s\S]+?)\\\)/g, (_, tex) =>
+      katex.renderToString(tex, { displayMode: false, throwOnError: false }),
+    );
+}
+
+// Lowercase plain text for search: drop tags and TeX backslashes, keep words.
+function searchText(...parts: string[]) {
+  return parts
+    .join(' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\\([a-zA-Z]+)/g, ' $1 ')
+    .replace(/[\\{}^_$]/g, ' ')
+    .normalize('NFKD')
+    .replace(/[̀-ͯ]/g, '')
+    .toLowerCase()
+    .replace(/\s+/g, ' ');
+}
+
+const kindLabel = { definition: 'Definition', theorem: 'Theorem', example: 'Example' } as const;
+
+const rendered = cards.map((c, i) => ({
+  i,
+  topic: c.topic,
+  kind: c.kind,
+  front: renderMath(c.front),
+  back: renderMath(c.back),
+  search: searchText(c.front, c.back, c.topic, c.kind, c.topic === 'Lp spaces' ? 'lp l^p' : ''),
+  title: searchText(c.front),
+}));
+
+const slug = (s: string) => s.toLowerCase().replace(/\s+/g, '-');
+---
+
+<Layout title="MAT 320 flashcards — brian wang" description="Definitions and theorems from MAT 320, Introduction to Real Analysis">
+  <div class="fc-root" id="fc-root">
+    <h1>MAT 320 flashcards</h1>
+    <p class="muted fc-sub">
+      {cards.length} cards of definitions, theorems and examples from my notes for
+      <em>Introduction to Real Analysis</em>, measure theory through Hilbert spaces.
+    </p>
+
+    <div class="fc-search">
+      <input
+        id="fc-q"
+        class="fc-input"
+        type="search"
+        placeholder="Search: fatou, egoroff, in measure, hölder…"
+        autocomplete="off"
+        spellcheck="false"
+        aria-label="Search flashcards"
+      />
+      <kbd class="fc-kbd" aria-hidden="true">/</kbd>
+    </div>
+
+    <div class="fc-filters" role="group" aria-label="Topics">
+      <button type="button" class="fc-pill is-on" data-topic="all">all</button>
+      {topics.map((t) => (
+        <button type="button" class="fc-pill" data-topic={slug(t)}>{t.toLowerCase()}</button>
+      ))}
+    </div>
+    <div class="fc-filters" role="group" aria-label="Card type">
+      <button type="button" class="fc-pill is-on" data-kind="all">every type</button>
+      <button type="button" class="fc-pill" data-kind="definition">definitions</button>
+      <button type="button" class="fc-pill" data-kind="theorem">theorems</button>
+      <button type="button" class="fc-pill" data-kind="example">examples</button>
+    </div>
+
+    <div class="fc-bar">
+      <div class="fc-views" role="tablist" aria-label="View">
+        <button type="button" class="fc-view is-on" data-view="study" role="tab">[study]</button>
+        <button type="button" class="fc-view" data-view="browse" role="tab">[browse]</button>
+      </div>
+      <span class="fc-count muted" id="fc-count"></span>
+      <button type="button" class="fc-link" id="fc-shuffle">[shuffle]</button>
+    </div>
+
+    <div class="fc-progress" aria-hidden="true"><div id="fc-progress-fill"></div></div>
+
+    <div class="fc-stage" id="fc-stage" data-view="study">
+      {rendered.map((c) => (
+        <article
+          class="fc-card"
+          data-i={c.i}
+          data-topic={slug(c.topic)}
+          data-kind={c.kind}
+          data-search={c.search}
+          data-title={c.title}
+          tabindex="-1"
+        >
+          <div class="fc-meta">
+            <span class="fc-kind">{kindLabel[c.kind]}</span>
+            <span>{c.topic}</span>
+          </div>
+          <div class="fc-front" set:html={c.front} />
+          <div class="fc-back" set:html={c.back} />
+          <div class="fc-hint">tap or press space to reveal</div>
+        </article>
+      ))}
+      <p class="fc-empty muted" id="fc-empty" hidden>No cards match. Try a shorter search.</p>
+      <div class="fc-done" id="fc-done" hidden>
+        <p class="fc-done-title">Deck finished.</p>
+        <p class="muted"><span id="fc-done-n"></span> cards learned. <button type="button" class="fc-link" id="fc-restart">[go again]</button></p>
+      </div>
+    </div>
+
+    <div class="fc-controls" id="fc-controls">
+      <button type="button" class="fc-btn" id="fc-back">← back</button>
+      <button type="button" class="fc-btn fc-btn--again" id="fc-again">again <kbd>1</kbd></button>
+      <button type="button" class="fc-btn fc-btn--got" id="fc-got">got it <kbd>2</kbd></button>
+    </div>
+    <p class="fc-keys muted" id="fc-keys">space flips · 1 sends the card back into the deck · 2 marks it learned · ← undo · / search</p>
+  </div>
+</Layout>
+
+<style>
+  .fc-root {
+    --fc-again: var(--course-upper);
+    --fc-got: var(--course-intro);
+  }
+
+  .fc-sub {
+    margin: -0.25rem 0 1.75rem;
+    font-size: 0.95rem;
+  }
+
+  .fc-search {
+    position: relative;
+    margin-bottom: 0.9rem;
+  }
+
+  .fc-input {
+    font: inherit;
+    font-size: 1rem;
+    width: 100%;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 0.6rem 2.4rem 0.6rem 0.8rem;
+    outline: none;
+    transition: border-color 150ms ease;
+  }
+
+  .fc-input::placeholder {
+    color: var(--muted);
+  }
+
+  .fc-input:hover {
+    border-color: var(--muted);
+  }
+
+  .fc-input:focus {
+    border-color: var(--text);
+  }
+
+  .fc-input::-webkit-search-cancel-button {
+    display: none;
+  }
+
+  .fc-kbd {
+    position: absolute;
+    right: 0.6rem;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  kbd {
+    font-family: inherit;
+    font-size: 0.75rem;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 0 0.35rem;
+    line-height: 1.5;
+  }
+
+  .fc-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.15rem 0.9rem;
+    margin: 0 0 0.35rem;
+    font-size: 0.9rem;
+  }
+
+  .fc-pill,
+  .fc-view,
+  .fc-link {
+    font: inherit;
+    color: var(--muted);
+    background: none;
+    border: 0;
+    padding: 0.1rem 0;
+    cursor: pointer;
+    transition: color 150ms ease;
+  }
+
+  .fc-pill.is-on,
+  .fc-view.is-on {
+    color: var(--text);
+    text-decoration: underline;
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 1px;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .fc-pill:hover,
+    .fc-view:hover,
+    .fc-link:hover {
+      color: var(--text);
+    }
+  }
+
+  .fc-bar {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin-top: 1.4rem;
+    font-size: 0.9rem;
+  }
+
+  .fc-views {
+    display: flex;
+    gap: 0.6rem;
+  }
+
+  .fc-count {
+    margin-left: auto;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .fc-progress {
+    height: 1px;
+    background: var(--border);
+    margin: 0.5rem 0 1rem;
+  }
+
+  .fc-progress > div {
+    height: 1px;
+    width: 0;
+    background: var(--text);
+    transition: width 300ms var(--ease-out);
+  }
+
+  /* ---- Cards ---- */
+  .fc-card {
+    display: none;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 1.25rem 1.4rem 1.4rem;
+    outline: none;
+  }
+
+  .fc-meta {
+    display: flex;
+    gap: 0.75rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 0.6rem;
+  }
+
+  .fc-kind {
+    letter-spacing: 0.04em;
+  }
+
+  .fc-card[data-kind='definition'] .fc-kind { color: var(--course-intro); }
+  .fc-card[data-kind='theorem'] .fc-kind { color: var(--course-upper); }
+  .fc-card[data-kind='example'] .fc-kind { color: var(--course-mid); }
+
+  .fc-front {
+    font-size: 1.3rem;
+    line-height: 1.4;
+  }
+
+  .fc-back {
+    display: none;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    overflow-x: auto;
+  }
+
+  .fc-back :global(p) {
+    margin: 0.45rem 0;
+  }
+
+  .fc-back :global(.why) {
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  .fc-back :global(.katex-display) {
+    margin: 0.6rem 0;
+  }
+
+  .fc-hint {
+    margin-top: 2.5rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  /* Study view: one card at a time, click to flip. */
+  .fc-stage[data-view='study'] .fc-card.is-current {
+    display: block;
+    min-height: 14rem;
+    cursor: pointer;
+    animation: fc-in 260ms var(--ease-out) both;
+  }
+
+  .fc-stage[data-view='study'] .fc-card.is-flipped {
+    cursor: default;
+  }
+
+  .fc-stage[data-view='study'] .fc-card.is-flipped .fc-back {
+    display: block;
+    animation: fc-in 220ms var(--ease-out) both;
+  }
+
+  .fc-stage[data-view='study'] .fc-card.is-flipped .fc-hint {
+    display: none;
+  }
+
+  /* Browse view: every matching card, answers shown. */
+  .fc-stage[data-view='browse'] .fc-card.is-match {
+    display: block;
+    margin-bottom: 0.9rem;
+  }
+
+  .fc-stage[data-view='browse'] .fc-front {
+    font-size: 1.1rem;
+  }
+
+  .fc-stage[data-view='browse'] .fc-back {
+    display: block;
+  }
+
+  .fc-stage[data-view='browse'] .fc-hint {
+    display: none;
+  }
+
+  .fc-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0.6rem;
+    margin-top: 0.9rem;
+  }
+
+  .fc-btn {
+    font: inherit;
+    font-size: 0.95rem;
+    color: var(--text);
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 0.55rem 0.4rem;
+    cursor: pointer;
+    transition: border-color 150ms ease, color 150ms ease, transform 120ms var(--ease-out);
+  }
+
+  .fc-btn:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  .fc-btn:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  .fc-btn--again { color: var(--fc-again); }
+  .fc-btn--got { color: var(--fc-got); }
+
+  @media (hover: hover) and (pointer: fine) {
+    .fc-btn:hover:not(:disabled) { border-color: var(--muted); }
+    .fc-btn--again:hover:not(:disabled) { border-color: var(--fc-again); }
+    .fc-btn--got:hover:not(:disabled) { border-color: var(--fc-got); }
+  }
+
+  .fc-btn kbd {
+    margin-left: 0.3rem;
+  }
+
+  .fc-keys {
+    font-size: 0.8rem;
+    margin-top: 0.7rem;
+  }
+
+  .fc-root[data-view='browse'] .fc-controls,
+  .fc-root[data-view='browse'] .fc-keys,
+  .fc-root[data-view='browse'] .fc-progress {
+    display: none;
+  }
+
+  .fc-empty,
+  .fc-done {
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 3rem 1.4rem;
+    text-align: center;
+  }
+
+  .fc-done-title {
+    font-size: 1.3rem;
+    margin: 0 0 0.3rem;
+  }
+
+  @keyframes fc-in {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  @media (max-width: 30rem) {
+    .fc-card { padding: 1rem 1rem 1.2rem; }
+    .fc-front { font-size: 1.15rem; }
+    .fc-btn kbd, .fc-kbd, .fc-keys { display: none; }
+  }
+</style>
+
+<script>
+  const root = document.getElementById('fc-root')!;
+  const stage = document.getElementById('fc-stage')!;
+  const all = Array.from(stage.querySelectorAll<HTMLElement>('.fc-card'));
+  const q = document.getElementById('fc-q') as HTMLInputElement;
+  const countEl = document.getElementById('fc-count')!;
+  const fill = document.getElementById('fc-progress-fill')!;
+  const empty = document.getElementById('fc-empty')!;
+  const doneBox = document.getElementById('fc-done')!;
+  const doneN = document.getElementById('fc-done-n')!;
+  const btnBack = document.getElementById('fc-back') as HTMLButtonElement;
+  const btnAgain = document.getElementById('fc-again') as HTMLButtonElement;
+  const btnGot = document.getElementById('fc-got') as HTMLButtonElement;
+
+  let topic = 'all';
+  let kind = 'all';
+  let view: 'study' | 'browse' = 'study';
+  let matches: HTMLElement[] = [];
+  let queue: HTMLElement[] = [];
+  let pos = 0;
+  let learned = new Set<HTMLElement>();
+  let history: { queue: HTMLElement[]; pos: number; learned: Set<HTMLElement> }[] = [];
+
+  function filter() {
+    const phrase = q.value.trim().toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, ' ');
+    const terms = phrase.split(' ').filter(Boolean);
+    matches = all.filter((el) => {
+      if (topic !== 'all' && el.dataset.topic !== topic) return false;
+      if (kind !== 'all' && el.dataset.kind !== kind) return false;
+      const s = el.dataset.search ?? '';
+      return terms.every((t) => s.includes(t));
+    });
+    // Rank: title contains the phrase, then title has every word, then body has the exact phrase.
+    if (phrase) {
+      const score = (el: HTMLElement) => {
+        const title = el.dataset.title ?? '';
+        if (title.includes(phrase)) return 3;
+        if (terms.every((t) => title.includes(t))) return 2;
+        return (el.dataset.search ?? '').includes(phrase) ? 1 : 0;
+      };
+      matches = matches
+        .map((el, i) => ({ el, i, s: score(el) }))
+        .sort((a, b) => b.s - a.s || a.i - b.i)
+        .map((x) => x.el);
+    }
+    all.forEach((el) => el.classList.toggle('is-match', matches.includes(el)));
+    // Browse view lists matches in ranked order.
+    matches.forEach((el) => stage.insertBefore(el, empty));
+  }
+
+  function newDeck(shuffle = false) {
+    filter();
+    queue = matches.slice();
+    if (shuffle) {
+      for (let i = queue.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [queue[i], queue[j]] = [queue[j], queue[i]];
+      }
+    }
+    pos = 0;
+    learned = new Set();
+    history = [];
+    render();
+  }
+
+  function render() {
+    root.dataset.view = view;
+    stage.dataset.view = view;
+    all.forEach((el) => el.classList.remove('is-current', 'is-flipped'));
+    empty.hidden = matches.length > 0;
+
+    if (view === 'browse') {
+      doneBox.hidden = true;
+      countEl.textContent = `${matches.length} of ${all.length} cards`;
+      return;
+    }
+
+    const total = matches.length;
+    countEl.textContent = total ? `${learned.size} / ${total} learned` : '';
+    fill.style.width = total ? `${(100 * learned.size) / total}%` : '0';
+    btnBack.disabled = history.length === 0;
+
+    const finished = total > 0 && pos >= queue.length;
+    doneBox.hidden = !finished;
+    doneN.textContent = String(learned.size);
+    btnAgain.disabled = btnGot.disabled = finished || total === 0;
+    if (!finished && total) queue[pos].classList.add('is-current');
+  }
+
+  function current() {
+    return view === 'study' && pos < queue.length ? queue[pos] : null;
+  }
+
+  function flip() {
+    const el = current();
+    if (el) el.classList.toggle('is-flipped');
+  }
+
+  function answer(ok: boolean) {
+    const el = current();
+    if (!el) return;
+    history.push({ queue: queue.slice(), pos, learned: new Set(learned) });
+    if (ok) learned.add(el);
+    else queue.splice(Math.min(queue.length, pos + 4), 0, el);
+    pos++;
+    render();
+  }
+
+  function undo() {
+    const h = history.pop();
+    if (!h) return;
+    ({ queue, pos, learned } = h);
+    render();
+    current()?.classList.add('is-flipped');
+  }
+
+  stage.addEventListener('click', (e) => {
+    const card = (e.target as HTMLElement).closest('.fc-card');
+    if (card && card === current() && !card.classList.contains('is-flipped')) flip();
+  });
+
+  btnAgain.addEventListener('click', () => answer(false));
+  btnGot.addEventListener('click', () => answer(true));
+  btnBack.addEventListener('click', undo);
+  document.getElementById('fc-shuffle')!.addEventListener('click', () => newDeck(true));
+  document.getElementById('fc-restart')!.addEventListener('click', () => newDeck(true));
+
+  let searchTimer: number | undefined;
+  q.addEventListener('input', () => {
+    clearTimeout(searchTimer);
+    searchTimer = window.setTimeout(() => newDeck(false), 120);
+  });
+
+  function setOn(selector: string, btn: Element) {
+    document.querySelectorAll(selector).forEach((b) => b.classList.toggle('is-on', b === btn));
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('.fc-pill[data-topic]').forEach((b) =>
+    b.addEventListener('click', () => {
+      topic = b.dataset.topic!;
+      setOn('.fc-pill[data-topic]', b);
+      newDeck(false);
+    }),
+  );
+  document.querySelectorAll<HTMLButtonElement>('.fc-pill[data-kind]').forEach((b) =>
+    b.addEventListener('click', () => {
+      kind = b.dataset.kind!;
+      setOn('.fc-pill[data-kind]', b);
+      newDeck(false);
+    }),
+  );
+  document.querySelectorAll<HTMLButtonElement>('.fc-view').forEach((b) => {
+    b.addEventListener('click', () => {
+      view = b.dataset.view as 'study' | 'browse';
+      setOn('.fc-view', b);
+      render();
+    });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    const typing = document.activeElement === q;
+    if (e.key === '/' && !typing) {
+      e.preventDefault();
+      q.focus();
+      return;
+    }
+    if (e.key === 'Escape' && typing) {
+      q.blur();
+      return;
+    }
+    if (typing || view !== 'study' || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === ' ') {
+      e.preventDefault();
+      flip();
+    } else if (e.key === '1') answer(false);
+    else if (e.key === '2' || e.key === 'ArrowRight') answer(true);
+    else if (e.key === 'ArrowLeft') undo();
+  });
+
+  newDeck(false);
+</script>
