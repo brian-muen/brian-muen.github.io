@@ -1,0 +1,413 @@
+// MAT 320 (Introduction to Real Analysis) flashcards, written from lecture notes.
+// Math is LaTeX inside \( \) (inline) or $$ $$ (display); it is rendered with KaTeX at build time.
+
+export type Flashcard = {
+  topic: string;
+  kind: 'definition' | 'theorem' | 'example';
+  front: string;
+  back: string;
+};
+
+export const topics = [
+  "Measure",
+  "Measurable functions",
+  "Convergence",
+  "Simple functions",
+  "Littlewood",
+  "Integration",
+  "Lp spaces",
+  "Hilbert spaces"
+] as const;
+
+export const cards: Flashcard[] = [
+  {
+    topic: "Measure",
+    kind: "definition",
+    front: String.raw`σ-algebra on \(X\)`,
+    back: String.raw`<p>A collection \(\mathcal A\subseteq\mathcal P(X)\) with \(\emptyset\in\mathcal A\), closed under complements and countable unions.</p><p class="why">Hence \(X=\emptyset^c\in\mathcal A\), and it's closed under countable intersections (De Morgan).</p>`,
+  },
+  {
+    topic: "Measure",
+    kind: "definition",
+    front: String.raw`Probability measure`,
+    back: String.raw`<p>A measure \(\mu\) on \((X,\mathcal A)\) with \(\mu(X)=1\).</p><p class="why">Mixtures \(\sum_j 2^{-j}\mu_j\) of probability measures are again probability measures.</p>`,
+  },
+  {
+    topic: "Measure",
+    kind: "theorem",
+    front: String.raw`Measure of a countable set`,
+    back: String.raw`<p>If \(C\) is countable then \(C\in\mathcal L\) and \(m(C)=0\).</p><p class="why">Cover \(c_k\) by an interval of length \(\varepsilon/2^k\): total length \(\varepsilon\). Any set with \(m^*=0\) is measurable.</p>`,
+  },
+  {
+    topic: "Measure",
+    kind: "definition",
+    front: String.raw`Cantor set`,
+    back: String.raw`<p>\(C_0=[0,1]\); \(C_n\) removes the open middle third of each interval of \(C_{n-1}\); \(C=\bigcap_{n} C_n\).</p><p>Properties: closed (so measurable), \(m(C)=0\) since \(m(C_n)=(2/3)^n\), and <b>uncountable</b> (bijects with \(\{0,1\}^{\mathbb N}\): left/right third choices).</p>`,
+  },
+  {
+    topic: "Measure",
+    kind: "theorem",
+    front: String.raw`Continuity of measure (from below / above)`,
+    back: String.raw`<p><b>Below:</b> \(A_n\subseteq A_{n+1}\Rightarrow m(\bigcup A_n)=\lim m(A_n)\).</p><p><b>Above:</b> \(A_{n+1}\subseteq A_n\) <i>and</i> \(m(A_1)<\infty\Rightarrow m(\bigcap A_n)=\lim m(A_n)\).</p><p class="why">Finite-measure hypothesis needed: \(A_n=[n,\infty)\) has \(m=\infty\) but \(\bigcap A_n=\emptyset\).</p>`,
+  },
+  {
+    topic: "Measure",
+    kind: "definition",
+    front: String.raw`\(\liminf A_k\) and \(\limsup A_k\)`,
+    back: String.raw`$$\liminf_k A_k=\bigcup_{k}\bigcap_{j\ge k}A_j,\qquad \limsup_k A_k=\bigcap_{k}\bigcup_{j\ge k}A_j.$$<p>\(x\in\liminf\) iff \(x\) is in all but finitely many \(A_k\); \(x\in\limsup\) iff \(x\) is in infinitely many \(A_k\).</p>`,
+  },
+  {
+    topic: "Measure",
+    kind: "theorem",
+    front: String.raw`Borel–Cantelli Lemma`,
+    back: String.raw`<p>If \(\sum_k m(A_k)<\infty\) then \(m(\limsup_k A_k)=0\): almost every \(x\) lies in only finitely many \(A_k\).</p><p class="why">Proof: \(E_k=\bigcup_{j\ge k}A_j\) decreases; continuity from above gives \(m\le\lim_k\sum_{j\ge k}m(A_j)=0\).</p>`,
+  },
+  {
+    topic: "Measure",
+    kind: "definition",
+    front: String.raw`"Almost everywhere" (a.e.)`,
+    back: String.raw`<p>A property holds a.e. on \(E\) if it holds for all \(x\in E\) except possibly on a set of measure zero.</p>`,
+  },
+  {
+    topic: "Measurable functions",
+    kind: "definition",
+    front: String.raw`Measurable function \((X,\mathcal A_X)\to(Y,\mathcal A_Y)\)`,
+    back: String.raw`<p>\(f^{-1}(B)\in\mathcal A_X\) for every \(B\in\mathcal A_Y\).</p><p class="why">In this course: \((\mathbb R,\mathcal L)\to(\overline{\mathbb R},\mathcal B(\overline{\mathbb R}))\).</p>`,
+  },
+  {
+    topic: "Measurable functions",
+    kind: "theorem",
+    front: String.raw`"Enough to check generators"`,
+    back: String.raw`<p>If \(f^{-1}(C)\in\mathcal A_X\) for all \(C\in\mathcal C\), then \(f:(X,\mathcal A_X)\to(Y,\sigma(\mathcal C))\) is measurable.</p><p class="why">The sets \(E\) with \(f^{-1}(E)\in\mathcal A_X\) form a σ-algebra containing \(\mathcal C\).</p>`,
+  },
+  {
+    topic: "Measurable functions",
+    kind: "theorem",
+    front: String.raw`Criterion for \(f:E\to\overline{\mathbb R}\) to be measurable`,
+    back: String.raw`<p>\(f\) is measurable iff \(f^{-1}((c,\infty])=\{x: f(x)>c\}\in\mathcal L\) for every \(c\in\mathbb R\).</p><p class="why">The rays \((c,\infty]\) generate \(\mathcal B(\overline{\mathbb R})\).</p>`,
+  },
+  {
+    topic: "Measurable functions",
+    kind: "definition",
+    front: String.raw`Indicator (characteristic) function \(\chi_A\)`,
+    back: String.raw`<p>\(\chi_A(x)=1\) if \(x\in A\), \(0\) otherwise.</p><p>\(\chi_A\) is measurable iff \(A\in\mathcal L\) (preimages are only \(A,A^c,\mathbb R,\emptyset\)).</p>`,
+  },
+  {
+    topic: "Measurable functions",
+    kind: "theorem",
+    front: String.raw`Measurability and a.e. changes / restrictions`,
+    back: String.raw`<p>1) \(f\) measurable and \(f=g\) a.e. \(\Rightarrow g\) measurable.</p><p>2) For measurable \(D\subseteq E\): \(f\) measurable iff \(f|_D\) and \(f|_{E\setminus D}\) are.</p><p class="why">So only behaviour off a null set matters.</p>`,
+  },
+  {
+    topic: "Measurable functions",
+    kind: "theorem",
+    front: String.raw`Continuous ∘ measurable`,
+    back: String.raw`<p>\(g:E\to\mathbb R\) measurable, \(f:\mathbb R\to\mathbb R\) continuous \(\Rightarrow f\circ g\) measurable.</p><p class="why">\((f\circ g)^{-1}(O)=g^{-1}(f^{-1}(O))\) with \(f^{-1}(O)\) open. E.g. \(|f|^p\), \(\max\{f_1,f_2\}=\tfrac{|f_1-f_2|+f_1+f_2}{2}\).</p>`,
+  },
+  {
+    topic: "Measurable functions",
+    kind: "theorem",
+    front: String.raw`Pointwise limits of measurable functions`,
+    back: String.raw`<p>If \(f_n\to f\) pointwise a.e. on \(E\) and each \(f_n\) is measurable, then \(f\) is measurable.</p><p class="why">Continuity is <i>not</i> preserved (e.g. \(x^n\) on \([0,1]\)), but measurability always is.</p>`,
+  },
+  {
+    topic: "Convergence",
+    kind: "definition",
+    front: String.raw`Pointwise convergence on \(A\)`,
+    back: String.raw`<p>\(\lim_n f_n(x)=f(x)\) for every \(x\in A\).</p>`,
+  },
+  {
+    topic: "Convergence",
+    kind: "definition",
+    front: String.raw`Pointwise a.e. convergence on \(A\)`,
+    back: String.raw`<p>There is \(B\subseteq A\) with \(m(B)=0\) and \(f_n\to f\) pointwise on \(A\setminus B\).</p>`,
+  },
+  {
+    topic: "Convergence",
+    kind: "definition",
+    front: String.raw`Uniform convergence on \(A\)`,
+    back: String.raw`<p>\(\forall\varepsilon>0\ \exists N\): \(|f_n-f|<\varepsilon\) on all of \(A\) for \(n\ge N\).</p><p class="why">Same \(N\) works for every \(x\): \(f_n\) eventually stays in an \(\varepsilon\)-tube around \(f\).</p>`,
+  },
+  {
+    topic: "Convergence",
+    kind: "example",
+    front: String.raw`\(f_n(x)=x^n\) on \([-1,1]\)`,
+    back: String.raw`<p>Converges to \(0\) on \((-1,1)\), to \(1\) at \(x=1\), diverges at \(x=-1\). So \(f_n\to\chi_{\{1\}}\) a.e., not uniformly; the limit is not continuous.</p>`,
+  },
+  {
+    topic: "Convergence",
+    kind: "definition",
+    front: String.raw`Convergence in measure`,
+    back: String.raw`<p>\(f_n\to f\) in measure on \(E\) if for every \(\alpha>0\)</p>$$\lim_{n\to\infty} m(\{x\in E:\lvert f_n(x)-f(x)\rvert\ge\alpha\})=0.$$<p class="why">On a probability space: "convergence in probability".</p>`,
+  },
+  {
+    topic: "Convergence",
+    kind: "theorem",
+    front: String.raw`How the convergence modes relate`,
+    back: String.raw`<p>Uniform \(\Rightarrow\) pointwise, and uniform \(\Rightarrow\) in measure.</p><p>If \(m(E)<\infty\): pointwise (a.e.) \(\Rightarrow\) in measure.</p><p>In measure \(\Rightarrow\) a subsequence converges a.e. (Riesz).</p>`,
+  },
+  {
+    topic: "Convergence",
+    kind: "example",
+    front: String.raw`\(f_n=\chi_{[n,n+1]}\) on \(\mathbb R\)`,
+    back: String.raw`<p>\(f_n\to0\) pointwise but <b>not</b> in measure: \(m(\{f_n\ge\alpha\})=1\) for \(\alpha<1\). The "mass escapes to infinity", so finite measure is needed.</p>`,
+  },
+  {
+    topic: "Convergence",
+    kind: "example",
+    front: String.raw`Typewriter sequence on \([0,1]\)`,
+    back: String.raw`<p>Indicators of \([0,1],[0,\tfrac12],[\tfrac12,1],[0,\tfrac14],\dots\) sweeping across.</p><p>Converges to \(0\) in measure (widths \(\to0\)) but \(f_n(x)\not\to0\) for <b>every</b> \(x\). A subsequence does converge a.e.</p>`,
+  },
+  {
+    topic: "Convergence",
+    kind: "theorem",
+    front: String.raw`Riesz's theorem`,
+    back: String.raw`<p>If \(f_n\to f\) in measure, there is a subsequence \(f_{n_k}\to f\) pointwise a.e.</p><p class="why">Pick \(n_k\) with \(m(\lvert f_{n_k}-f\rvert\ge 1/k)<2^{-k}\), then Borel–Cantelli.</p>`,
+  },
+  {
+    topic: "Convergence",
+    kind: "definition",
+    front: String.raw`Cauchy in measure`,
+    back: String.raw`<p>\(\forall\eta,\varepsilon>0\ \exists N\): for \(n,m\ge N\), \(m(\{\lvert f_n-f_m\rvert\ge\eta\})<\varepsilon\).</p><p class="why">Riesz (strong): then there's measurable \(f\) and a subsequence converging to \(f\) in measure and a.e.</p>`,
+  },
+  {
+    topic: "Convergence",
+    kind: "theorem",
+    front: String.raw`Subsequence lemma`,
+    back: String.raw`<p>If every subsequence of \((x_n)\) has a further subsequence converging to \(x\), then \(x_n\to x\).</p><p class="why">Used to upgrade DCT to convergence in measure.</p>`,
+  },
+  {
+    topic: "Simple functions",
+    kind: "definition",
+    front: String.raw`Simple function`,
+    back: String.raw`<p>\(\varphi=\sum_{i=1}^n c_i\chi_{A_i}\) with measurable \(A_i\subseteq E\) and \(c_i\in\mathbb R\). Measurable, takes finitely many values.</p>`,
+  },
+  {
+    topic: "Simple functions",
+    kind: "definition",
+    front: String.raw`Canonical form of a simple function`,
+    back: String.raw`<p>\(\varphi=\sum c_i\chi_{E_i}\) with the \(c_i\) <b>distinct</b> and \(E_i=\varphi^{-1}(\{c_i\})\).</p>`,
+  },
+  {
+    topic: "Simple functions",
+    kind: "theorem",
+    front: String.raw`Simple approximation lemma (bounded \(f\))`,
+    back: String.raw`<p>\(f\) measurable, \(|f|\le M\). For every \(\varepsilon>0\) there are simple \(\varphi_\varepsilon\le f\le\psi_\varepsilon\) with \(0\le\psi_\varepsilon-\varphi_\varepsilon<\varepsilon\).</p><p class="why">Partition the <i>range</i> \([-M,M]\) into pieces of length \(<\varepsilon\) and pull back.</p>`,
+  },
+  {
+    topic: "Simple functions",
+    kind: "theorem",
+    front: String.raw`Simple approximation theorem (\(f\ge0\))`,
+    back: String.raw`<p>\(f\ge0\) measurable \(\Rightarrow\) there are simple \(0\le\varphi_n\le\varphi_{n+1}\) with \(\varphi_n\to f\) pointwise.</p><p class="why">\(\varphi_n=k2^{-n}\) on \(f^{-1}([k2^{-n},(k+1)2^{-n}))\), and \(=n\) where \(f\ge n\).</p>`,
+  },
+  {
+    topic: "Littlewood",
+    kind: "theorem",
+    front: String.raw`Littlewood's 1st principle`,
+    back: String.raw`<p>\(E\in\mathcal L\), \(m(E)<\infty\): \(\forall\varepsilon\ \exists\) a finite disjoint union of open intervals \(U\) with \(m(U\,\triangle\,E)<\varepsilon\).</p><p class="why">Every finite-measure set is almost a finite union of intervals.</p>`,
+  },
+  {
+    topic: "Littlewood",
+    kind: "theorem",
+    front: String.raw`Lusin's theorem (2nd principle)`,
+    back: String.raw`<p>\(f:E\to\mathbb R\) measurable: \(\forall\varepsilon\ \exists\) closed \(F\subseteq E\) and continuous \(g\) with \(g=f\) on \(F\), \(m(E\setminus F)<\varepsilon\).</p><p class="why">Every measurable function is almost continuous.</p>`,
+  },
+  {
+    topic: "Littlewood",
+    kind: "theorem",
+    front: String.raw`Egoroff's theorem (3rd principle)`,
+    back: String.raw`<p>\(m(E)<\infty\), \(f_n\to f\) pointwise on \(E\) (measurable, real-valued): \(\forall\varepsilon\ \exists\) closed \(F\subseteq E\) with \(f_n\to f\) <b>uniformly</b> on \(F\) and \(m(E\setminus F)<\varepsilon\).</p><p class="why">Fails for \(m(E)=\infty\): \(\chi_{[n,\infty)}\).</p>`,
+  },
+  {
+    topic: "Integration",
+    kind: "definition",
+    front: String.raw`Integral of a nonnegative simple function`,
+    back: String.raw`<p>\(\varphi=\sum a_i\chi_{E_i}\), \(a_i\ge0\), \(E_i\) partition: \(\displaystyle\int\varphi\,dm=\sum_i a_i\,m(E_i)\).</p><p>Over \(E\): \(\int_E\varphi\,dm=\int\varphi\chi_E\,dm=\sum a_i\,m(E_i\cap E)\). Well defined (independent of representation).</p>`,
+  },
+  {
+    topic: "Integration",
+    kind: "definition",
+    front: String.raw`Integral of a nonnegative measurable \(f\)`,
+    back: String.raw`$$\int f\,dm=\sup\Big\{\int\varphi\,dm:\ 0\le\varphi\le f,\ \varphi\text{ simple}\Big\},\qquad \int_E f\,dm=\int f\chi_E\,dm.$$<p class="why">Value × measure of where it's taken, then approximate from below.</p>`,
+  },
+  {
+    topic: "Integration",
+    kind: "theorem",
+    front: String.raw`Monotonicity of the integral`,
+    back: String.raw`<p>a) \(0\le f\le g\) on \(E\Rightarrow\int_E f\le\int_E g\).</p><p>b) \(f\ge0\), \(E\subseteq F\Rightarrow\int_E f\le\int_F f\).</p>`,
+  },
+  {
+    topic: "Integration",
+    kind: "theorem",
+    front: String.raw`Monotone Convergence Theorem (MCT)`,
+    back: String.raw`<p>\(f_n\ge0\) measurable, \(f_n\le f_{n+1}\), \(f_n\to f\) pointwise \(\Rightarrow\)</p>$$\int_E f\,dm=\lim_{n\to\infty}\int_E f_n\,dm.$$<p class="why">Fails for Riemann integral. Consequences: linearity for \(f,g\ge0\); \(\int\sum f_n=\sum\int f_n\) for \(f_n\ge0\).</p>`,
+  },
+  {
+    topic: "Integration",
+    kind: "theorem",
+    front: String.raw`Fatou's Lemma`,
+    back: String.raw`<p>\(f_n\ge0\) measurable \(\Rightarrow\)</p>$$\int_E\liminf_n f_n\,dm\le\liminf_n\int_E f_n\,dm.$$<p class="why">No convergence needed. Proof: MCT on \(i_n=\inf_{k\ge n}f_k\uparrow\liminf f_n\).</p>`,
+  },
+  {
+    topic: "Integration",
+    kind: "theorem",
+    front: String.raw`Chebychev's inequality`,
+    back: String.raw`<p>\(f\ge0\) measurable, \(\lambda>0\):</p>$$m(\{x\in E: f(x)\ge\lambda\})\le\frac1\lambda\int_E f\,dm.$$<p class="why">Consequences: \(\int f<\infty\Rightarrow f\) finite a.e.; \(\int_E f=0\iff f=0\) a.e.</p>`,
+  },
+  {
+    topic: "Integration",
+    kind: "definition",
+    front: String.raw`Positive and negative parts \(f^+,f^-\)`,
+    back: String.raw`<p>\(f^+=\max(0,f)\), \(f^-=\max(0,-f)\). Both \(\ge0\), and</p>$$f=f^+-f^-,\qquad \lvert f\rvert=f^++f^-.$$<p>\(f\) measurable iff \(f^+,f^-\) measurable.</p>`,
+  },
+  {
+    topic: "Integration",
+    kind: "definition",
+    front: String.raw`Lebesgue integrable, \(L^1(E)\), and \(\int_E f\)`,
+    back: String.raw`<p>\(f\) is integrable over \(E\) if \(\int_E\lvert f\rvert\,dm<\infty\) (equivalently both \(\int f^\pm<\infty\)). Then</p>$$\int_E f\,dm=\int_E f^+\,dm-\int_E f^-\,dm.$$`,
+  },
+  {
+    topic: "Integration",
+    kind: "theorem",
+    front: String.raw`Properties of the general integral`,
+    back: String.raw`<p>\(\lvert\int_E f\rvert\le\int_E\lvert f\rvert\).</p><p>Linearity: \(\int(\alpha f+g)=\alpha\int f+\int g\) for integrable \(f,g\).</p><p class="why">Caution: \(f^++g^+-(f^-+g^-)\) is not the \(\pm\) decomposition of \(f+g\); rearrange and use linearity for nonnegatives.</p>`,
+  },
+  {
+    topic: "Integration",
+    kind: "theorem",
+    front: String.raw`Dominated Convergence Theorem (DCT)`,
+    back: String.raw`<p>\(f_n\) measurable, \(\lvert f_n\rvert\le g\in L^1(E)\), \(f_n\to f\) a.e. \(\Rightarrow f\in L^1(E)\) and</p>$$\int_E f\,dm=\lim_{n\to\infty}\int_E f_n\,dm.$$<p class="why">Proof: Fatou on \(g+f_n\ge0\) and \(g-f_n\ge0\). Also holds with "in measure" replacing a.e.</p>`,
+  },
+  {
+    topic: "Integration",
+    kind: "theorem",
+    front: String.raw`Riemann vs Lebesgue`,
+    back: String.raw`<p>\(f\) Riemann integrable on \([a,b]\Rightarrow f\) Lebesgue measurable and \(\int_{[a,b]}f\,dm=\int_a^b f\,dx\).</p><p class="why">Improper Riemann can differ: \(\int_1^\infty\frac{\sin x}{x}dx\) converges but \(\int_1^\infty\frac{\lvert\sin x\rvert}{x}dx=\infty\), so not in \(L^1\).</p>`,
+  },
+  {
+    topic: "Integration",
+    kind: "example",
+    front: String.raw`\(\int_{[0,1]}\chi_{\mathbb Q}\,dm\)`,
+    back: String.raw`<p>\(=1\cdot m(\mathbb Q\cap[0,1])=0\). Not Riemann integrable (upper sums 1, lower sums 0).</p>`,
+  },
+  {
+    topic: "Lp spaces",
+    kind: "definition",
+    front: String.raw`Norm / semi-norm on a vector space \(V\)`,
+    back: String.raw`<p>\(N:V\to\mathbb R\) with (N1) \(N(v)\ge0\); (N2) \(N(v)=0\iff v=0\); (N3) \(N(\alpha v)=\lvert\alpha\rvert N(v)\); (N4) \(N(v+w)\le N(v)+N(w)\).</p><p>Without (N2): <b>semi-norm</b>.</p>`,
+  },
+  {
+    topic: "Lp spaces",
+    kind: "definition",
+    front: String.raw`Banach space`,
+    back: String.raw`<p>A <b>complete</b> normed vector space: every Cauchy sequence converges in the space.</p>`,
+  },
+  {
+    topic: "Lp spaces",
+    kind: "definition",
+    front: String.raw`\(\mathcal L^p(X,\mathcal A,\mu)\) and \(\lVert f\rVert_p\)`,
+    back: String.raw`<p>For \(1\le p<\infty\): measurable \(f\) with \(\int_X\lvert f\rvert^p\,d\mu<\infty\), and</p>$$\lVert f\rVert_p=\Big(\int_X\lvert f\rvert^p\,d\mu\Big)^{1/p}.$$<p class="why">The \(1/p\) power makes \(\lVert\alpha f\rVert_p=\lvert\alpha\rvert\lVert f\rVert_p\). Only a semi-norm: \(\lVert\chi_{\mathbb Q}\rVert_p=0\).</p>`,
+  },
+  {
+    topic: "Lp spaces",
+    kind: "definition",
+    front: String.raw`\(L^p\) (vs \(\mathcal L^p\))`,
+    back: String.raw`<p>Quotient by \(f\sim g\iff f=g\) \(\mu\)-a.e.: \(L^p=\mathcal L^p/\!\sim\), with \(\lVert[f]\rVert_p=\lVert f\rVert_p\). Now (N2) holds, so it's a normed space.</p>`,
+  },
+  {
+    topic: "Lp spaces",
+    kind: "definition",
+    front: String.raw`Hölder conjugates`,
+    back: String.raw`<p>\(p,q\in(1,\infty)\) with \(\frac1p+\frac1q=1\) (equivalently \(p+q=pq\)).</p>`,
+  },
+  {
+    topic: "Lp spaces",
+    kind: "theorem",
+    front: String.raw`Young's inequality`,
+    back: String.raw`<p>For \(a,b\ge0\), conjugates \(p,q\):</p>$$ab\le\frac{a^p}{p}+\frac{b^q}{q},$$<p>equality iff \(a^p=b^q\). <span class="why">Proof: convexity of \(e^x\).</span></p>`,
+  },
+  {
+    topic: "Lp spaces",
+    kind: "theorem",
+    front: String.raw`Hölder's inequality`,
+    back: String.raw`<p>\(f\in L^p\), \(g\in L^q\) conjugates \(\Rightarrow fg\in L^1\) and</p>$$\lVert fg\rVert_1\le\lVert f\rVert_p\,\lVert g\rVert_q.$$<p class="why">Apply Young pointwise to \(\lvert f\rvert/\lVert f\rVert_p\), \(\lvert g\rvert/\lVert g\rVert_q\), integrate.</p>`,
+  },
+  {
+    topic: "Lp spaces",
+    kind: "theorem",
+    front: String.raw`Minkowski's inequality`,
+    back: String.raw`<p>\(1\le p<\infty\), \(f,g\in L^p\Rightarrow\lVert f+g\rVert_p\le\lVert f\rVert_p+\lVert g\rVert_p\).</p><p class="why">The triangle inequality for \(\lVert\cdot\rVert_p\); proof via Hölder on \(\lvert f\rvert\lvert f+g\rvert^{p-1}\).</p>`,
+  },
+  {
+    topic: "Lp spaces",
+    kind: "definition",
+    front: String.raw`Convergence / Cauchy in \(L^p\)`,
+    back: String.raw`<p>\(f_n\to f\) in \(L^p\): \(\lVert f_n-f\rVert_p\to0\).</p><p>Cauchy in \(L^p\): \(\forall\varepsilon\ \exists N\), \(\lVert f_n-f_m\rVert_p<\varepsilon\) for \(n,m\ge N\).</p>`,
+  },
+  {
+    topic: "Lp spaces",
+    kind: "theorem",
+    front: String.raw`Completeness of \(L^p\) (Riesz–Fischer)`,
+    back: String.raw`<p>For \(1\le p<\infty\), \(L^p(X,\mu)\) is complete, i.e. a Banach space.</p><p class="why">Cauchy in \(L^p\Rightarrow\) Cauchy in measure (Chebychev) \(\Rightarrow\) a.e.-convergent subsequence (Riesz) \(\Rightarrow\) Fatou shows the limit is in \(L^p\) and the whole sequence converges.</p>`,
+  },
+  {
+    topic: "Lp spaces",
+    kind: "example",
+    front: String.raw`\(f(x)=x^{-1/2}\) on \((0,1]\)`,
+    back: String.raw`<p>\(\int_0^1 x^{-1/2}dx=2\), so \(f\in L^1\); but \(\int_0^1 x^{-1}dx=\infty\), so \(f\notin L^2\).</p>`,
+  },
+  {
+    topic: "Hilbert spaces",
+    kind: "definition",
+    front: String.raw`Inner product`,
+    back: String.raw`<p>\(\langle\cdot,\cdot\rangle:V\times V\to\mathbb R\) with \(\langle v,v\rangle\ge0\); \(\langle v,v\rangle=0\iff v=0\); bilinear; symmetric. Induced norm \(\lVert v\rVert=\sqrt{\langle v,v\rangle}\).</p>`,
+  },
+  {
+    topic: "Hilbert spaces",
+    kind: "definition",
+    front: String.raw`Hilbert space`,
+    back: String.raw`<p>An inner product space that is complete in the induced norm.</p><p class="why">Examples: \(L^2(\mu)\) with \(\langle f,g\rangle=\int fg\,d\mu\); \(\ell^2\); \(\mathbb R^N\). \(L^p\) for \(p\ne2\) is not an inner product space.</p>`,
+  },
+  {
+    topic: "Hilbert spaces",
+    kind: "theorem",
+    front: String.raw`Cauchy–Schwarz`,
+    back: String.raw`<p>\(\lvert\langle v,w\rangle\rvert\le\lVert v\rVert\,\lVert w\rVert\).</p><p class="why">\(0\le\lVert v+tw\rVert^2\) is a quadratic in \(t\) with \(\le1\) real root: discriminant \(\le0\). Defines angles \(\cos\theta=\frac{\langle v,w\rangle}{\lVert v\rVert\lVert w\rVert}\).</p>`,
+  },
+  {
+    topic: "Hilbert spaces",
+    kind: "theorem",
+    front: String.raw`Pythagoras & parallelogram law`,
+    back: String.raw`<p>\(\langle u,v\rangle=0\Rightarrow\lVert u+v\rVert^2=\lVert u\rVert^2+\lVert v\rVert^2\).</p>$$\lVert u-v\rVert^2+\lVert u+v\rVert^2=2\lVert u\rVert^2+2\lVert v\rVert^2.$$`,
+  },
+  {
+    topic: "Hilbert spaces",
+    kind: "definition",
+    front: String.raw`Closed subspace`,
+    back: String.raw`<p>\(M\) is closed if \(u_n\in M\), \(\lVert u_n-u\rVert\to0\Rightarrow u\in M\).</p><p class="why">Finite-dim subspaces and \(\{f\in L^2[0,1]:\int f=0\}\) are closed; simple functions in \(L^2\) are not.</p>`,
+  },
+  {
+    topic: "Hilbert spaces",
+    kind: "definition",
+    front: String.raw`Orthogonal complement \(S^\perp\)`,
+    back: String.raw`<p>\(S^\perp=\{v\in H:\langle v,s\rangle=0\ \forall s\in S\}\). It is a subspace, and \(S\cap S^\perp=\{0\}\).</p>`,
+  },
+  {
+    topic: "Hilbert spaces",
+    kind: "theorem",
+    front: String.raw`Nearest point theorem`,
+    back: String.raw`<p>\(M\) nonempty closed subspace of a Hilbert space, \(h_0\in H\): there is a unique \(h_*\in M\) with</p>$$\lVert h_0-h_*\rVert=\operatorname{dist}(h_0,M)=\inf_{h\in M}\lVert h_0-h\rVert.$$<p class="why">Minimizing sequence is Cauchy by the parallelogram law; completeness + closedness give the limit.</p>`,
+  },
+  {
+    topic: "Hilbert spaces",
+    kind: "theorem",
+    front: String.raw`Orthogonal projection theorem`,
+    back: String.raw`<p>\(M\) closed subspace of \(H\): \(H=M\oplus M^\perp\), i.e. each \(v\) is uniquely \(v=m+z\) with \(m\in M\), \(z\in M^\perp\).</p>`,
+  },
+  {
+    topic: "Hilbert spaces",
+    kind: "definition",
+    front: String.raw`Projection \(P_M\)`,
+    back: String.raw`<p>\(P_M(v)=m\) where \(v=m+z\), \(m\in M\), \(z\in M^\perp\): the unique closest point to \(v\) in \(M\).</p><p class="why">E.g. onto constants in \(L^2[0,1]\): \(P(f)=\int_{[0,1]}f\,dm\). In probability, \(E[X\mid\mathcal G]=P_{L^2(\mathcal G)}X\).</p>`,
+  },
+];
