@@ -1,0 +1,343 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import 'katex/dist/katex.min.css';
+import { sections, essentials } from '../../data/mat320-tricks';
+import { renderMath } from '../../lib/katex';
+
+let n = 0;
+const numbered = sections.map((s) => ({
+  ...s,
+  moves: s.moves.map((m) => ({
+    ...m,
+    n: ++n,
+    when: renderMath(m.when),
+    how: renderMath(m.how),
+    seen: m.seen ? renderMath(m.seen) : undefined,
+    search: [m.name, m.when, m.how, m.seen ?? '', s.title]
+      .join(' ')
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/\\([a-zA-Z]+)/g, ' $1 ')
+      .normalize('NFKD')
+      .replace(/[̀-ͯ]/g, '')
+      .toLowerCase(),
+  })),
+}));
+
+const byId = new Map(numbered.flatMap((s) => s.moves.map((m) => [m.id, m] as const)));
+const top = essentials.map((id) => byId.get(id)!).filter(Boolean);
+---
+
+<Layout title="MAT 320 proof tricks — brian wang" description="The recurring moves in MAT 320 proofs: epsilon budgets, set constructions, integral theorems, inequalities and counterexamples">
+  <div class="tr-root" id="tr-root">
+    <h1>MAT 320 proof tricks</h1>
+    <p class="muted tr-sub">
+      The moves that keep coming back in the review problems and solutions. Each one says
+      <em>when</em> to reach for it and <em>how</em> it goes. Turn on quiz mode to hide the how and test yourself.
+      Pairs with the <a href="/academics/mat320-flashcards">flashcards</a>.
+    </p>
+
+    <section class="tr-top" aria-labelledby="tr-top-h">
+      <h2 id="tr-top-h">Memorize these ten first</h2>
+      <ol>
+        {top.map((m) => (
+          <li><a href={`#${m.id}`}>{m.name}</a></li>
+        ))}
+      </ol>
+    </section>
+
+    <div class="tr-tools">
+      <input
+        id="tr-q"
+        class="tr-input"
+        type="search"
+        placeholder="Search moves: chebychev, null set, ε/2…"
+        autocomplete="off"
+        spellcheck="false"
+        aria-label="Search proof tricks"
+      />
+      <button type="button" class="tr-link" id="tr-quiz" aria-pressed="false">[quiz mode: off]</button>
+    </div>
+
+    <nav class="tr-toc" aria-label="Sections">
+      {numbered.map((s) => (
+        <a href={`#${s.id}`}>{s.title.toLowerCase()}</a>
+      ))}
+    </nav>
+
+    {numbered.map((s) => (
+      <section class="tr-section" id={s.id} data-section>
+        <h2>{s.title}</h2>
+        <p class="muted tr-blurb">{s.blurb}</p>
+        {s.moves.map((m) => (
+          <article class="tr-move" id={m.id} data-search={m.search}>
+            <h3><span class="tr-n">{m.n}</span>{m.name}</h3>
+            <p class="tr-when"><span class="tr-label">when</span><span set:html={m.when} /></p>
+            <div class="tr-how">
+              <span class="tr-label">how</span>
+              <div class="tr-how-body" set:html={m.how} />
+              <button type="button" class="tr-reveal">tap to reveal</button>
+            </div>
+            {m.seen && <p class="tr-seen"><span class="tr-label">seen in</span><span set:html={m.seen} /></p>}
+          </article>
+        ))}
+      </section>
+    ))}
+    <p class="tr-empty muted" id="tr-empty" hidden>No moves match that search.</p>
+  </div>
+</Layout>
+
+<style>
+  .tr-sub {
+    margin: -0.25rem 0 1.5rem;
+    font-size: 0.95rem;
+  }
+
+  .tr-top {
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 1rem 1.3rem 1.1rem;
+  }
+
+  .tr-top h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--muted);
+  }
+
+  .tr-top ol {
+    margin: 0;
+    padding-left: 1.4rem;
+    columns: 2;
+    column-gap: 2rem;
+    font-size: 0.95rem;
+  }
+
+  .tr-top li {
+    break-inside: avoid;
+    padding: 0.1rem 0;
+  }
+
+  .tr-top li::marker {
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tr-top a,
+  .tr-toc a {
+    text-decoration: none;
+    border-bottom: 1px solid var(--border);
+    transition: border-color 150ms ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .tr-top a:hover,
+    .tr-toc a:hover {
+      border-color: var(--text);
+    }
+  }
+
+  .tr-tools {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    margin: 1.75rem 0 0.75rem;
+  }
+
+  .tr-input {
+    flex: 1;
+    min-width: 0;
+    font: inherit;
+    font-size: 1rem;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 0.55rem 0.8rem;
+    outline: none;
+    transition: border-color 150ms ease;
+  }
+
+  .tr-input::placeholder { color: var(--muted); }
+  .tr-input:hover { border-color: var(--muted); }
+  .tr-input:focus { border-color: var(--text); }
+
+  .tr-link {
+    font: inherit;
+    font-size: 0.9rem;
+    color: var(--muted);
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 150ms ease;
+  }
+
+  .tr-link[aria-pressed='true'] { color: var(--text); }
+
+  @media (hover: hover) and (pointer: fine) {
+    .tr-link:hover { color: var(--text); }
+  }
+
+  .tr-toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 1rem;
+    font-size: 0.9rem;
+  }
+
+  .tr-section {
+    margin-top: 2.75rem;
+    scroll-margin-top: 1.5rem;
+  }
+
+  .tr-section h2 {
+    margin: 0 0 0.2rem;
+    font-size: 1.15rem;
+    font-weight: 400;
+  }
+
+  .tr-blurb {
+    margin: 0 0 1rem;
+    font-size: 0.95rem;
+  }
+
+  .tr-move {
+    border-top: 1px solid var(--border);
+    padding: 1rem 0 1.1rem;
+    scroll-margin-top: 1.5rem;
+  }
+
+  .tr-move:target h3 {
+    text-decoration: underline;
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 1px;
+  }
+
+  .tr-move h3 {
+    font-size: 1.1rem;
+    font-weight: 400;
+    margin: 0 0 0.45rem;
+    display: flex;
+    gap: 0.7rem;
+    align-items: baseline;
+  }
+
+  .tr-n {
+    min-width: 1.4rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tr-when,
+  .tr-how,
+  .tr-seen {
+    display: grid;
+    grid-template-columns: 4.2rem minmax(0, 1fr);
+    gap: 0 0.7rem;
+    margin: 0.35rem 0 0;
+  }
+
+  .tr-label {
+    font-size: 0.8rem;
+    color: var(--muted);
+    padding-top: 0.2rem;
+    letter-spacing: 0.02em;
+  }
+
+  .tr-when { color: var(--course-intro); }
+  .tr-seen { color: var(--muted); font-size: 0.92rem; }
+
+  .tr-how-body {
+    min-width: 0;
+    overflow-x: auto;
+  }
+
+  .tr-how-body :global(.katex-display) {
+    margin: 0.5rem 0;
+  }
+
+  .tr-reveal {
+    display: none;
+    grid-column: 2;
+    justify-self: start;
+    font: inherit;
+    font-size: 0.85rem;
+    color: var(--muted);
+    background: none;
+    border: 1px dashed var(--border);
+    border-radius: 2px;
+    padding: 0.4rem 0.9rem;
+    cursor: pointer;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .tr-reveal:hover { color: var(--text); border-color: var(--muted); }
+  }
+
+  /* Quiz mode: hide the how until revealed. */
+  .tr-root.is-quiz .tr-move:not(.is-revealed) .tr-how-body,
+  .tr-root.is-quiz .tr-move:not(.is-revealed) .tr-seen {
+    display: none;
+  }
+
+  .tr-root.is-quiz .tr-move:not(.is-revealed) .tr-reveal {
+    display: block;
+  }
+
+  .tr-empty {
+    margin-top: 2rem;
+  }
+
+  @media (max-width: 30rem) {
+    .tr-top ol { columns: 1; }
+    .tr-tools { flex-direction: column; align-items: stretch; }
+    .tr-when, .tr-how, .tr-seen { grid-template-columns: 1fr; }
+    .tr-reveal { grid-column: 1; }
+  }
+</style>
+
+<script>
+  const root = document.getElementById('tr-root')!;
+  const q = document.getElementById('tr-q') as HTMLInputElement;
+  const quiz = document.getElementById('tr-quiz')!;
+  const empty = document.getElementById('tr-empty')!;
+  const moves = Array.from(document.querySelectorAll<HTMLElement>('.tr-move'));
+  const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-section]'));
+
+  q.addEventListener('input', () => {
+    const terms = q.value.trim().toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').split(/\s+/).filter(Boolean);
+    let shown = 0;
+    moves.forEach((m) => {
+      const hit = terms.every((t) => (m.dataset.search ?? '').includes(t));
+      m.hidden = !hit;
+      if (hit) shown++;
+    });
+    sections.forEach((s) => {
+      s.hidden = !s.querySelector('.tr-move:not([hidden])');
+    });
+    empty.hidden = shown > 0;
+  });
+
+  quiz.addEventListener('click', () => {
+    const on = !root.classList.contains('is-quiz');
+    root.classList.toggle('is-quiz', on);
+    quiz.setAttribute('aria-pressed', String(on));
+    quiz.textContent = on ? '[quiz mode: on]' : '[quiz mode: off]';
+    moves.forEach((m) => m.classList.remove('is-revealed'));
+  });
+
+  document.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest('.tr-reveal');
+    if (btn) btn.closest('.tr-move')?.classList.add('is-revealed');
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === '/' && document.activeElement !== q) {
+      e.preventDefault();
+      q.focus();
+    }
+  });
+</script>

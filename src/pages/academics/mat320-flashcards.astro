@@ -1,19 +1,8 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import katex from 'katex';
 import 'katex/dist/katex.min.css';
 import { cards, topics } from '../../data/mat320-flashcards';
-
-// Render \( \) and $$ $$ math to static KaTeX HTML at build time.
-function renderMath(src: string) {
-  return src
-    .replace(/\$\$([\s\S]+?)\$\$/g, (_, tex) =>
-      katex.renderToString(tex, { displayMode: true, throwOnError: false }),
-    )
-    .replace(/\\\(([\s\S]+?)\\\)/g, (_, tex) =>
-      katex.renderToString(tex, { displayMode: false, throwOnError: false }),
-    );
-}
+import { renderMath } from '../../lib/katex';
 
 // Lowercase plain text for search: drop tags and TeX backslashes, keep words.
 function searchText(...parts: string[]) {
@@ -49,6 +38,7 @@ const slug = (s: string) => s.toLowerCase().replace(/\s+/g, '-');
     <p class="muted fc-sub">
       {cards.length} cards of definitions, theorems and examples from my notes for
       <em>Introduction to Real Analysis</em>, measure theory through Hilbert spaces.
+      See also the <a href="/academics/mat320-tricks">proof tricks</a>.
     </p>
 
     <div class="fc-search">
