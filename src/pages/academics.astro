@@ -6,7 +6,6 @@ type Course = {
   title: string;
   instructors?: string[];
   current?: boolean;
-  links?: { href: string; label: string }[];
 };
 
 type CourseGroup = {
@@ -47,10 +46,6 @@ const groups: CourseGroup[] = [
         code: 'mat320',
         title: 'Introduction to Real Analysis',
         instructors: ['Samuel Pérez-Ayala'],
-        links: [
-          { href: '/academics/mat320-flashcards', label: 'flashcards' },
-          { href: '/academics/mat320-tricks', label: 'tricks' },
-        ],
       },
       {
         code: 'orf335',
@@ -195,9 +190,6 @@ function taughtBy(names: string[]) {
               {course.instructors && (
                 <em> taught by {taughtBy(course.instructors)}</em>
               )}
-              {course.links?.map((l) => (
-                <> <a class="course-link" href={l.href}>[{l.label}]</a></>
-              ))}
             </span>
           </li>
         ))}
