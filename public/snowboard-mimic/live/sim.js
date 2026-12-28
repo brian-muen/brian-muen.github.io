@@ -102,8 +102,7 @@ export class Rider {
   }
 
   start() {
-    // aim is the commanded heading. The policy only trained with 0, but follows small changes.
-    Object.assign(this, {aim: 0, time: 0, air: 0, ground: 0, spin: 0, flip: 0, landed: false, since: 0, held: 0, fallen: false, done: false,
+    Object.assign(this, {time: 0, air: 0, ground: 0, spin: 0, flip: 0, landed: false, since: 0, held: 0, fallen: false, done: false,
       error: 0, bad: false, force: 0, airtime: 0, top: 0});
     this.action.fill(0); this.history = null;
     this.mj.mj_forward(this.model, this.data);
@@ -137,7 +136,7 @@ export class Rider {
     this.obs.set(this.wanted, at); at += 2;
     const phase = this.phase;
     for (const dt of AHEAD) for (let j = 0; j < J; j++) this.obs[at++] = this.sample(this.motions, J, min(phase + dt, 3), j) - rest[j];
-    const [, , , w, x, y, z] = qpos, yaw = atan2(2 * (w * z + x * y), 1 - 2 * (y * y + z * z)) - this.aim;
+    const [, , , w, x, y, z] = qpos, yaw = atan2(2 * (w * z + x * y), 1 - 2 * (y * y + z * z));
     this.obs[at++] = sin(yaw); this.obs[at] = cos(yaw);
     return this.obs;
   }

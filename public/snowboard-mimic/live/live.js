@@ -1,7 +1,7 @@
 // Draws the live robot and runs it in step with the clock. The task itself is in sim.js.
-import * as T from './three.module.min.js?v=1798447307';
-import load from './mujoco.js?v=1798447307';
-import {Rider, park} from './sim.js?v=1798447307';
+import * as T from './three.module.min.js?v=1798449339';
+import load from './mujoco.js?v=1798449339';
+import {Rider, park} from './sim.js?v=1798449339';
 
 const STEP = .02, {PI} = Math, at = f => new URL(f, import.meta.url);
 const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
@@ -11,7 +11,7 @@ async function files(progress) {
   const list = {'robot.json': 46e3, 'policy.bin': 2.6e6, 'motions.bin': .5e6, 'meshes.bin': .5e6, 'mujoco.wasm': 10.1e6};
   const total = Object.values(list).reduce((a, b) => a + b); let done = 0;
   const [json, policy, motions, meshes, wasm] = await Promise.all(Object.keys(list).map(async name => {
-    const r = await fetch(at(name + '?v=1798447307'));
+    const r = await fetch(at(name + '?v=1798449339'));
     if (!r.ok) throw Error(`${name}: ${r.status}`);
     const counted = new TransformStream({transform(chunk, out) { progress(Math.min(1, (done += chunk.length) / total)); out.enqueue(chunk); }});
     return new Response(r.body.pipeThrough(counted)).arrayBuffer();
@@ -68,7 +68,7 @@ function shadow(bodies) {
     }
     copies.set(id, g); group.add(g);
   }
-  return {group, bodies: copies};
+  return {group, bodies: copies, tint};
 }
 
 // Smooth normals that keep edges sharper than 35 degrees.
@@ -151,7 +151,7 @@ export async function start(canvas, {progress, change}) {
     save(aimBefore, aimAfter, aim);
   };
   const view = {azimuth: 125, elevation: -13, distance: 3.9}, look = new T.Vector3(), q = new T.Quaternion(), r = new T.Quaternion();
-  let trick = 'bs_360_indy', speed = .5, owed = 0, last = 0, running = false, visible = true, frame = 0, rest = 0, shove = 0, turn = 0, state = '';
+  let trick = 'bs_360_indy', speed = .5, owed = 0, last = 0, running = false, visible = true, frame = 0, rest = 0, shove = 0, state = '';
 
   const say = (next, detail = '') => { if (next !== state) { state = next; change({state, detail, rider, trick}); } };
   const drop = () => {
@@ -163,10 +163,6 @@ export async function start(canvas, {progress, change}) {
   const tick = () => {
     if (rest) return;
     if (shove && --shove === 0) rider.push.fill(0);
-    // Steer gently, and only until the wind-up for the jump. After that it costs the trick.
-    const right = -Math.cos(view.azimuth * PI / 180) < 0 ? -1 : 1, way = turn * right;
-    const goal = rider.time > 1.5 ? 0 : way * (way > 0 ? .1 : .2);
-    rider.aim += clamp(goal - rider.aim, -.012, .012);
     rider.step(); keep();
     if (rider.fallen) { rest = 2.2; say('fell'); }
     else if (rider.landed && rider.since > 1.5 || rider.done) { rest = .9; say(rider.clean ? 'clean' : 'landed'); }
@@ -248,10 +244,10 @@ export async function start(canvas, {progress, change}) {
   return {
     drop(name = trick) { trick = name; drop(); }, push, rider, view,
     speed(v) { speed = v; }, run,
-    steer(way) { turn = way; },
     ghost(on) { ghost.group.visible = on; keep(); keep(); },
-    // Draws one recorded state, for filming; other is shown as the shadow.
+    // Draws one recorded state, for filming; other is shown as a red shadow: imagined, not the target.
     pose(qpos, other) {
+      ghost.tint.color.set(0xff4b4b); ghost.tint.emissive.set(0x9c1414);
       ghost.group.visible = false;
       rider.data.qpos.set(qpos); rider.mj.mj_forward(rider.model, rider.data); keep(); keep();
       if (other) { aim.qpos.set(other); rider.mj.mj_kinematics(rider.model, aim); save(aimBefore, aimAfter, aim); save(aimBefore, aimAfter, aim); ghost.group.visible = true; }
