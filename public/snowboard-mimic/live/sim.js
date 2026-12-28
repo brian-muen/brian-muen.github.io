@@ -102,8 +102,7 @@ export class Rider {
   }
 
   start() {
-    // aim is the commanded heading. The policy only trained with 0, but follows small changes.
-    Object.assign(this, {aim: 0, time: 0, air: 0, ground: 0, spin: 0, flip: 0, landed: false, since: 0, held: 0, fallen: false, done: false,
+    Object.assign(this, {time: 0, air: 0, ground: 0, spin: 0, flip: 0, landed: false, since: 0, held: 0, fallen: false, done: false,
       error: 0, bad: false, force: 0, airtime: 0, top: 0});
     this.action.fill(0); this.history = null;
     this.mj.mj_forward(this.model, this.data);
@@ -137,7 +136,7 @@ export class Rider {
     this.obs.set(this.wanted, at); at += 2;
     const phase = this.phase;
     for (const dt of AHEAD) for (let j = 0; j < J; j++) this.obs[at++] = this.sample(this.motions, J, min(phase + dt, 3), j) - rest[j];
-    const [, , , w, x, y, z] = qpos, yaw = atan2(2 * (w * z + x * y), 1 - 2 * (y * y + z * z)) - this.aim;
+    const [, , , w, x, y, z] = qpos, yaw = atan2(2 * (w * z + x * y), 1 - 2 * (y * y + z * z));
     this.obs[at++] = sin(yaw); this.obs[at] = cos(yaw);
     return this.obs;
   }
@@ -236,24 +235,17 @@ export class Rider {
     if (ended) this.spin = this.flip = 0;
   }
 
-  // The pose the policy is heading for, a little over a metre down the robot's path. The policy itself sees the target up to about half a second ahead.
+  // The target motion at this moment, placed where the robot is.
   target(qpos) {
-    const ahead = min(1.2 / hypot(...this.data.qvel.subarray(0, 3)), .3), {data: d, meta, board: B} = this, x = d.xpos[3 * B], y = d.xpos[3 * B + 1] - meta.lane_y, vx = max(d.qvel[0], .5), to = x + vx * ahead;
-    let since = this.landed ? this.since + ahead : -1, done = -1, z = d.qvel[2] * ahead - 4.905 * ahead * ahead;
-    if (since < 0 && this.air > .06 && park.lip - x < .3) {
-      const total = this.air / max(this.progress(), .001);
-      done = (this.air + ahead) / total;
-      if (done > 1) since = this.air + ahead - total;
-    } else if (since < 0 && to > park.lip) done = (to - park.lip) / vx / 1.25;
-    const flying = done >= 0 && since < 0, s = [0, 0, 0], here = park.surface(x, y, s)[0], there = park.surface(to, y, s)[0];
-    if (!flying && this.air < .06) z = there - here;  // Along the snow.
-    const share = since >= 0 ? 1 : flying ? done : 0, turn = this.wanted.map(v => v * share), size = hypot(...turn);
-    const phase = since >= 0 ? min(2 + since / .8, 3) : flying ? 1 + done : clamp(1 - (park.lip - to) / 5, 0, 1);
-    const lip = 2 * park.H / park.L - park.tan, slope = flying ? lip + done * (park.base(park.lip + 11)[1] - lip) : s[1];
-    const a = -atan(slope) / 2, half = PI * size, rest = [0, 1, 2, 3].map(i => this.sample(this.pelvisQuat, 4, phase, i)), length = hypot(...rest);
+    const {data: d, meta, board: B} = this, x = d.xpos[3 * B], toLip = park.lip - x, flying = this.air > .06 && toLip < .3 && !this.landed;
+    const done = this.landed ? 1 : flying ? this.progress() : 0, turn = this.wanted.map(v => v * done), size = hypot(...turn);
+    const phase = this.landed ? min(2 + this.since / .8, 3) : flying ? 1 + done : clamp(1 - toLip / 5, 0, 1);
+    const here = park.surface(x, d.xpos[3 * B + 1] - meta.lane_y, [0, 0, 0])[1], lip = 2 * park.H / park.L - park.tan;
+    const slope = flying ? lip + done * (park.base(park.lip + 11)[1] - lip) : here, a = -atan(slope) / 2, half = PI * size;
+    const rest = [0, 1, 2, 3].map(i => this.sample(this.pelvisQuat, 4, phase, i)), length = hypot(...rest);
     let q = [cos(a), 0, sin(a), 0];
     if (size > 1e-6) q = multiply(q, [cos(half), 0, sin(half) * turn[1] / size, sin(half) * turn[0] / size]);
-    qpos.set([d.qpos[0] + vx * ahead, d.qpos[1] + d.qvel[1] * ahead, d.qpos[2] + z, ...multiply(q, rest.map(v => v / length))]);
+    qpos.set(d.qpos.subarray(0, 3)); qpos.set(multiply(q, rest.map(v => v / length)), 3);
     for (let j = 0; j < J; j++) qpos[7 + j] = this.sample(this.motions, J, phase, j);
   }
 
