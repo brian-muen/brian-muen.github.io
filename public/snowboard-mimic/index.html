@@ -115,7 +115,7 @@ section .player{margin-top:24px}
 .facts dt{margin-top:8px;font-size:15px;line-height:22px;color:var(--soft)}
 .tools{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:8px;font-size:14px;line-height:20px;color:var(--soft)}
 .tools>*{height:32px;padding:0 12px;border-radius:16px;display:flex;align-items:center;transition:background-color 150ms var(--ease),color 150ms var(--ease)}
-.tools button:hover,.tools a:hover{color:var(--ink)}
+.tools button:hover{color:var(--ink)}
 .tools [aria-pressed=true]{background:var(--lift);color:var(--ink)}
 .tools [data-play]{color:var(--ink)}
 .tools .stop,.playing .go{display:none}
@@ -381,7 +381,6 @@ dialog svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5
     <button data-play aria-label="Play"><svg viewBox="0 0 24 24"><path class="go" d="M8 5v14l11-7z"/><path class="stop" d="M8 5v14M16 5v14"/></svg></button><input type="range" min="0" max="1" step="any" value="0" aria-label="Position in the video">
     <button data-speed=".25" aria-label="Quarter speed">¼×</button><button data-speed=".5" aria-label="Half speed">½×</button><button data-speed="1" aria-label="Full speed">1×</button>
     <button data-step="-1" aria-label="Back a frame" title="Back a frame"><svg viewBox="0 0 24 24"><path d="M18 6v12l-9-6zM6 6v12"/></svg></button><button data-step="1" aria-label="Forward a frame" title="Forward a frame"><svg viewBox="0 0 24 24"><path d="M6 6v12l9-6zM18 6v12"/></svg></button>
-    <a download aria-label="Save video" title="Save video"><svg viewBox="0 0 24 24"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg></a>
   </div>
 </template>
 
@@ -471,7 +470,7 @@ function player(root, speed, slowed = 1) {
   pace(speed);
   let latest;
   return {video, async show(file, name, play = !calm) {
-    latest = $('a', root).href = file;
+    latest = file;
     video.setAttribute('aria-label', name);
     // Load the whole clip, so that seeking also works on servers without range requests.
     const clip = await (await fetch(file)).blob();
