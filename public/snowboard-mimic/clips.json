@@ -1,0 +1,393 @@
+{
+ "progress": [
+  {
+   "step": 200,
+   "name": "iteration 200",
+   "clean": 0,
+   "landed": 0,
+   "runs": 64,
+   "file": "at_200_bs_360_indy.mp4?v=1798442669"
+  },
+  {
+   "step": 2077,
+   "name": "iteration 2077",
+   "clean": 0,
+   "landed": 24,
+   "runs": 64,
+   "file": "at_2077_bs_360_indy.mp4?v=1798442669"
+  },
+  {
+   "step": 4489,
+   "name": "iteration 4489",
+   "clean": 0,
+   "landed": 21,
+   "runs": 64,
+   "file": "at_4489_bs_360_indy.mp4?v=1798442669"
+  },
+  {
+   "step": 6995,
+   "name": "iteration 6995",
+   "clean": 0,
+   "landed": 16,
+   "runs": 64,
+   "file": "at_6995_bs_360_indy.mp4?v=1798442669"
+  },
+  {
+   "step": 9461,
+   "name": "iteration 9461",
+   "clean": 0,
+   "landed": 34,
+   "runs": 64,
+   "file": "at_9461_bs_360_indy.mp4?v=1798442669"
+  },
+  {
+   "step": 11948,
+   "name": "iteration 11948",
+   "clean": 0,
+   "landed": 39,
+   "runs": 64,
+   "file": "at_11948_bs_360_indy.mp4?v=1798442669"
+  },
+  {
+   "step": 14149,
+   "name": "iteration 14149",
+   "clean": 1,
+   "landed": 33,
+   "runs": 64,
+   "file": "at_14149_bs_360_indy.mp4?v=1798442669"
+  },
+  {
+   "step": 16056,
+   "name": "iteration 16056",
+   "clean": 35,
+   "landed": 64,
+   "runs": 64,
+   "file": "at_16056_bs_360_indy.mp4?v=1798442669"
+  },
+  {
+   "step": 17200,
+   "name": "iteration 17200",
+   "clean": 51,
+   "landed": 64,
+   "runs": 64,
+   "file": "at_17200_bs_360_indy.mp4?v=1798442669"
+  },
+  {
+   "step": 18412,
+   "name": "iteration 18412",
+   "clean": 107,
+   "landed": 124,
+   "runs": 128,
+   "file": "at_18412_bs_360_indy.mp4?v=1798442669"
+  }
+ ],
+ "tricks": [
+  {
+   "name": "Straight air",
+   "group": "Straight air and grabs",
+   "file": "learned_straight.mp4?v=1798442669",
+   "target": "straight.mp4?v=1798442669",
+   "image": "straight.webp",
+   "clean": 4,
+   "runs": 4
+  },
+  {
+   "name": "Indy",
+   "group": "Straight air and grabs",
+   "file": "learned_indy.mp4?v=1798442669",
+   "target": "indy.mp4?v=1798442669",
+   "image": "indy.webp",
+   "clean": 4,
+   "runs": 4
+  },
+  {
+   "name": "Mute",
+   "group": "Straight air and grabs",
+   "file": "learned_mute.mp4?v=1798442669",
+   "target": "mute.mp4?v=1798442669",
+   "image": "mute.webp",
+   "clean": 4,
+   "runs": 4
+  },
+  {
+   "name": "Melon",
+   "group": "Straight air and grabs",
+   "file": "learned_melon.mp4?v=1798442669",
+   "target": "melon.mp4?v=1798442669",
+   "image": "melon.webp",
+   "clean": 4,
+   "runs": 4
+  },
+  {
+   "name": "Stalefish",
+   "group": "Straight air and grabs",
+   "file": "learned_stalefish.mp4?v=1798442669",
+   "target": "stalefish.mp4?v=1798442669",
+   "image": "stalefish.webp",
+   "clean": 1,
+   "runs": 4
+  },
+  {
+   "name": "Nose grab",
+   "group": "Straight air and grabs",
+   "file": "learned_nose_grab.mp4?v=1798442669",
+   "target": "nose_grab.mp4?v=1798442669",
+   "image": "nose_grab.webp",
+   "clean": 4,
+   "runs": 4
+  },
+  {
+   "name": "Tail grab",
+   "group": "Straight air and grabs",
+   "file": "learned_tail_grab.mp4?v=1798442669",
+   "target": "tail_grab.mp4?v=1798442669",
+   "image": "tail_grab.webp",
+   "clean": 4,
+   "runs": 4
+  },
+  {
+   "name": "Method",
+   "group": "Straight air and grabs",
+   "file": "learned_method.mp4?v=1798442669",
+   "target": "method.mp4?v=1798442669",
+   "image": "method.webp",
+   "clean": 4,
+   "runs": 4
+  },
+  {
+   "name": "Frontside 180",
+   "group": "Spins",
+   "file": "learned_fs_180.mp4?v=1798442669",
+   "target": "fs_180.mp4?v=1798442669",
+   "image": "fs_180.webp",
+   "clean": 3,
+   "runs": 4
+  },
+  {
+   "name": "Frontside 360",
+   "group": "Spins",
+   "file": "learned_fs_360.mp4?v=1798442669",
+   "target": "fs_360.mp4?v=1798442669",
+   "image": "fs_360.webp",
+   "clean": 4,
+   "runs": 4
+  },
+  {
+   "name": "Frontside 540",
+   "group": "Spins",
+   "file": "learned_fs_540.mp4?v=1798442669",
+   "target": "fs_540.mp4?v=1798442669",
+   "image": "fs_540.webp",
+   "clean": 4,
+   "runs": 4
+  },
+  {
+   "name": "Frontside 720",
+   "group": "Spins",
+   "file": "learned_fs_720.mp4?v=1798442669",
+   "target": "fs_720.mp4?v=1798442669",
+   "image": "fs_720.webp",
+   "clean": 4,
+   "runs": 4
+  },
+  {
+   "name": "Backside 180",
+   "group": "Spins",
+   "file": "learned_bs_180.mp4?v=1798442669",
+   "target": "bs_180.mp4?v=1798442669",
+   "image": "bs_180.webp",
+   "clean": 4,
+   "runs": 4
+  },
+  {
+   "name": "Backside 360",
+   "group": "Spins",
+   "file": "learned_bs_360.mp4?v=1798442669",
+   "target": "bs_360.mp4?v=1798442669",
+   "image": "bs_360.webp",
+   "clean": 4,
+   "runs": 4
+  },
+  {
+   "name": "Backside 540",
+   "group": "Spins",
+   "file": "learned_bs_540.mp4?v=1798442669",
+   "target": "bs_540.mp4?v=1798442669",
+   "image": "bs_540.webp",
+   "clean": 3,
+   "runs": 4
+  },
+  {
+   "name": "Backside 720",
+   "group": "Spins",
+   "file": "learned_bs_720.mp4?v=1798442669",
+   "target": "bs_720.mp4?v=1798442669",
+   "image": "bs_720.webp",
+   "clean": 3,
+   "runs": 4
+  },
+  {
+   "name": "Frontside 360 indy",
+   "group": "Spins with a grab",
+   "file": "learned_fs_360_indy.mp4?v=1798442669",
+   "target": "fs_360_indy.mp4?v=1798442669",
+   "image": "fs_360_indy.webp",
+   "clean": 4,
+   "runs": 4
+  },
+  {
+   "name": "Frontside 360 mute",
+   "group": "Spins with a grab",
+   "file": "learned_fs_360_mute.mp4?v=1798442669",
+   "target": "fs_360_mute.mp4?v=1798442669",
+   "image": "fs_360_mute.webp",
+   "clean": 4,
+   "runs": 4
+  },
+  {
+   "name": "Frontside 360 tail",
+   "group": "Spins with a grab",
+   "file": "learned_fs_360_tail.mp4?v=1798442669",
+   "target": "fs_360_tail.mp4?v=1798442669",
+   "image": "fs_360_tail.webp",
+   "clean": 4,
+   "runs": 4
+  },
+  {
+   "name": "Frontside 540 mute",
+   "group": "Spins with a grab",
+   "file": "learned_fs_540_mute.mp4?v=1798442669",
+   "target": "fs_540_mute.mp4?v=1798442669",
+   "image": "fs_540_mute.webp",
+   "clean": 4,
+   "runs": 4
+  },
+  {
+   "name": "Backside 360 indy",
+   "group": "Spins with a grab",
+   "file": "learned_bs_360_indy.mp4?v=1798442669",
+   "target": "bs_360_indy.mp4?v=1798442669",
+   "image": "bs_360_indy.webp",
+   "clean": 3,
+   "runs": 4
+  },
+  {
+   "name": "Backside 360 melon",
+   "group": "Spins with a grab",
+   "file": "learned_bs_360_melon.mp4?v=1798442669",
+   "target": "bs_360_melon.mp4?v=1798442669",
+   "image": "bs_360_melon.webp",
+   "clean": 1,
+   "runs": 4
+  },
+  {
+   "name": "Backside 540 indy",
+   "group": "Spins with a grab",
+   "file": "learned_bs_540_indy.mp4?v=1798442669",
+   "target": "bs_540_indy.mp4?v=1798442669",
+   "image": "bs_540_indy.webp",
+   "clean": 4,
+   "runs": 4
+  },
+  {
+   "name": "Wildcat",
+   "group": "Flips",
+   "file": "learned_wildcat.mp4?v=1798442669",
+   "target": "wildcat.mp4?v=1798442669",
+   "image": "wildcat.webp",
+   "clean": 4,
+   "runs": 4
+  },
+  {
+   "name": "Tamedog",
+   "group": "Flips",
+   "file": "learned_tamedog.mp4?v=1798442669",
+   "target": "tamedog.mp4?v=1798442669",
+   "image": "tamedog.webp",
+   "clean": 1,
+   "runs": 4
+  },
+  {
+   "name": "Wildcat indy",
+   "group": "Flips",
+   "file": "learned_wildcat_indy.mp4?v=1798442669",
+   "target": "wildcat_indy.mp4?v=1798442669",
+   "image": "wildcat_indy.webp",
+   "clean": 4,
+   "runs": 4
+  },
+  {
+   "name": "Frontside cork 360",
+   "group": "Corks",
+   "file": "learned_fs_cork_360.mp4?v=1798442669",
+   "target": "fs_cork_360.mp4?v=1798442669",
+   "image": "fs_cork_360.webp",
+   "clean": 4,
+   "runs": 4
+  },
+  {
+   "name": "Backside cork 360",
+   "group": "Corks",
+   "file": "learned_bs_cork_360.mp4?v=1798442669",
+   "target": "bs_cork_360.mp4?v=1798442669",
+   "image": "bs_cork_360.webp",
+   "clean": 4,
+   "runs": 4
+  },
+  {
+   "name": "Frontside cork 360 mute",
+   "group": "Corks",
+   "file": "learned_fs_cork_360_mute.mp4?v=1798442669",
+   "target": "fs_cork_360_mute.mp4?v=1798442669",
+   "image": "fs_cork_360_mute.webp",
+   "clean": 2,
+   "runs": 4
+  },
+  {
+   "name": "Backside cork 360 indy",
+   "group": "Corks",
+   "file": "learned_bs_cork_360_indy.mp4?v=1798442669",
+   "target": "bs_cork_360_indy.mp4?v=1798442669",
+   "image": "bs_cork_360_indy.webp",
+   "clean": 2,
+   "runs": 4
+  },
+  {
+   "name": "Frontside cork 720",
+   "group": "Corks",
+   "file": "learned_fs_cork_720.mp4?v=1798442669",
+   "target": "fs_cork_720.mp4?v=1798442669",
+   "image": "fs_cork_720.webp",
+   "clean": 4,
+   "runs": 4
+  },
+  {
+   "name": "Backside cork 720",
+   "group": "Corks",
+   "file": "learned_bs_cork_720.mp4?v=1798442669",
+   "target": "bs_cork_720.mp4?v=1798442669",
+   "image": "bs_cork_720.webp",
+   "clean": 0,
+   "runs": 4
+  }
+ ],
+ "reel": {
+  "file": "learned_trick_reel.mp4?v=1798442669",
+  "name": "Nine tricks by the trained policy"
+ },
+ "facts": [
+  [
+   "97%",
+   "of jumps landed"
+  ],
+  [
+   "94%",
+   "of grabs held"
+  ],
+  [
+   "84%",
+   "of runs fully clean"
+  ]
+ ],
+ "same": "backside 360 indy"
+}

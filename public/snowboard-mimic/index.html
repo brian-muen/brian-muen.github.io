@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SnowboardMimic</title>
+<meta name="description" content="SnowboardMimic teaches a Unitree G1 humanoid 31 snowboard tricks in simulation.">
+<meta name="theme-color" content="#0a1535">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M5 12c3 6 19 14 23 11' fill='none' stroke='%2331d6b1' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --page:#fff; --lift:#eef2f7; --line:#0b152612;
+  --ink:#0b1526; --soft:#566378; --mint:#17b897;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --display:"Inter Tight","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--page)}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/24px Inter,-apple-system,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ol{margin:0;padding:0}
+ol{list-style:none}
+h1,h2{font-family:var(--display);font-weight:600;letter-spacing:-.028em;text-wrap:balance}
+button,a{font:inherit;color:inherit;text-decoration:none}
+button{background:none;border:0;padding:0;cursor:pointer;text-align:left}
+img,video{display:block;width:100%;height:auto}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+.wrap{width:min(1240px,100% - 64px);margin:auto}
+.num{font-variant-numeric:tabular-nums}
+
+nav{position:absolute;z-index:5;top:20px;left:50%;transform:translateX(-50%);width:min(1240px,100% - 64px);display:flex;align-items:center;gap:32px}
+nav a{font-size:14px;line-height:32px;color:#d3dcea;transition:color 150ms var(--ease)}
+nav a:hover{color:#fff}
+nav a:first-child{margin-right:auto;font-size:17px;font-weight:600;letter-spacing:-.02em;color:#fff}
+
+
+.button{display:inline-flex;align-items:center;justify-content:center;flex:none;height:48px;padding:0 24px;border-radius:24px;background:#fff;color:#0b1526;font-size:16px;font-weight:500;transition:background-color 150ms var(--ease)}
+.button:hover{background:#dfe7f2}
+.button.quiet{background:#c4dcff2e;color:#fff;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.button.quiet:hover{background:#c4dcff47}
+
+.hero{position:relative;height:100svh;min-height:680px;max-height:1200px;overflow:hidden}
+.hero img,.hero video{position:absolute;inset:-7% 0 auto;height:100%;object-fit:cover;object-position:50% 100%}
+.hero video{opacity:0;transition:opacity 600ms}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+/* The snow of the picture turns into the white page. */
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:20%;background:linear-gradient(#fff0,#ffffff29 22%,#ffffff99 44%,#fff 64%);pointer-events:none}
+.hero-copy{position:relative;z-index:1;padding:clamp(104px,14svh,176px) 24px 0;text-align:center}
+.hero h1{color:#fff;font-size:clamp(46px,8.6vw,132px);line-height:1;letter-spacing:-.04em}
+.hero-copy p{margin-top:16px;font-size:clamp(19px,1.9vw,26px);line-height:1.35;letter-spacing:-.012em;color:#dbe4f2}
+.actions{display:flex;justify-content:center;gap:12px;margin-top:28px}
+
+section{padding:96px 0}
+#play{padding-top:72px}
+.button.dark{background:var(--ink);color:#fff}
+.button.dark:hover{background:#24324a}
+.live{position:relative;width:min(1040px,100%);margin:8px auto 0;height:clamp(360px,54svh,580px)}
+.live canvas,.live img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* The picture fades out towards its edges, so it has none on the page. */
+.live canvas,.live img{mask:linear-gradient(90deg,#0000,#000 12%,#000 88%,#0000) intersect,linear-gradient(#0000,#000 12%,#000 84%,#0000)}
+.live canvas{touch-action:pan-y;cursor:grab}
+.live canvas:active{cursor:grabbing}
+.live img{transition:opacity 400ms var(--ease);pointer-events:none}
+.live.on img{opacity:0}
+.live .button{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);min-width:160px}
+.call{position:absolute;inset:auto 0 2%;text-align:center;font:600 clamp(20px,2.4vw,32px)/1.25 var(--display);letter-spacing:-.025em;pointer-events:none}
+.call small{display:block;font:400 15px/22px Inter,sans-serif;letter-spacing:0;color:var(--soft)}
+.call progress{display:block;width:200px;height:4px;margin:12px auto 8px;appearance:none;-webkit-appearance:none;border:0;border-radius:2px;overflow:hidden;background:#dbe3ed}
+.call progress::-webkit-progress-bar{background:#dbe3ed}
+.call progress::-webkit-progress-value{background:var(--ink);transition:width 200ms linear}
+.call progress::-moz-progress-bar{background:var(--ink)}
+.deck{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;margin-top:16px;min-height:48px}
+.pick{display:flex;flex-direction:column;align-items:center;gap:16px;margin-top:24px}
+.pick .tabs{max-width:100%}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;max-width:860px;min-height:84px;align-content:flex-start}
+.chips button{height:40px;padding:0 16px;border-radius:20px;font-size:15px;color:var(--soft);transition:background-color 150ms var(--ease),color 150ms var(--ease)}
+.chips button:hover{background:var(--lift);color:var(--ink)}
+.chips [aria-pressed=true],.chips [aria-pressed=true]:hover{background:var(--ink);color:#fff}
+.deck .tabs svg{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.deck .tabs span{align-self:center;font-size:15px;font-weight:500;color:var(--soft)}
+.deck .tabs svg{width:18px;height:18px}
+.toggle{display:flex;align-items:center;gap:8px;height:48px;padding:0 20px;border-radius:24px;background:var(--lift);font-size:15px;font-weight:500;color:var(--soft)}
+.toggle i{width:12px;height:12px;border-radius:50%;border:1.5px solid currentColor}
+.toggle[aria-pressed=true]{color:var(--ink)}
+.toggle[aria-pressed=true] i{border-color:var(--mint);background:var(--mint)}
+.intro{text-align:center}
+h2{font-size:clamp(36px,4.8vw,68px);line-height:1.06}
+.lead{margin:24px auto 0;max-width:36rem;font-size:19px;line-height:30px;letter-spacing:-.01em;color:var(--soft);text-wrap:balance}
+
+/* The videos are drawn on white. Brightening hides the small error of the video codec, so they have no edge. */
+.screen video{aspect-ratio:16/9;object-fit:cover;filter:brightness(1.02)}
+section .player{margin-top:24px}
+#reel{width:min(800px,100%);margin-inline:auto}
+.lab{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:56px;margin-top:40px}
+.lab .player,.lab .progress{margin-top:0}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:72px 0 0;text-align:center}
+.facts div{display:flex;flex-direction:column-reverse;justify-content:flex-end;padding:0 24px}
+.facts div+div{border-left:1px solid var(--line)}
+.facts dd{margin:0;font:600 clamp(36px,4.8vw,64px)/1.1 var(--display);letter-spacing:-.035em}
+.facts dt{margin-top:8px;font-size:15px;line-height:22px;color:var(--soft)}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:8px;font-size:14px;line-height:20px;color:var(--soft)}
+.tools>*{height:32px;padding:0 12px;border-radius:16px;display:flex;align-items:center;transition:background-color 150ms var(--ease),color 150ms var(--ease)}
+.tools button:hover,.tools a:hover{color:var(--ink)}
+.tools [aria-pressed=true]{background:var(--lift);color:var(--ink)}
+.tools [data-play]{color:var(--ink)}
+.tools .stop,.playing .go{display:none}
+.playing .stop{display:inline}
+/* A thin line to scrub along; --at is how much has played. */
+.tools input{flex:1 1 160px;min-width:0;padding:0;margin:0 12px 0 4px;appearance:none;-webkit-appearance:none;background:linear-gradient(90deg,var(--ink) var(--at,0%),#dbe3ed 0) center/100% 3px no-repeat;border-radius:0;cursor:pointer}
+.tools input::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border-radius:50%;background:var(--ink)}
+.tools input::-moz-range-thumb{width:13px;height:13px;border:0;border-radius:50%;background:var(--ink)}
+.screen video{cursor:pointer}
+.tools svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.tools>:has(svg){width:32px;padding:0;justify-content:center}
+
+.progress{margin-top:56px}
+.readout{display:flex;align-items:end;justify-content:space-between;gap:24px}
+.readout h3{font:600 24px/32px var(--display);letter-spacing:-.02em}
+.readout p,.readout output{font-size:15px;color:var(--soft)}
+.readout output{text-align:right}
+.readout b{display:block;font:600 48px/52px var(--display);letter-spacing:-.03em;color:var(--ink)}
+.runs{display:flex;margin-top:32px}
+.runs li{flex:1;min-width:0}
+.runs button{display:block;width:100%;text-align:center;font-size:12px;line-height:20px;color:var(--soft)}
+.key{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:4px}
+.key span{display:flex;align-items:center}
+.key span::before{content:"";width:12px;height:12px;margin-right:8px;border-radius:4px;background:#dbe3ed}
+.key .full::before{background:var(--mint)}
+.runs span{position:relative;display:flex;align-items:end;height:180px;padding:0 3px;border-bottom:1px solid var(--line)}
+.runs span::after{content:"";position:absolute;inset:auto 3px 0;height:var(--done);border-radius:6px 6px 0 0;background:#9adccb;transition:background-color 150ms var(--ease)}
+.runs span::before{content:"";width:100%;height:max(3px,var(--land));border-radius:6px 6px 0 0;background:#dbe3ed;transition:background-color 150ms var(--ease)}
+.runs button:hover span::before{background:#bccadb}
+.runs small{display:block;margin-top:12px;font-size:inherit}
+.runs [aria-pressed=true]{color:var(--ink);font-weight:600}
+.runs button[aria-pressed=true] span::before{background:#bccadb}
+.runs button[aria-pressed=true] span::after{background:var(--mint)}
+
+.bar{display:flex;justify-content:center;margin-top:80px}
+.tabs{display:flex;gap:4px;min-width:0;padding:4px;background:var(--lift);overflow-x:auto;scrollbar-width:none;border-radius:24px}
+.tabs button{flex:none;height:40px;padding:0 16px;border-radius:20px;font-size:15px;font-weight:500;color:var(--soft);transition:background-color 150ms var(--ease),color 150ms var(--ease)}
+.tabs button:hover{color:var(--ink)}
+.tabs [aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px #0b15261f}
+.tabs button:focus-visible{outline-offset:-2px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 20px;margin-top:32px}
+.shot{display:block;position:relative;overflow:hidden;border-radius:20px}
+.shot img{aspect-ratio:1;object-fit:cover;transition:transform 500ms var(--ease)}
+.trick:hover img{transform:scale(1.04)}
+.trick:focus-visible{border-radius:20px}
+.shot svg{position:absolute;z-index:1;right:12px;bottom:12px;width:36px;height:36px;padding:11px 10px 11px 12px;border-radius:50%;fill:#fff;background:var(--ink);opacity:0;transition:opacity 200ms var(--ease)}
+.trick:hover svg,.trick:focus-visible svg{opacity:1}
+.trick{text-align:center}
+.trick b{display:block;margin-top:4px;font-size:16px;line-height:24px;font-weight:500}
+.trick small{display:block;font-size:14px;line-height:20px;color:var(--soft)}
+
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:64px}
+.steps li{padding:0 40px}
+.steps li:first-child{padding-left:0}
+.steps li:last-child{padding-right:0}
+.steps li+li{border-left:1px solid var(--line)}
+.steps h3{font:600 24px/32px var(--display);letter-spacing:-.025em}
+.steps p{margin-top:12px;font-size:16px;line-height:26px;color:var(--soft)}
+
+footer{padding:40px 0;font-size:14px;line-height:20px;color:var(--soft)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+footer a{color:var(--ink);transition:color 150ms var(--ease)}
+footer a:hover{color:var(--mint)}
+
+dialog{width:min(860px,100% - 32px);max-width:none;padding:16px;border:0;border-radius:28px;color:var(--ink);background:#fff;box-shadow:0 32px 96px #0b152640}
+dialog::backdrop{background:#e9eef5d9}
+dialog[open]{animation:rise 240ms var(--ease)}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+dialog header{display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:0 0 12px 8px}
+.tabs.small{padding:3px}
+dialog .tabs{margin-right:8px}
+.tabs.small button{display:block;width:auto;height:30px;padding:0 14px;font-size:14px;border-radius:15px}
+.tabs.small [aria-pressed=true],.tabs.small [aria-pressed=true]:hover{background:#fff;color:var(--ink)}
+.deck .tabs.small{padding:4px}
+.deck .tabs.small button{display:grid;place-items:center;height:40px;min-width:44px;padding:0 12px;font-size:15px;border-radius:20px}
+.deck .tabs.small [data-steer]{touch-action:none;-webkit-user-select:none;user-select:none}
+.deck .tabs.small [data-steer].on{background:#fff;color:var(--ink)}
+dialog header h3{margin-right:auto;font-size:20px;line-height:32px;font-weight:600;letter-spacing:-.015em}
+dialog header button{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;color:var(--soft);transition:background-color 150ms var(--ease),color 150ms var(--ease)}
+dialog header button:hover{background:var(--lift);color:var(--ink)}
+dialog svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+
+@media(max-width:900px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lab{grid-template-columns:minmax(0,1fr);gap:40px}
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .steps li,.steps li:first-child,.steps li:last-child{padding:28px 0}
+  .steps li+li{border-left:0;border-top:1px solid var(--line)}
+}
+@media(max-width:600px){
+  .wrap{width:calc(100% - 32px)}
+  section{padding:64px 0}
+  nav{width:calc(100% - 32px);gap:18px}
+  nav a:last-child{display:none}
+  #play{padding-top:48px}
+  .live{width:auto;height:min(108vw,54svh);margin-inline:-16px}
+  .chips{min-height:128px}
+  .chips button{padding:0 14px}
+  .deck{gap:8px}
+  .hero-copy{padding:clamp(88px,14svh,136px) 16px 0}
+  .hero h1{font-size:12vw}
+  .actions{margin-top:24px}
+  .lead{font-size:17px;line-height:26px}
+  .button{height:44px;padding:0 20px}
+  .bar{margin-top:48px}
+  .facts{margin-top:40px}
+  .facts div{padding:0 8px}
+  .facts dd{font-size:30px}
+  .facts dt{font-size:13px;line-height:18px}
+  .progress{margin-top:40px}
+  .steps{margin-top:24px}
+  .tools input{flex-basis:calc(100% - 48px);margin-right:0}
+  .readout{flex-direction:column;align-items:start;gap:16px}
+  .readout h3{font-size:22px;line-height:28px}
+  .readout output{text-align:left}
+  .readout b{font-size:44px;line-height:48px}
+  .runs{margin-top:24px}
+  .runs span{height:144px;padding:0 2px}
+  .runs span::before,.runs span::after{border-radius:4px 4px 0 0}
+  .runs span::after{inset-inline:2px}
+  .runs small{white-space:nowrap}
+  .runs li:last-child small{display:flex;justify-content:flex-end}
+  .runs li:not(:first-child,:last-child) small{visibility:hidden}
+  .grid{gap:28px 12px;margin-top:24px}
+  .shot{border-radius:16px}
+  dialog{padding:12px;border-radius:20px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}dialog[open]{animation:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav aria-label="Main"><a href="#top">SnowboardMimic</a><a href="#play">Play</a><a href="#tricks">Tricks</a><a href="#training">Training</a><a href="#method">Method</a></nav>
+<main id="top">
+<header class="hero">
+  <picture>
+    <source media="(max-width:600px)" srcset="images/hero-phone.webp" width="810" height="1440">
+    <img src="images/hero.webp" width="1920" height="1080" fetchpriority="high" alt="A humanoid robot on a snowboard in mid-air, holding a cork spin in front of snowy mountains at dusk">
+  </picture>
+  <video muted loop playsinline aria-hidden="true"></video>
+  <canvas aria-hidden="true"></canvas>
+  <div class="hero-copy">
+    <h1>SnowboardMimic</h1>
+    <p>One humanoid, one policy, 31 tricks</p>
+    <div class="actions"><a class="button" href="#play">Try it yourself</a><a class="button quiet" href="#tricks">Watch the tricks</a></div>
+  </div>
+</header>
+
+<section id="play"><div class="wrap">
+  <div class="intro">
+    <h2>Your turn</h2>
+    <p class="lead">This is the trained robot, running live in your browser. Pick a trick, steer it into the jump, or click it to give it a shove.</p>
+  </div>
+  <div class="live" id="live">
+    <canvas aria-label="Live simulation of the robot. Drag to look around, click the robot to shove it."></canvas>
+    <img src="images/live.webp" width="1920" height="1022" alt="" loading="lazy">
+    <button class="button dark" id="begin">Drop in</button>
+    <p class="call num" id="call" role="status"></p>
+  </div>
+  <div class="pick">
+    <div class="tabs" id="kinds" role="group" aria-label="Kind of trick"></div>
+    <div class="chips" id="chips" role="group" aria-label="Trick"></div>
+  </div>
+  <div class="deck">
+    <button class="button dark" id="drop" hidden>Go again</button>
+    <div class="tabs small" role="group" aria-label="Speed"><button data-pace=".25" aria-pressed="false">¼×</button><button data-pace=".5" aria-pressed="true">½×</button><button data-pace="1" aria-pressed="false">1×</button></div>
+    <button class="toggle" id="ghost" aria-pressed="true"><i></i>Goal pose</button>
+    <div class="tabs small" role="group" aria-label="Steer the robot"><button data-steer="-1" aria-label="Steer left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button><span>Steer</span><button data-steer="1" aria-label="Steer right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div>
+  </div>
+</div></section>
+
+<section id="tricks"><div class="wrap">
+  <div class="intro">
+    <h2>It learned to fly</h2>
+    <p class="lead">Every clip here is the trained robot riding in the simulator. It lands 31 of the 32 tricks it trained on. The backside cork 720 still wins.</p>
+  </div>
+  <div class="player" id="reel"></div>
+  <dl class="facts num" id="facts"></dl>
+  <div class="bar"><div class="tabs" role="group" aria-label="Kind of trick"></div></div>
+  <div class="grid"></div>
+</div></section>
+
+<section id="training"><div class="wrap">
+  <div class="intro">
+    <h2>From crashing<br>to riding away</h2>
+    <p class="lead" id="same"></p>
+  </div>
+  <div class="lab">
+  <div class="player" id="run"></div>
+  <div class="progress">
+    <div class="readout">
+      <div><h3>Clean runs across all 32 tricks</h3><p class="key"><span>Landed</span><span class="full">Clean: full turn, grab held, rode away</span></p></div>
+      <output class="num" id="result"></output>
+    </div>
+    <ol class="runs num"></ol>
+  </div>
+  </div>
+</div></section>
+
+<section id="method"><div class="wrap">
+  <div class="intro">
+    <h2>It practices in<br>its own imagination</h2>
+    <p class="lead">Instead of trial and error alone, the policy learns through a model of how the robot moves.</p>
+  </div>
+  <ol class="steps">
+    <li><h3>Ride</h3><p>The policy tries tricks in the simulator. Snow pushes on 27 points under the board, and sideways grip grows as the board tilts.</p></li>
+    <li><h3>Model</h3><p>A world model learns the robot’s dynamics from those attempts. The slope, rewards and falls are computed exactly, not learned.</p></li>
+    <li><h3>Improve</h3><p>The policy imagines the next 0.96 seconds and follows the gradient back through the model to a better action.</p></li>
+  </ol>
+</div></section>
+<footer><div class="wrap">
+  <p>Simulated in <a href="https://github.com/mujocolab/mjlab">mjlab</a> with MuJoCo Warp</p>
+  <p>Training follows <a href="https://supermimic.github.io/">SuperMimic</a></p>
+</div></footer>
+</main>
+
+<dialog aria-labelledby="name">
+  <header><h3 id="name"></h3>
+    <div class="tabs small" role="group" aria-label="Version"><button data-show="file">Learned</button><button data-show="target">Target</button></div>
+    <button data-go="-1" aria-label="Previous trick"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+    <button data-go="1" aria-label="Next trick"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+    <button data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </header>
+  <div class="player"></div>
+</dialog>
+
+<template id="player">
+  <div class="screen"><video muted loop playsinline preload="metadata"></video></div>
+  <div class="tools">
+    <button data-play aria-label="Play"><svg viewBox="0 0 24 24"><path class="go" d="M8 5v14l11-7z"/><path class="stop" d="M8 5v14M16 5v14"/></svg></button><input type="range" min="0" max="1" step="any" value="0" aria-label="Position in the video">
+    <button data-speed=".25" aria-label="Quarter speed">¼×</button><button data-speed=".5" aria-label="Half speed">½×</button><button data-speed="1" aria-label="Full speed">1×</button>
+    <button data-step="-1" aria-label="Back a frame" title="Back a frame"><svg viewBox="0 0 24 24"><path d="M18 6v12l-9-6zM6 6v12"/></svg></button><button data-step="1" aria-label="Forward a frame" title="Forward a frame"><svg viewBox="0 0 24 24"><path d="M6 6v12l9-6zM18 6v12"/></svg></button>
+    <a download aria-label="Save video" title="Save video"><svg viewBox="0 0 24 24"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg></a>
+  </div>
+</template>
+
+<script type="module">
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const make = (tag, html, cls = '') => Object.assign(document.createElement(tag), {innerHTML: html, className: cls});
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const {progress, tricks, reel, facts, same} = await (await fetch('clips.json', {cache: 'no-store'})).json();
+
+// The opening moves, unless less motion is wanted. The picture shows until the video plays.
+if (!calm) {
+  const video = $('.hero video');
+  video.onplaying = () => video.style.opacity = 1;
+  video.src = matchMedia('(max-width:600px)').matches ? 'hero-phone.mp4' : 'hero.mp4';
+  new IntersectionObserver(([e]) => e.isIntersecting ? video.play().catch(() => {}) : video.pause()).observe(video);
+}
+
+// Snowfall over the hero, only while it is on screen.
+if (!calm) {
+  const canvas = $('.hero canvas'), g = canvas.getContext('2d');
+  let w, h, flakes = [], frame = 0, before = 0;
+  const size = () => {
+    const d = Math.min(devicePixelRatio, 1.5);
+    w = canvas.clientWidth; h = canvas.clientHeight;
+    canvas.width = w * d; canvas.height = h * d; g.setTransform(d, 0, 0, d, 0, 0);
+    flakes = Array.from({length: Math.min(110, w / 11)}, () => {
+      const near = Math.random() ** 2;
+      return {x: Math.random() * w, y: Math.random() * h, r: .7 + 2.1 * near, v: 16 + 40 * near, a: .35 + .5 * near, p: Math.random() * 7};
+    });
+  };
+  const fall = now => {
+    const dt = Math.min((now - before) / 1000, .05); before = now;
+    g.clearRect(0, 0, w, h); g.fillStyle = '#fff';
+    for (const f of flakes) {
+      f.y += f.v * dt; f.x += (Math.sin(now / 2400 + f.p) * 9 + f.v * .25) * dt;
+      if (f.y > h + 4) { f.y = -4; f.x = Math.random() * w; }
+      if (f.x > w + 4) f.x = -4;
+      g.globalAlpha = f.a; g.beginPath(); g.arc(f.x, f.y, f.r, 0, 7); g.fill();
+    }
+    frame = requestAnimationFrame(fall);
+  };
+  new ResizeObserver(size).observe(canvas);
+  new IntersectionObserver(([e]) => {
+    cancelAnimationFrame(frame);
+    if (e.isIntersecting) { before = performance.now(); frame = requestAnimationFrame(fall); }
+  }).observe(canvas);
+}
+
+// slowed: how many times slower than real time the files are.
+function player(root, speed, slowed = 1) {
+  root.append($('#player').content.cloneNode(true));
+  const video = $('video', root);
+  const pace = v => {
+    video.defaultPlaybackRate = video.playbackRate = v * slowed;
+    $$('[data-speed]', root).forEach(b => b.setAttribute('aria-pressed', +b.dataset.speed === v));
+  };
+  $$('[data-speed]', root).forEach(b => b.onclick = () => pace(+b.dataset.speed));
+  $$('[data-step]', root).forEach(b => b.onclick = () => {
+    video.pause();
+    video.currentTime = Math.max(0, Math.min(video.duration, video.currentTime + b.dataset.step / 50));
+  });
+  const toggle = $('[data-play]', root), bar = $('input', root);
+  toggle.onclick = video.onclick = () => video.paused ? video.play() : video.pause();
+  video.onplay = video.onpause = () => {
+    root.classList.toggle('playing', !video.paused);
+    toggle.setAttribute('aria-label', video.paused ? 'Play' : 'Pause');
+  };
+  const progress = () => {
+    if (video.duration) bar.value = video.currentTime / video.duration;
+    bar.style.setProperty('--at', `${bar.value * 100}%`);
+    if (!video.paused) requestAnimationFrame(progress);
+  };
+  for (const event of ['play', 'seeked', 'loadedmetadata']) video.addEventListener(event, progress);
+  bar.oninput = () => { if (video.duration) video.currentTime = bar.value * video.duration; };
+  pace(speed);
+  let latest;
+  return {video, async show(file, name, play = !calm) {
+    latest = $('a', root).href = file;
+    video.setAttribute('aria-label', name);
+    // Load the whole clip, so that seeking also works on servers without range requests.
+    const clip = await (await fetch(file)).blob();
+    if (latest !== file) return;  // Another clip was picked meanwhile.
+    play ||= !video.paused;
+    URL.revokeObjectURL(video.src);
+    video.src = URL.createObjectURL(clip);
+    if (play && root.checkVisibility()) video.play().catch(() => {});
+  }};
+}
+
+// Plays only while it is on screen, until someone pauses it.
+function inline(root) {
+  const p = player(root, .5, 2);
+  let paused = calm, seen = false;
+  p.video.addEventListener('pause', () => { if (seen) paused = true; });
+  p.video.addEventListener('play', () => paused = false);
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) { seen = true; if (!paused) p.video.play().catch(() => {}); }
+    else { seen = false; p.video.pause(); }
+  }, {threshold: .3}).observe(p.video);
+  return p;
+}
+inline($('#reel')).show(reel.file, reel.name, false);
+$('#facts').append(...facts.map(([value, label]) => make('div', `<dt>${label}</dt><dd>${value}</dd>`)));
+
+// The live robot. Nothing heavy is loaded before someone wants to play.
+const call = $('#call');
+let chosen = 'bs_360_indy';
+const key = t => t.image.split('.')[0], kinds = [...new Set(tricks.map(t => t.group))];
+const showKind = kind => {
+  $$('#kinds button').forEach((b, i) => b.setAttribute('aria-pressed', kinds[i] === kind));
+  $('#chips').replaceChildren(...tricks.filter(t => t.group === kind).map(t => {
+    const b = make('button', t.name);
+    b.setAttribute('aria-pressed', key(t) === chosen);
+    b.onclick = () => {
+      chosen = key(t);
+      $$('#chips button').forEach(x => x.setAttribute('aria-pressed', x === b));
+      drop();
+    };
+    return b;
+  }));
+};
+for (const kind of kinds) {
+  const b = make('button', kind);
+  b.onclick = () => showKind(kind);
+  $('#kinds').append(b);
+}
+showKind(tricks.find(t => key(t) === chosen).group);
+let live, starting, pace = .5, shadowed = true, playing = false;
+const change = ({state, rider}) => {
+  const [spin = 0, flip = 0] = rider.turned || [], turns = Math.hypot(spin, flip);
+  const ended = state === 'clean' || state === 'landed';
+  const why = !rider.grabbed ? 'Landed, but missed the grab' : rider.error >= .15 ? 'Landed, but off on the turn' : 'Landed, but caught an edge';
+  const word = {clean: 'Clean landing', landed: why, fell: 'It fell'}[state] || '';
+  call.innerHTML = word + (ended ? `<small>${rider.airtime.toFixed(1)} s in the air${turns > .3 ? `, ${turns.toFixed(1)} turns` : ''}</small>` : '');
+};
+const begin = () => starting ??= (async () => {
+  $('#begin').hidden = true;
+  call.innerHTML = 'Loading the robot<progress max="1" value="0" aria-label="Loading"></progress>';
+  try {
+    const {start} = await import('./live/live.js');
+    live = await start($('#live canvas'), {change, progress: p => $('progress', call).value = p});
+    live.speed(pace);
+    live.ghost(shadowed);
+    live.drop(chosen);
+    $('#live').classList.add('on');
+    $('#drop').hidden = false;
+  } catch (error) {
+    console.error(error);
+    call.innerHTML = 'The live robot could not start here<small>The videos below show every trick</small>';
+  }
+})();
+const drop = () => live ? live.drop(chosen) : begin();
+$('#begin').onclick = $('#drop').onclick = drop;
+$$('[data-pace]').forEach(b => b.onclick = () => {
+  live?.speed(pace = +b.dataset.pace);
+  $$('[data-pace]').forEach(x => x.setAttribute('aria-pressed', x === b));
+});
+$('#ghost').onclick = e => {
+  shadowed = !shadowed;
+  e.currentTarget.setAttribute('aria-pressed', shadowed);
+  live?.ghost(shadowed);
+};
+const steer = way => {
+  live?.steer(way);
+  $$('[data-steer]').forEach(b => b.classList.toggle('on', +b.dataset.steer === way));
+};
+for (const b of $$('[data-steer]')) {
+  b.onpointerdown = e => { b.setPointerCapture(e.pointerId); steer(+b.dataset.steer); };
+  b.onpointerup = b.onpointercancel = () => steer(0);
+  b.oncontextmenu = e => e.preventDefault();
+  b.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); steer(+b.dataset.steer); } };
+  b.onkeyup = b.onblur = () => steer(0);
+}
+new IntersectionObserver(([e]) => playing = e.isIntersecting, {threshold: .25}).observe($('#play'));
+addEventListener('keydown', e => {
+  if (!live || !playing || $('dialog').open || e.metaKey || e.ctrlKey || e.altKey || e.target.tagName === 'INPUT') return;
+  if (e.key === 'ArrowLeft') steer(-1);
+  else if (e.key === 'ArrowRight') steer(1);
+  else if (e.key === ' ' && !/^(BUTTON|A)$/.test(e.target.tagName)) drop();
+  else return;
+  e.preventDefault();
+});
+
+addEventListener('keyup', e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') steer(0); });
+addEventListener('blur', () => steer(0));
+
+// Training
+$('#same').textContent = `The same ${same}, tried at ${progress.length} points in training.`;
+const run = inline($('#run'));
+const percent = r => Math.round(100 * r.clean / r.runs);
+const pick = (r, play) => {
+  run.show(r.file, `${same}, ${r.name}`, play);
+  $('#result').innerHTML = `<b>${percent(r)}%</b>clean at iteration ${r.step.toLocaleString('en')}`;
+  $$('.runs button').forEach((b, i) => b.setAttribute('aria-pressed', progress[i] === r));
+};
+for (const r of progress) {
+  const b = make('button', `<span style="--done:${percent(r)}%;--land:${100 * r.landed / r.runs}%"></span><small>${r.step.toLocaleString('en')}</small>`);
+  b.setAttribute('aria-label', `Iteration ${r.step}, ${r.landed} of ${r.runs} runs landed, ${r.clean} clean`);
+  b.onclick = () => pick(r, true);
+  const li = make('li', ''); li.append(b); $('.runs').append(li);
+}
+pick(progress.at(-1), false);
+
+// Tricks
+const dialog = $('dialog'), stage = player($('.player', dialog), .5, 2);
+let at = 0, version = 'file';
+const open = t => {
+  at = tricks.indexOf(t);
+  $('#name').textContent = t.name;
+  $$('[data-show]').forEach(b => b.setAttribute('aria-pressed', b.dataset.show === version));
+  stage.show(t[version], t.name, true);
+  if (!dialog.open) dialog.showModal();
+};
+$$('[data-show]').forEach(b => b.onclick = () => { version = b.dataset.show; open(tricks[at]); });
+const go = n => open(tricks[(at + n + tricks.length) % tricks.length]);
+const groups = [...new Set(tricks.map(t => t.group))];
+const showGroup = group => {
+  $$('.bar button').forEach((b, i) => b.setAttribute('aria-pressed', groups[i] === group));
+  $('.grid').replaceChildren(...tricks.filter(t => t.group === group).map(t => {
+    const b = make('button', `<span class="shot"><img src="images/${t.image}" width="960" height="960" loading="lazy" alt=""><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1v12l11-6z"/></svg></span><b>${t.name}</b><small>${t.clean} of ${t.runs} clean</small>`, 'trick');
+    b.onclick = () => { version = 'file'; open(t); };
+    return b;
+  }));
+};
+for (const group of groups) {
+  const b = make('button', group);
+  b.onclick = () => showGroup(group);
+  $('.bar .tabs').append(b);
+}
+showGroup(groups[0]);
+$$('[data-go]').forEach(b => b.onclick = () => go(+b.dataset.go));
+$('[data-close]').onclick = () => dialog.close();
+dialog.onclick = e => { if (e.target === dialog) dialog.close(); };
+dialog.onclose = () => stage.video.pause();
+dialog.onkeydown = e => {
+  if (e.target.type === 'range') return;
+  if (e.key === 'ArrowLeft') go(-1);
+  if (e.key === 'ArrowRight') go(1);
+};
+</script>
+</body>
+</html>
