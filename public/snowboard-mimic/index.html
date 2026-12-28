@@ -300,7 +300,7 @@ dialog svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5
 <section id="play"><div class="wrap">
   <div class="intro">
     <h2>Your turn</h2>
-    <p class="lead">This is the trained robot, running live in your browser. Pick a trick, drop in, then click it to give it a shove.</p>
+    <p class="lead">This is the trained policy, running live in your browser. Pick a trick, drop in, then click the humanoid to give it a shove.</p>
   </div>
   <div class="live" id="live">
     <canvas aria-label="Live simulation of the robot. Drag to look around, click the robot to shove it."></canvas>
@@ -322,7 +322,7 @@ dialog svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5
 <section id="tricks"><div class="wrap">
   <div class="intro">
     <h2>It learned to fly</h2>
-    <p class="lead">Every clip here is the trained robot riding in the simulator. It lands 31 of the 32 tricks it trained on.</p>
+    <p class="lead">Every clip here is the trained policy riding in the simulator. It lands 31 of the 32 tricks it trained on.</p>
   </div>
   <div class="player" id="reel"></div>
   <dl class="facts num" id="facts"></dl>
@@ -350,7 +350,7 @@ dialog svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5
 <section id="method"><div class="wrap">
   <div class="intro">
     <h2>It practices<br>in imagination</h2>
-    <p class="lead">A world model learns how the robot moves, then the policy trains inside it. Red is what it imagined, restarted from the real robot every 0.96 seconds.</p>
+    <p class="lead">A world model learns the dynamics, then the policy trains inside it. Red is what it imagined, restarted from the simulator every 0.96 seconds.</p>
   </div>
   <div class="player" id="dream"></div>
   <p class="key"><span class="real">Simulator</span><span class="dream">What the world model imagined</span></p>
@@ -542,7 +542,7 @@ const change = ({state, rider}) => {
 };
 const begin = () => starting ??= (async () => {
   $('#begin').hidden = true;
-  call.innerHTML = 'Loading the robot<progress max="1" value="0" aria-label="Loading"></progress>';
+  call.innerHTML = 'Loading the policy<progress max="1" value="0" aria-label="Loading"></progress>';
   try {
     const {start} = await import('./live/live.js?v=1798449339');
     live = await start($('#live canvas'), {change, progress: p => $('progress', call).value = p});
@@ -553,7 +553,7 @@ const begin = () => starting ??= (async () => {
     $('#drop').hidden = false;
   } catch (error) {
     console.error(error);
-    call.innerHTML = 'The live robot could not start here<small>The videos below show every trick</small>';
+    call.innerHTML = 'The live policy could not start here<small>The videos below show every trick</small>';
   }
 })();
 const drop = () => live ? live.drop(chosen) : begin();
