@@ -268,7 +268,7 @@ dialog svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5
 </style>
 </head>
 <body>
-<nav aria-label="Main"><a href="#top">SnowboardMimic</a><a href="#play">Play</a><a href="#tricks">Tricks</a><a href="#training">Training</a><a href="#method">Method</a></nav>
+<nav aria-label="Main"><a href="#top">SnowboardMimic</a><a href="#tricks">Tricks</a><a href="#play">Play</a><a href="#method">Method</a><a href="#training">Training</a></nav>
 <main id="top">
 <header class="hero">
   <picture>
@@ -297,6 +297,17 @@ dialog svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5
   </div>
 </section>
 
+<section id="tricks"><div class="wrap">
+  <div class="intro">
+    <h2>It learned to fly</h2>
+    <p class="lead">Every clip shows the trained policy controlling a Unitree G1 in the simulator. It lands 31 of the 32 tricks it trained on.</p>
+  </div>
+  <div class="player" id="reel"></div>
+  <dl class="facts num" id="facts"></dl>
+  <div class="bar"><div class="tabs" role="group" aria-label="Kind of trick"></div></div>
+  <div class="grid"></div>
+</div></section>
+
 <section id="play"><div class="wrap">
   <div class="intro">
     <h2>Your turn</h2>
@@ -319,15 +330,17 @@ dialog svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5
   </div>
 </div></section>
 
-<section id="tricks"><div class="wrap">
+<section id="method"><div class="wrap">
   <div class="intro">
-    <h2>It learned to fly</h2>
-    <p class="lead">Every clip shows the trained policy controlling a Unitree G1 in the simulator. It lands 31 of the 32 tricks it trained on.</p>
+    <h2>It practices<br>in imagination</h2>
   </div>
-  <div class="player" id="reel"></div>
-  <dl class="facts num" id="facts"></dl>
-  <div class="bar"><div class="tabs" role="group" aria-label="Kind of trick"></div></div>
-  <div class="grid"></div>
+  <div class="player" id="dream"></div>
+  <p class="key"><span class="real">Simulator</span><span class="dream">World model</span></p>
+  <ol class="steps">
+    <li><h3>Ride</h3><p>The policy attempts tricks in the simulator, and the world model is updated on those rollouts.</p></li>
+    <li><h3>Imagine</h3><p>The world model predicts the next 0.96 seconds (48 steps). By the end, the median error is 1.2° per joint and 15 cm in position.</p></li>
+    <li><h3>Improve</h3><p>Gradients flow back through the world model to update the policy, which then rides again.</p></li>
+  </ol>
 </div></section>
 
 <section id="training"><div class="wrap">
@@ -345,19 +358,6 @@ dialog svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5
     <ol class="runs num"></ol>
   </div>
   </div>
-</div></section>
-
-<section id="method"><div class="wrap">
-  <div class="intro">
-    <h2>It practices<br>in imagination</h2>
-  </div>
-  <div class="player" id="dream"></div>
-  <p class="key"><span class="real">Simulator</span><span class="dream">World model</span></p>
-  <ol class="steps">
-    <li><h3>Ride</h3><p>The policy attempts tricks in the simulator, and the world model is updated on those rollouts.</p></li>
-    <li><h3>Imagine</h3><p>The world model predicts the next 0.96 seconds (48 steps). By the end, the median error is 1.2° per joint and 15 cm in position.</p></li>
-    <li><h3>Improve</h3><p>Gradients flow back through the world model to update the policy, which then rides again.</p></li>
-  </ol>
 </div></section>
 
 <section id="references"><div class="wrap">
