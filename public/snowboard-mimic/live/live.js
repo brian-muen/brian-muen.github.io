@@ -1,7 +1,7 @@
 // Draws the live robot and runs it in step with the clock. The task itself is in sim.js.
-import * as T from './three.module.min.js?v=1798447129';
-import load from './mujoco.js?v=1798447129';
-import {Rider, park} from './sim.js?v=1798447129';
+import * as T from './three.module.min.js?v=1798447307';
+import load from './mujoco.js?v=1798447307';
+import {Rider, park} from './sim.js?v=1798447307';
 
 const STEP = .02, {PI} = Math, at = f => new URL(f, import.meta.url);
 const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
@@ -11,7 +11,7 @@ async function files(progress) {
   const list = {'robot.json': 46e3, 'policy.bin': 2.6e6, 'motions.bin': .5e6, 'meshes.bin': .5e6, 'mujoco.wasm': 10.1e6};
   const total = Object.values(list).reduce((a, b) => a + b); let done = 0;
   const [json, policy, motions, meshes, wasm] = await Promise.all(Object.keys(list).map(async name => {
-    const r = await fetch(at(name + '?v=1798447129'));
+    const r = await fetch(at(name + '?v=1798447307'));
     if (!r.ok) throw Error(`${name}: ${r.status}`);
     const counted = new TransformStream({transform(chunk, out) { progress(Math.min(1, (done += chunk.length) / total)); out.enqueue(chunk); }});
     return new Response(r.body.pipeThrough(counted)).arrayBuffer();
@@ -163,9 +163,9 @@ export async function start(canvas, {progress, change}) {
   const tick = () => {
     if (rest) return;
     if (shove && --shove === 0) rider.push.fill(0);
-    // Steer gently on the snow. In the air the policy needs its usual heading.
+    // Steer gently, and only until the wind-up for the jump. After that it costs the trick.
     const right = -Math.cos(view.azimuth * PI / 180) < 0 ? -1 : 1, way = turn * right;
-    const goal = rider.air > .1 ? 0 : way * (way > 0 ? .1 : .2);
+    const goal = rider.time > 1.5 ? 0 : way * (way > 0 ? .1 : .2);
     rider.aim += clamp(goal - rider.aim, -.012, .012);
     rider.step(); keep();
     if (rider.fallen) { rest = 2.2; say('fell'); }

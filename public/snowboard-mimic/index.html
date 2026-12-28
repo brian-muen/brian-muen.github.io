@@ -520,7 +520,7 @@ const begin = () => starting ??= (async () => {
   $('#begin').hidden = true;
   call.innerHTML = 'Loading the robot<progress max="1" value="0" aria-label="Loading"></progress>';
   try {
-    const {start} = await import('./live/live.js?v=1798447129');
+    const {start} = await import('./live/live.js?v=1798447307');
     live = await start($('#live canvas'), {change, progress: p => $('progress', call).value = p});
     live.speed(pace);
     live.ghost(shadowed);
