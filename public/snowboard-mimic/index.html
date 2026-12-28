@@ -292,7 +292,7 @@ dialog svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5
       <li><b></b><span>into the jump</span></li>
       <li><b>0°</b><span>off its axis</span></li>
       <li><b></b><span>in the air</span></li>
-      <li><b>Landed</b><span>and learned entirely in simulation</span></li>
+      <li><b>Landed</b><span>by a policy trained entirely in simulation</span></li>
     </ol>
   </div>
 </section>
@@ -322,7 +322,7 @@ dialog svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5
 <section id="tricks"><div class="wrap">
   <div class="intro">
     <h2>It learned to fly</h2>
-    <p class="lead">Every clip here is the trained policy riding in the simulator. It lands 31 of the 32 tricks it trained on.</p>
+    <p class="lead">Every clip shows the trained policy controlling a Unitree G1 in the simulator. It lands 31 of the 32 tricks it trained on.</p>
   </div>
   <div class="player" id="reel"></div>
   <dl class="facts num" id="facts"></dl>
@@ -350,14 +350,14 @@ dialog svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5
 <section id="method"><div class="wrap">
   <div class="intro">
     <h2>It practices<br>in imagination</h2>
-    <p class="lead">A world model learns the dynamics, then the policy trains inside it. Red is what it imagined, restarted from the simulator every 0.96 seconds.</p>
+    <p class="lead">A world model learns the dynamics of the G1, and the policy trains on its predictions. Red is the prediction, restarted from the simulator every 0.96 seconds.</p>
   </div>
   <div class="player" id="dream"></div>
-  <p class="key"><span class="real">Simulator</span><span class="dream">What the world model imagined</span></p>
+  <p class="key"><span class="real">Simulator</span><span class="dream">World model</span></p>
   <ol class="steps">
-    <li><h3>Ride</h3><p>The policy tries tricks in the simulator, where snow pushes on 27 points under the board.</p></li>
-    <li><h3>Imagine</h3><p>The world model predicts the next 0.96 seconds. It is typically within 1.2° at the joints and 15 cm in place.</p></li>
-    <li><h3>Improve</h3><p>The policy follows the gradient back through those imagined seconds to a better action, then rides again.</p></li>
+    <li><h3>Ride</h3><p>The policy attempts tricks in the simulator, where snow forces act on 27 points under the board.</p></li>
+    <li><h3>Imagine</h3><p>The world model predicts the next 0.96 seconds. By the end, the median error is 1.2° per joint and 15 cm in position.</p></li>
+    <li><h3>Improve</h3><p>Gradients flow back through the predicted seconds to update the policy, which then rides again.</p></li>
   </ol>
 </div></section>
 
