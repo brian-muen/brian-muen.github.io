@@ -103,6 +103,16 @@
    "runs": 4
   },
   {
+   "name": "Mute",
+   "group": "Straight air and grabs",
+   "file": "learned_mute.mp4?v=1798486331",
+   "target": "mute.mp4?v=1798486331",
+   "preview": "small_learned_mute.mp4?v=1798486331",
+   "image": "mute.webp",
+   "clean": 0,
+   "runs": 4
+  },
+  {
    "name": "Melon",
    "group": "Straight air and grabs",
    "file": "learned_melon.mp4?v=1798486331",
