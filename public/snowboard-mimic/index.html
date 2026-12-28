@@ -380,7 +380,6 @@ dialog svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5
   <div class="tools">
     <button data-play aria-label="Play"><svg viewBox="0 0 24 24"><path class="go" d="M8 5v14l11-7z"/><path class="stop" d="M8 5v14M16 5v14"/></svg></button><input type="range" min="0" max="1" step="any" value="0" aria-label="Position in the video">
     <button data-speed=".25" aria-label="Quarter speed">¼×</button><button data-speed=".5" aria-label="Half speed">½×</button><button data-speed="1" aria-label="Full speed">1×</button>
-    <button data-step="-1" aria-label="Back a frame" title="Back a frame"><svg viewBox="0 0 24 24"><path d="M18 6v12l-9-6zM6 6v12"/></svg></button><button data-step="1" aria-label="Forward a frame" title="Forward a frame"><svg viewBox="0 0 24 24"><path d="M6 6v12l9-6zM18 6v12"/></svg></button>
   </div>
 </template>
 
@@ -450,10 +449,6 @@ function player(root, speed, slowed = 1) {
     $$('[data-speed]', root).forEach(b => b.setAttribute('aria-pressed', +b.dataset.speed === v));
   };
   $$('[data-speed]', root).forEach(b => b.onclick = () => pace(+b.dataset.speed));
-  $$('[data-step]', root).forEach(b => b.onclick = () => {
-    video.pause();
-    video.currentTime = Math.max(0, Math.min(video.duration, video.currentTime + b.dataset.step / 50));
-  });
   const toggle = $('[data-play]', root), bar = $('input', root);
   toggle.onclick = video.onclick = () => video.paused ? video.play() : video.pause();
   video.onplay = video.onpause = () => {
