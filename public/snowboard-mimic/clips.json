@@ -418,14 +418,6 @@
   ]
  ],
  "same": "backflip",
- "flight": {
-  "count": 96,
-  "speed": 25,
-  "air": 1.3,
-  "takeoff": 0.273,
-  "landing": 0.742,
-  "version": 1798486331
- },
  "parts": {
   "count": 130,
   "starts": [

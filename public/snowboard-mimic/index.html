@@ -54,15 +54,9 @@ nav.stuck a[aria-current]:not(:first-child){background:#0b15260f}
 .actions{display:flex;justify-content:center;gap:12px;margin-top:28px}
 
 section{padding:96px 0}
-/* The section is taller than the screen; its stage stays put while the jump plays. */
-#jump{height:420vh;padding:0}
+/* The track is taller than the screen; its stage stays put while the pictures play. */
 .stage{position:sticky;top:0;height:100svh;overflow:hidden}
 .stage canvas{position:absolute;left:50%;top:43%;width:min(100vw,124svh);height:auto;transform:translate(-50%,-50%)}
-.trick-name{position:absolute;z-index:1;top:96px;left:0;right:0;text-align:center;font-size:17px;font-weight:500;color:var(--soft)}
-.beats li{position:absolute;z-index:1;inset:auto 0 6svh;text-align:center;opacity:0;transform:translateY(16px);transition:opacity 400ms var(--ease),transform 600ms var(--ease)}
-.beats li.on{opacity:1;transform:none}
-.beats b{display:block;font:600 clamp(48px,7vw,104px)/1 var(--display);letter-spacing:-.045em}
-.beats span{display:block;margin-top:8px;font-size:19px;line-height:28px;color:var(--soft)}
 #method{padding-bottom:0}
 .track{height:460vh}
 .track canvas{top:44%}
@@ -227,10 +221,7 @@ dialog svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5
   nav a{padding:0 10px}
   nav a:first-child{font-size:16px}
   nav a:last-child{display:none}
-  #jump{height:340vh}
   .stage canvas{width:150vw;top:46%}
-  .beats li{bottom:14svh}
-  .trick-name{top:80px}
   .track{height:380vh}
   .track canvas{width:138vw;top:42%}
   .lines{bottom:17svh}
@@ -271,7 +262,7 @@ dialog svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5
   .shot{border-radius:16px}
   dialog{padding:12px;border-radius:20px}
 }
-@media(prefers-reduced-motion:reduce){#jump{display:none}.track{height:auto;margin:0}.track .stage{position:static;height:auto;overflow:visible}.track canvas{position:static;display:block;margin:auto;transform:none;width:min(100%,900px)}.lines{position:static;padding:0 24px}.lines li{position:static;margin-bottom:12px;opacity:1;transform:none}.track .key{position:static}html{scroll-behavior:auto}dialog[open]{animation:none}*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.track{height:auto;margin:0}.track .stage{position:static;height:auto;overflow:visible}.track canvas{position:static;display:block;margin:auto;transform:none;width:min(100%,900px)}.lines{position:static;padding:0 24px}.lines li{position:static;margin-bottom:12px;opacity:1;transform:none}.track .key{position:static}html{scroll-behavior:auto}dialog[open]{animation:none}*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -290,19 +281,6 @@ dialog svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5
     <div class="actions"><a class="button" href="#play">Try it yourself</a><a class="button quiet" href="#tricks">Watch the tricks</a></div>
   </div>
 </header>
-
-<section id="jump" aria-label="One jump, played by scrolling">
-  <div class="stage">
-    <p class="trick-name">Frontside cork 720</p>
-    <canvas width="1280" height="800" role="img" aria-label="The robot rides in, takes off, spins twice off its axis, lands and rides away"></canvas>
-    <ol class="beats num" aria-hidden="true">
-      <li><b></b><span>into the jump</span></li>
-      <li><b>0°</b><span>off its axis</span></li>
-      <li><b></b><span>in the air</span></li>
-      <li><b>Landed</b><span>by a policy trained entirely in simulation</span></li>
-    </ol>
-  </div>
-</section>
 
 <section id="tricks" aria-label="Tricks"><div class="wrap">
   <dl class="facts num" id="facts"></dl>
@@ -401,7 +379,7 @@ dialog svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const make = (tag, html, cls = '') => Object.assign(document.createElement(tag), {innerHTML: html, className: cls});
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const {progress, tricks, facts, same, flight, parts} = await (await fetch('clips.json', {cache: 'no-store'})).json();
+const {progress, tricks, facts, same, parts} = await (await fetch('clips.json', {cache: 'no-store'})).json();
 
 // The menu turns to glass once the opening is behind it, and marks the section on screen.
 const nav = $('nav'), links = $$('a:not(:first-child)', nav);
@@ -590,7 +568,7 @@ for (const r of progress) {
 pick(progress.at(-1), false);
 
 // Tricks
-// Plays numbered pictures as a tall section scrolls past its pinned stage. at(share) runs on every change.
+// Plays numbered pictures as a tall track scrolls past its pinned stage. at(share) runs on every change.
 function scrub(section, folder, {count, version}, at) {
   const canvas = $('canvas', section), g = canvas.getContext('2d'), frames = [];
   let want = 0, now = -1, shown = 0, running = false;
@@ -635,16 +613,9 @@ if (calm) {
   image.src = `method/${String(Math.round(parts.starts[3] * parts.count) - 1).padStart(3, '0')}.webp?v=${parts.version}`;
 }
 
-// Scrolling plays one jump, and what comes into view rises gently.
+// Scrolling plays how the policy trains, and what comes into view rises gently.
 if (!calm) {
-  const beats = $$('.beats li'), copy = $('.hero-copy');
-  $('b', beats[0]).textContent = `${flight.speed} km/h`;
-  $('b', beats[2]).textContent = `${flight.air} s`;
-  const {takeoff, landing} = flight, starts = [0, takeoff, takeoff + .62 * (landing - takeoff), landing + .03];
-  scrub($('#jump'), 'scroll', flight, share => {
-    part(beats, starts, share);
-    $('b', beats[1]).textContent = `${Math.round(720 * Math.min(1, Math.max(0, (share - takeoff) / (landing - takeoff))))}°`;
-  });
+  const copy = $('.hero-copy');
   addEventListener('scroll', () => {
     const gone = Math.min(1, scrollY / innerHeight);
     copy.style.transform = `translateY(${gone * 22}svh)`;
