@@ -1,7 +1,7 @@
 // Draws the live robot and runs it in step with the clock. The task itself is in sim.js.
-import * as T from './three.module.min.js?v=1798449339';
-import load from './mujoco.js?v=1798449339';
-import {Rider, park} from './sim.js?v=1798449339';
+import * as T from './three.module.min.js?v=1798487792';
+import load from './mujoco.js?v=1798487792';
+import {Rider, park} from './sim.js?v=1798487792';
 
 const STEP = .02, {PI} = Math, at = f => new URL(f, import.meta.url);
 const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
@@ -11,7 +11,7 @@ async function files(progress) {
   const list = {'robot.json': 46e3, 'policy.bin': 2.6e6, 'motions.bin': .5e6, 'meshes.bin': .5e6, 'mujoco.wasm': 10.1e6};
   const total = Object.values(list).reduce((a, b) => a + b); let done = 0;
   const [json, policy, motions, meshes, wasm] = await Promise.all(Object.keys(list).map(async name => {
-    const r = await fetch(at(name + '?v=1798449339'));
+    const r = await fetch(at(name + '?v=1798487792'));
     if (!r.ok) throw Error(`${name}: ${r.status}`);
     const counted = new TransformStream({transform(chunk, out) { progress(Math.min(1, (done += chunk.length) / total)); out.enqueue(chunk); }});
     return new Response(r.body.pipeThrough(counted)).arrayBuffer();
@@ -221,7 +221,7 @@ export async function start(canvas, {progress, change}) {
     shove = 6;
   };
   // Drag to look around. Click the robot to shove it away from that side.
-  const ray = new T.Raycaster(); let drag = null;
+  const marks = [], ray = new T.Raycaster(); let drag = null;
   canvas.onpointerdown = e => { drag = {x: e.clientX, y: e.clientY, moved: false}; canvas.setPointerCapture(e.pointerId); };
   canvas.onpointermove = e => {
     if (!drag) return;
@@ -246,10 +246,20 @@ export async function start(canvas, {progress, change}) {
     speed(v) { speed = v; }, run,
     ghost(on) { ghost.group.visible = on; keep(); keep(); },
     // Draws one recorded state, for filming; other is shown as a red shadow: imagined, not the target.
-    pose(qpos, other) {
+    // trail holds more red poses, each with its strength.
+    pose(qpos, other, trail = []) {
       ghost.tint.color.set(0xff4b4b); ghost.tint.emissive.set(0x9c1414);
       ghost.group.visible = false;
       rider.data.qpos.set(qpos); rider.mj.mj_forward(rider.model, rider.data); keep(); keep();
+      while (marks.length < trail.length) { const m = shadow(bodies); m.tint.color.set(0xff4b4b); m.tint.emissive.set(0x9c1414); marks.push(m); scene.add(m.group); }
+      marks.forEach((m, i) => {
+        m.group.visible = i < trail.length;
+        if (!m.group.visible) return;
+        aim.qpos.set(trail[i][0]); rider.mj.mj_kinematics(rider.model, aim); m.tint.opacity = trail[i][1];
+        for (const [id, g] of m.bodies) { const p = 3 * id, o = 4 * id, {xpos: x, xquat: w} = aim; g.position.set(x[p], x[p + 1], x[p + 2]); g.quaternion.set(w[o + 1], w[o + 2], w[o + 3], w[o]); }
+      });
+      // Wide shots need the robot's shadow far from the middle too.
+      if (view.center) { const far = Math.max(1.6, view.distance); Object.assign(sun.shadow.camera, {left: -far, right: far, top: far, bottom: -far, near: .1, far: 30}); sun.shadow.camera.updateProjectionMatrix(); }
       if (other) { aim.qpos.set(other); rider.mj.mj_kinematics(rider.model, aim); save(aimBefore, aimAfter, aim); save(aimBefore, aimAfter, aim); ghost.group.visible = true; }
       draw(1);
     },

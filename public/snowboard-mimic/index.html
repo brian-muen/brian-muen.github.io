@@ -6,7 +6,7 @@
 <title>SnowboardMimic</title>
 <meta name="description" content="SnowboardMimic teaches a Unitree G1 humanoid 31 snowboard tricks in simulation.">
 <meta name="theme-color" content="#0a1535">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M5 12c3 6 19 14 23 11' fill='none' stroke='%2331d6b1' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="/favicon-11.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600&display=swap">
@@ -63,6 +63,13 @@ section{padding:96px 0}
 .beats li.on{opacity:1;transform:none}
 .beats b{display:block;font:600 clamp(48px,7vw,104px)/1 var(--display);letter-spacing:-.045em}
 .beats span{display:block;margin-top:8px;font-size:19px;line-height:28px;color:var(--soft)}
+#method{padding-bottom:0}
+.track{height:460vh}
+.track canvas{top:44%}
+.lines{position:absolute;z-index:1;inset:auto 24px 13svh}
+.lines li{position:absolute;inset:auto 0 0;max-width:640px;margin:auto;font-size:21px;line-height:30px;font-weight:500;letter-spacing:-.012em;text-align:center;text-wrap:balance;opacity:0;transform:translateY(12px);transition:opacity 300ms var(--ease),transform 500ms var(--ease)}
+.lines li.on{opacity:1;transform:none}
+.track .key{position:absolute;z-index:1;inset:auto 0 6svh}
 /* Added by the script, so nothing is hidden without it. */
 .rise{opacity:0;transform:translateY(28px)}
 .rise.in{opacity:1;transform:none;transition:opacity 900ms var(--ease) var(--wait,0ms),transform 900ms var(--ease) var(--wait,0ms)}
@@ -150,32 +157,36 @@ section .player{margin-top:24px}
 .runs button[aria-pressed=true] span::before{background:#bccadb}
 .runs button[aria-pressed=true] span::after{background:var(--mint)}
 
-.bar{display:flex;justify-content:center;margin-top:80px}
+.bar{display:flex;justify-content:center;gap:8px;margin-top:72px}
 .tabs{display:flex;gap:4px;min-width:0;padding:4px;background:var(--lift);overflow-x:auto;scrollbar-width:none;border-radius:24px}
 .tabs button{flex:none;height:40px;padding:0 16px;border-radius:20px;font-size:15px;font-weight:500;color:var(--soft);transition:background-color 150ms var(--ease),color 150ms var(--ease)}
 .tabs button:hover{color:var(--ink)}
 .tabs [aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px #0b15261f}
 .tabs button:focus-visible{outline-offset:-2px}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 20px;margin-top:32px}
-.shot{display:block;position:relative;overflow:hidden;border-radius:20px}
-.shot img{aspect-ratio:1;object-fit:cover;transition:transform 500ms var(--ease)}
-.trick:hover img{transform:scale(1.04)}
+/* One strip of all tricks that rolls sideways and never ends. */
+.rail{display:flex;margin:28px 0 0;padding:4px 0;list-style:none;overflow-x:auto;scrollbar-width:none;cursor:grab;user-select:none}
+.rail::-webkit-scrollbar{display:none}
+.rail.held{cursor:grabbing}
+.rail li{flex:none;width:300px;padding:0 10px}
+.rail .trick{width:100%;cursor:inherit}
+#roll{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--lift);color:var(--soft);transition:color 150ms var(--ease)}
+#roll:hover{color:var(--ink)}
+#roll svg{width:14px;height:14px;fill:currentColor}
+#roll .play,.still #roll .pause{display:none}
+.still #roll .play{display:block}
+.shot{display:block;position:relative;overflow:hidden;border-radius:20px;background:#f1f5f9}
+.shot img,.shot video{aspect-ratio:1;object-fit:cover;mix-blend-mode:multiply}
+.shot.moves img{opacity:0}
+.shot video{position:absolute;inset:0;opacity:0}
+.shot video.on{opacity:1}
 .trick:focus-visible{border-radius:20px}
 .shot svg{position:absolute;z-index:1;right:12px;bottom:12px;width:36px;height:36px;padding:11px 10px 11px 12px;border-radius:50%;fill:#fff;background:var(--ink);opacity:0;transition:opacity 200ms var(--ease)}
 .trick:hover svg,.trick:focus-visible svg{opacity:1}
 .trick{text-align:center}
-.trick b{display:block;margin-top:4px;font-size:16px;line-height:24px;font-weight:500}
+.trick b{display:block;margin-top:14px;font-size:16px;line-height:24px;font-weight:500}
 .trick small{display:block;font-size:14px;line-height:20px;color:var(--soft)}
 
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:64px}
-.steps li{padding:0 40px}
-.steps li:first-child{padding-left:0}
-.steps li:last-child{padding-right:0}
-.steps li+li{border-left:1px solid var(--line)}
-.steps h3{font:600 24px/32px var(--display);letter-spacing:-.025em}
-.steps p{margin-top:12px;font-size:16px;line-height:26px;color:var(--soft)}
 
-#method .player{width:min(800px,100%);margin-inline:auto}
 #method .key{justify-content:center;margin-top:16px;font-size:15px;color:var(--soft)}
 .key .real::before{background:#8b929c}
 .key .dream::before{background:#ff4b4b}
@@ -207,11 +218,7 @@ dialog header button:hover{background:var(--lift);color:var(--ink)}
 dialog svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 
 @media(max-width:900px){
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .lab{grid-template-columns:minmax(0,1fr);gap:40px}
-  .steps{grid-template-columns:minmax(0,1fr)}
-  .steps li,.steps li:first-child,.steps li:last-child{padding:28px 0}
-  .steps li+li{border-left:0;border-top:1px solid var(--line)}
 }
 @media(max-width:600px){
   .wrap{width:calc(100% - 32px)}
@@ -224,6 +231,11 @@ dialog svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5
   .stage canvas{width:150vw;top:46%}
   .beats li{bottom:14svh}
   .trick-name{top:80px}
+  .track{height:380vh}
+  .track canvas{width:138vw;top:42%}
+  .lines{bottom:17svh}
+  .lines li{font-size:18px;line-height:26px}
+  .track .key{bottom:9svh}
   #play{padding-top:88px}
   .live{width:auto;height:min(108vw,54svh);margin-inline:-16px}
   .chips{min-height:128px}
@@ -240,7 +252,6 @@ dialog svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5
   .facts dd{font-size:30px}
   .facts dt{font-size:13px;line-height:18px}
   .progress{margin-top:40px}
-  .steps{margin-top:24px}
   .papers a{grid-template-columns:minmax(0,1fr)}
   .tools input{flex-basis:calc(100% - 48px);margin-right:0}
   .readout{flex-direction:column;align-items:start;gap:16px}
@@ -254,11 +265,13 @@ dialog svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5
   .runs small{white-space:nowrap}
   .runs li:last-child small{display:flex;justify-content:flex-end}
   .runs li:not(:first-child,:last-child) small{visibility:hidden}
-  .grid{gap:28px 12px;margin-top:24px}
+  .rail{margin-top:20px}
+  .rail li{width:232px;padding:0 6px}
+  #roll{display:none}
   .shot{border-radius:16px}
   dialog{padding:12px;border-radius:20px}
 }
-@media(prefers-reduced-motion:reduce){#jump{display:none}html{scroll-behavior:auto}dialog[open]{animation:none}*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){#jump{display:none}.track{height:auto;margin:0}.track .stage{position:static;height:auto;overflow:visible}.track canvas{position:static;display:block;margin:auto;transform:none;width:min(100%,900px)}.lines{position:static;padding:0 24px}.lines li{position:static;margin-bottom:12px;opacity:1;transform:none}.track .key{position:static}html{scroll-behavior:auto}dialog[open]{animation:none}*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -293,9 +306,10 @@ dialog svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5
 
 <section id="tricks" aria-label="Tricks"><div class="wrap">
   <dl class="facts num" id="facts"></dl>
-  <div class="bar"><div class="tabs" role="group" aria-label="Kind of trick"></div></div>
-  <div class="grid"></div>
-</div></section>
+  <div class="bar"><div class="tabs" role="group" aria-label="Kind of trick"></div><button id="roll" aria-label="Pause"><svg viewBox="0 0 14 14" aria-hidden="true"><path class="play" d="M3 1v12l10-6z"/><path class="pause" d="M3 1h3v12H3zM8 1h3v12H8z"/></svg></button></div>
+</div>
+  <ul class="rail"></ul>
+</section>
 
 <section id="play"><div class="wrap">
   <div class="intro">
@@ -319,18 +333,23 @@ dialog svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5
   </div>
 </div></section>
 
-<section id="method"><div class="wrap">
-  <div class="intro">
+<section id="method">
+  <div class="wrap intro">
     <h2>It practices<br>in imagination</h2>
   </div>
-  <div class="player" id="dream"></div>
-  <p class="key"><span class="real">Simulator</span><span class="dream">World model</span></p>
-  <ol class="steps">
-    <li><h3>Ride</h3><p>The policy attempts tricks in the simulator, and the world model is updated on those rollouts.</p></li>
-    <li><h3>Imagine</h3><p>The world model predicts the next 0.96 seconds (48 steps). By the end, the median error is 1.2° per joint and 15 cm in position.</p></li>
-    <li><h3>Improve</h3><p>Gradients flow back through the world model to update the policy, which then rides again.</p></li>
-  </ol>
-</div></section>
+  <div class="track">
+    <div class="stage">
+      <canvas width="1280" height="800" role="img" aria-label="The humanoid rides a backflip in the simulator. The world model predicts the next 48 steps in red, the simulator plays the same steps, and gradients run back along the prediction."></canvas>
+      <ol class="lines">
+        <li>The policy attempts tricks in the simulator, and the world model is updated on those rollouts.</li>
+        <li>The world model predicts the next 0.96 seconds (48 steps).</li>
+        <li>After 48 steps, the median error is 1.1° per joint and 6.5 cm in position.</li>
+        <li>Gradients flow back through the world model to update the policy.</li>
+      </ol>
+      <p class="key"><span class="real">Simulator</span><span class="dream">World model</span></p>
+    </div>
+  </div>
+</section>
 
 <section id="training"><div class="wrap">
   <div class="intro">
@@ -382,7 +401,7 @@ dialog svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const make = (tag, html, cls = '') => Object.assign(document.createElement(tag), {innerHTML: html, className: cls});
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const {progress, tricks, dream, facts, same, flight} = await (await fetch('clips.json', {cache: 'no-store'})).json();
+const {progress, tricks, facts, same, flight, parts} = await (await fetch('clips.json', {cache: 'no-store'})).json();
 
 // The menu turns to glass once the opening is behind it, and marks the section on screen.
 const nav = $('nav'), links = $$('a:not(:first-child)', nav);
@@ -521,7 +540,7 @@ const begin = () => starting ??= (async () => {
   $('#begin').hidden = true;
   call.innerHTML = 'Loading the policy<progress max="1" value="0" aria-label="Loading"></progress>';
   try {
-    const {start} = await import('./live/live.js?v=1798449339');
+    const {start} = await import('./live/live.js?v=1798487792');
     live = await start($('#live canvas'), {change, progress: p => $('progress', call).value = p});
     live.speed(pace);
     live.ghost(shadowed);
@@ -570,49 +589,69 @@ for (const r of progress) {
 }
 pick(progress.at(-1), false);
 
-inline($('#dream')).show(dream.file, dream.name, false);
-
 // Tricks
-// Scrolling plays one jump, and what comes into view rises gently.
-if (!calm) {
-  const jump = $('#jump'), canvas = $('canvas', jump), g = canvas.getContext('2d'), beats = $$('.beats li'), copy = $('.hero-copy');
-  const frames = Array.from({length: flight.count}, (_, i) => {
-    const image = new Image();
-    image.onload = () => { image.ready = true; if (i === drawn.want) paint(i); };
-    image.src = `scroll/${String(i).padStart(3, '0')}.webp?v=${flight.version}`;
-    return image;
-  });
-  const drawn = {want: 0, now: -1};
+// Plays numbered pictures as a tall section scrolls past its pinned stage. at(share) runs on every change.
+function scrub(section, folder, {count, version}, at) {
+  const canvas = $('canvas', section), g = canvas.getContext('2d'), frames = [];
+  let want = 0, now = -1, shown = 0, running = false;
   const paint = i => {
-    drawn.want = i;
+    want = i;
     // Until everything has loaded, show the closest picture there is.
-    for (let d = 0; d < frames.length; d++) for (const k of [i - d, i + d]) if (frames[k]?.ready) {
-      if (k !== drawn.now) { g.drawImage(frames[k], 0, 0); drawn.now = k; }
+    for (let d = 0; d < count; d++) for (const k of [i - d, i + d]) if (frames[k]?.ready) {
+      if (k !== now) { g.drawImage(frames[k], 0, 0); now = k; }
       return;
     }
   };
-  $('b', beats[0]).textContent = `${flight.speed} km/h`;
-  $('b', beats[2]).textContent = `${flight.air} s`;
-  const {takeoff, landing} = flight, middle = takeoff + .62 * (landing - takeoff);
-  const starts = [0, takeoff, middle, landing + .03, 2];
-  let shown = 0, running = false;
   const place = () => {
-    const box = jump.getBoundingClientRect(), goal = Math.min(1, Math.max(0, -box.top / (box.height - innerHeight)));
+    const box = section.getBoundingClientRect(), goal = Math.min(1, Math.max(0, -box.top / (box.height - innerHeight)));
     shown += (goal - shown) * .18;
     if (Math.abs(goal - shown) < .0005) shown = goal;
-    paint(Math.round(shown * (frames.length - 1)));
-    beats.forEach((b, i) => b.classList.toggle('on', shown >= starts[i] && shown < starts[i + 1]));
-    $('b', beats[1]).textContent = `${Math.round(720 * Math.min(1, Math.max(0, (shown - takeoff) / (landing - takeoff))))}°`;
-    const gone = Math.min(1, scrollY / innerHeight);
-    copy.style.transform = `translateY(${gone * 22}svh)`;
-    copy.style.opacity = 1 - 1.6 * gone;
+    paint(Math.round(shown * (count - 1)));
+    at(shown);
     running = shown !== goal;
     if (running) requestAnimationFrame(place);
   };
   const wake = () => { if (!running) { running = true; requestAnimationFrame(place); } };
+  // The pictures load when the section is two screens away.
+  new IntersectionObserver(([e], self) => {
+    if (!e.isIntersecting) return;
+    self.disconnect();
+    for (let i = 0; i < count; i++) {
+      const image = frames[i] = new Image();
+      image.onload = () => { image.ready = true; paint(want); };
+      image.src = `${folder}/${String(i).padStart(3, '0')}.webp?v=${version}`;
+    }
+  }, {rootMargin: '200% 0px'}).observe(section);
   addEventListener('scroll', wake, {passive: true});
   addEventListener('resize', wake);
   wake();
+}
+// The line that belongs to a share of the way.
+const part = (list, starts, share) => list.forEach((el, i) => el.classList.toggle('on', share >= starts[i] && share < (starts[i + 1] ?? 2)));
+
+if (calm) {
+  const image = new Image();
+  image.onload = () => $('.track canvas').getContext('2d').drawImage(image, 0, 0);
+  image.src = `method/${String(Math.round(parts.starts[3] * parts.count) - 1).padStart(3, '0')}.webp?v=${parts.version}`;
+}
+
+// Scrolling plays one jump, and what comes into view rises gently.
+if (!calm) {
+  const beats = $$('.beats li'), copy = $('.hero-copy');
+  $('b', beats[0]).textContent = `${flight.speed} km/h`;
+  $('b', beats[2]).textContent = `${flight.air} s`;
+  const {takeoff, landing} = flight, starts = [0, takeoff, takeoff + .62 * (landing - takeoff), landing + .03];
+  scrub($('#jump'), 'scroll', flight, share => {
+    part(beats, starts, share);
+    $('b', beats[1]).textContent = `${Math.round(720 * Math.min(1, Math.max(0, (share - takeoff) / (landing - takeoff))))}°`;
+  });
+  addEventListener('scroll', () => {
+    const gone = Math.min(1, scrollY / innerHeight);
+    copy.style.transform = `translateY(${gone * 22}svh)`;
+    copy.style.opacity = 1 - 1.6 * gone;
+  }, {passive: true});
+  const lines = $$('.lines li');
+  scrub($('.track'), 'method', parts, share => part(lines, parts.starts, share));
 
   const count = b => {
     const end = parseInt(b.textContent), from = performance.now();
@@ -634,7 +673,7 @@ if (!calm) {
   const chart = $('.progress');
   chart.classList.add('flat');
   $$('.runs li').forEach((li, i) => li.style.setProperty('--wait', `${i * 50}ms`));
-  for (const el of $$('.intro, .live, .pick, #facts, .bar, .progress, main .player, .steps li, #references h2, .papers li')) {
+  for (const el of $$('.intro, .live, .pick, #facts, .bar, .rail, .progress, main .player, #references h2, .papers li')) {
     const row = [...el.parentElement.children].indexOf(el);
     if (el.tagName === 'LI') el.style.setProperty('--wait', `${row * 90}ms`);
     el.classList.add('rise');
@@ -654,20 +693,92 @@ const open = t => {
 $$('[data-show]').forEach(b => b.onclick = () => { version = b.dataset.show; open(tricks[at]); });
 const go = n => open(tricks[(at + n + tricks.length) % tricks.length]);
 const groups = [...new Set(tricks.map(t => t.group))];
-const showGroup = group => {
-  $$('.bar button').forEach((b, i) => b.setAttribute('aria-pressed', groups[i] === group));
-  $('.grid').replaceChildren(...tricks.filter(t => t.group === group).map(t => {
-    const b = make('button', `<span class="shot"><img src="images/${t.image}" width="960" height="960" loading="lazy" alt=""><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1v12l11-6z"/></svg></span><b>${t.name}</b><small>${t.clean} of ${t.runs} clean</small>`, 'trick');
-    b.onclick = () => { version = 'file'; open(t); };
-    return b;
-  }));
-};
-for (const group of groups) {
-  const b = make('button', group);
-  b.onclick = () => showGroup(group);
-  $('.bar .tabs').append(b);
+// The strip holds every trick twice, so it can go around without an end.
+const rail = $('.rail'), section = $('#tricks');
+const preview = new IntersectionObserver(list => {
+  for (const {target: li, isIntersecting} of list) {
+    const video = $('video', li);
+    if (!isIntersecting) { video.pause(); continue; }
+    if (section.classList.contains('still')) continue;
+    if (!video.src) video.src = li.dataset.clip;
+    video.play().catch(() => {});
+  }
+});
+for (const copy of [0, 1]) for (const t of tricks) {
+  const li = make('li', ''), b = make('button', `<span class="shot"><img src="images/${t.image}" width="960" height="960" loading="lazy" draggable="false" alt=""><video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1v12l11-6z"/></svg></span><b>${t.name}</b><small>${t.clean} of ${t.runs} clean</small>`, 'trick');
+  $('video', b).muted = true;
+  $('video', b).onplaying = e => { e.target.classList.add('on'); $('.shot', b).classList.add('moves'); };
+  b.onclick = () => { if (moved < 6) { version = 'file'; open(t); } };
+  li.dataset.clip = t.preview;
+  if (copy) { li.setAttribute('aria-hidden', 'true'); b.tabIndex = -1; }
+  li.append(b); rail.append(li);
 }
-showGroup(groups[0]);
+// x is where the strip is, in pixels; goal is where a button sends it.
+let x = 0, goal = null, moved = 0, hold = null, over = false, visible = false, last = 0, shownGroup;
+const lap = () => rail.children[tricks.length].offsetLeft - rail.children[0].offsetLeft;
+const inset = () => Math.max(6, (innerWidth - 1240) / 2 - 10);
+const tabs = groups.map(group => {
+  const b = make('button', group);
+  b.onclick = () => {
+    const full = lap(), li = rail.children[tricks.findIndex(t => t.group === group)];
+    x = rail.scrollLeft;
+    goal = li.offsetLeft - rail.children[0].offsetLeft - inset();
+    if (goal < 0) goal += full;
+  };
+  $('.bar .tabs').append(b);
+  return b;
+});
+const roll = now => {
+  if (!visible) return;
+  requestAnimationFrame(roll);
+  const dt = Math.min(now - last, 50), full = lap(); last = now;
+  // Someone scrolled it by hand.
+  if (Math.abs(rail.scrollLeft - x) > 1.5) { x = rail.scrollLeft; goal = null; }
+  if (goal !== null) {
+    x += (goal - x) * (calm ? 1 : 1 - Math.exp(-dt / 130));
+    if (Math.abs(goal - x) < .6) { x = goal; goal = null; }
+  } else if (!hold && !over && !dialog.open && !section.classList.contains('still')) x += dt * .03;
+  if (goal === null && !hold) x = x >= full ? x - full : x < 1 ? x + full : x;
+  rail.scrollLeft = x;
+  const step = full / tricks.length, group = tricks[Math.floor((x + inset() + step / 2) / step) % tricks.length].group;
+  if (goal === null && group !== shownGroup) {
+    shownGroup = group;
+    tabs.forEach((b, i) => b.setAttribute('aria-pressed', groups[i] === group));
+    const b = tabs[groups.indexOf(group)], row = b.parentElement;
+    row.scrollTo({left: b.offsetLeft - row.offsetLeft - (row.clientWidth - b.offsetWidth) / 2, behavior: calm ? 'auto' : 'smooth'});
+  }
+};
+new IntersectionObserver(([e]) => {
+  const start = e.isIntersecting && !visible;
+  visible = e.isIntersecting;
+  if (start) { last = performance.now(); requestAnimationFrame(roll); }
+}).observe(rail);
+rail.onpointerenter = e => { if (e.pointerType === 'mouse') over = true; };
+rail.onpointerleave = () => over = false;
+rail.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) over = true; });
+rail.addEventListener('focusout', () => over = rail.matches(':hover'));
+// Touch scrolls by itself; the mouse drags.
+rail.onpointerdown = e => { moved = 0; goal = null; x = rail.scrollLeft; hold = {id: e.pointerId, from: e.clientX, at: x, mouse: e.pointerType === 'mouse'}; };
+addEventListener('pointermove', e => {
+  if (!hold?.mouse || e.pointerId !== hold.id) return;
+  moved = Math.max(moved, Math.abs(e.clientX - hold.from));
+  if (moved < 6) return;
+  rail.classList.add('held');
+  const full = lap();
+  let to = hold.at + hold.from - e.clientX;
+  if (to < 1) { to += full; hold.at += full; } else if (to >= full) { to -= full; hold.at -= full; }
+  rail.scrollLeft = x = to;
+});
+for (const end of ['pointerup', 'pointercancel']) addEventListener(end, () => { hold = null; rail.classList.remove('held'); });
+const still = on => {
+  section.classList.toggle('still', on);
+  $('#roll').setAttribute('aria-label', on ? 'Play' : 'Pause');
+  if (on) $$('video', rail).forEach(v => v.pause());
+  // Watching again reports every card once, which starts the ones on screen.
+  else { preview.disconnect(); for (const li of rail.children) preview.observe(li); }
+};
+$('#roll').onclick = () => still(!section.classList.contains('still'));
+still(calm);
 $$('[data-go]').forEach(b => b.onclick = () => go(+b.dataset.go));
 $('[data-close]').onclick = () => dialog.close();
 dialog.onclick = e => { if (e.target === dialog) dialog.close(); };
