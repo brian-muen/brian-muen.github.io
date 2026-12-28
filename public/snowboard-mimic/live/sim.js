@@ -13,6 +13,7 @@ const rotate = (q, o, x, y, z, out) => {
   out[0] = x + w * tx + b * tz - c * ty; out[1] = y + w * ty + c * tx - a * tz; out[2] = z + w * tz + a * ty - b * tx;
   return out;
 };
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const multiply = (a, b) => [
   a[0] * b[0] - a[1] * b[1] - a[2] * b[2] - a[3] * b[3], a[0] * b[1] + a[1] * b[0] + a[2] * b[3] - a[3] * b[2],
   a[0] * b[2] - a[1] * b[3] + a[2] * b[0] + a[3] * b[1], a[0] * b[3] + a[1] * b[2] - a[2] * b[1] + a[3] * b[0]];
@@ -81,6 +82,7 @@ export class Rider {
     this.parts = Object.entries(PARTS).map(([name, r]) => [id(O.mjOBJ_GEOM, `${name}_collision`), r]);
     this.hands = ['left', 'right'].map(side => id(O.mjOBJ_GEOM, `${side}_hand_collision`));
     this.ankle = id(O.mjOBJ_BODY, 'right_ankle_roll_link');
+    this.exposed = this.meta.drag.map(({body, ...link}) => ({...link, body: id(O.mjOBJ_BODY, body)}));
     this.obs = new Float32Array(614); this.action = new Float32Array(J);
     this.push = [0, 0, 0];
     this.halfLane = 3.5;
@@ -103,7 +105,7 @@ export class Rider {
 
   start() {
     Object.assign(this, {time: 0, air: 0, ground: 0, spin: 0, flip: 0, landed: false, since: 0, held: 0, fallen: false, done: false,
-      error: 0, bad: false, force: 0, airtime: 0, top: 0});
+      error: 0, align: 0, bad: false, force: 0, airtime: 0, top: 0});
     this.action.fill(0); this.history = null;
     this.mj.mj_forward(this.model, this.data);
   }
@@ -146,9 +148,8 @@ export class Rider {
     const {mj, model, data: d, meta} = this;
     this.action.set(this.policy.run(this.observe()));
     this.time += DT * SUBSTEPS;
-    const ctrl = d.ctrl;
-    this.motor.forEach((j, i) => ctrl[i] = meta.default[j] + meta.scale[j] * this.action[j]);
     for (let k = 0; k < SUBSTEPS; k++) {
+      this.drive();
       mj.mj_step1(model, d);
       this.snow();
       mj.mj_step2(model, d);
@@ -156,7 +157,18 @@ export class Rider {
     this.judge();
   }
 
-  // Forces of the snow on the board, as in snow.py, and drag on the pelvis.
+  // Motor torques with Unitree's torque-speed curves, as in motors.py.
+  drive() {
+    const {meta, action, data: {ctrl, qpos, qvel}} = this;
+    this.motor.forEach((j, i) => {
+      const [stiffness, damping, drive, brake, knee, top] = meta.motors[i], v = qvel[6 + j];
+      const torque = stiffness * (meta.default[j] + meta.scale[j] * action[j] - qpos[7 + j]) - damping * v;
+      const limit = (torque * v > 0 ? drive : brake) * clamp((top - abs(v)) / (top - knee), 0, 1);
+      ctrl[i] = clamp(torque, -limit, limit);
+    });
+  }
+
+  // Forces of the snow on the board, as in snow.py, and air drag on the robot's links.
   snow() {
     const {meta, data: d, board: B, pelvis: P} = this;
     const xpos = d.xpos, xquat = d.xquat, com = d.xipos, cvel = d.cvel, f = d.xfrc_applied, origin = d.subtree_com;
@@ -178,29 +190,51 @@ export class Rider {
       const rx = x - com[b], ry = y - com[b + 1], rz = z - com[b + 2];
       const vx = v[0] + wy * rz - wz * ry, vy = v[1] + wz * rx - wx * rz, vz = v[2] + wx * ry - wy * rx;
       const fn = meta.area[i] * clamp(4e7 * depth * depth / (depth + .3) - 5000 * (vx * nx + vy * ny + vz * l), 0, 9e5);
-      total += fn; hits.push([i, nx, ny, l, rx, ry, rz, vx, vy, vz, fn]);
+      total += fn; hits.push({i, n: [nx, ny, l], r: [rx, ry, rz], v: [vx, vy, vz], fn, depth});
     }
-    let fx = 0, fy = 0, fz = 0, tx = 0, ty = 0, tz = 0;
-    const lo = sin(2 * PI / 180), hi = sin(20 * PI / 180);
-    for (const [i, nx, ny, nz, rx, ry, rz, vx, vy, vz, fn] of hits) {
-      const a = meta.tangents[i]; rotate(xquat, qb, a[0], a[1], a[2], t);
-      const out = t[0] * nx + t[1] * ny + t[2] * nz; t[0] -= out * nx; t[1] -= out * ny; t[2] -= out * nz;
-      const size = max(hypot(...t), 1e-6); t[0] /= size; t[1] /= size; t[2] /= size;
-      const lx = ny * t[2] - nz * t[1], ly = nz * t[0] - nx * t[2], lz = nx * t[1] - ny * t[0];
-      const engage = clamp((abs(side[0] * nx + side[1] * ny + side[2] * nz) - lo) / (hi - lo), 0, 1);
-      const gain = 750 * fn / max(total, 1), grip = (.08 + 1.02 * engage) * fn, glide = .04 * fn;
-      const along = -clamp(gain * (vx * t[0] + vy * t[1] + vz * t[2]), -glide, glide), across = -clamp(gain * (vx * lx + vy * ly + vz * lz), -grip, grip);
-      const x = fn * nx + along * t[0] + across * lx, y = fn * ny + along * t[1] + across * ly, z = fn * nz + along * t[2] + across * lz;
-      fx += x; fy += y; fz += z; tx += ry * z - rz * y; ty += rz * x - rx * z; tz += rx * y - ry * x;
+    const F = [0, 0, 0], M = [0, 0, 0], lo = sin(2 * PI / 180), hi = sin(20 * PI / 180);
+    const nose = rotate(xquat, qb, 1, 0, 0, [0, 0, 0]), push = (h, f, a) => { h.f[0] += f * a[0]; h.f[1] += f * a[1]; h.f[2] += f * a[2]; };
+    // Directions along and across the board or its edge, in the snow surface.
+    const axes = (a, n) => {
+      const out = dot(a, n), t = [a[0] - out * n[0], a[1] - out * n[1], a[2] - out * n[2]], size = max(hypot(...t), 1e-6);
+      t[0] /= size; t[1] /= size; t[2] /= size;
+      return [t, [n[1] * t[2] - n[2] * t[1], n[2] * t[0] - n[0] * t[2], n[0] * t[1] - n[1] * t[0]]];
+    };
+    for (const h of hits) {
+      const tilt = abs(dot(side, h.n));
+      h.engage = clamp((tilt - lo) / (hi - lo), 0, 1); h.f = h.n.map(v => h.fn * v);
+      h.grip = min(.08 + tilt / sqrt(max(1 - tilt * tilt, 1e-6)) / max(h.engage, 1e-6), 1.1);
+      h.base = axes(nose, h.n); h.edge = axes(rotate(xquat, qb, ...meta.tangents[h.i], t), h.n);
     }
-    f.set([fx, fy, fz, tx, ty, tz], 6 * B);
-    const u = [at(P, 0), at(P, 1), at(P, 2)], drag = -.27 * min(hypot(...u), 40);
-    f.set([drag * u[0] + this.push[0], drag * u[1] + this.push[1], drag * u[2] + this.push[2], 0, 0, 0], 6 * P);
-    this.track(total, [wx, wy, wz]);
+    // One friction budget per direction, shared by all loaded points.
+    const friction = (axis, mu, weight) => {
+      let rms = 0;
+      for (const h of hits) { h.slip = dot(h.v, axis(h)); rms += h.fn * h.slip * h.slip; }
+      rms = sqrt(max(rms / max(total, 1e-6), 1e-12));
+      for (const h of hits) push(h, -weight(h) * h.fn / max(total, 1e-6) * min(mu(h) * total / rms, 750) * h.slip, axis(h));
+    };
+    friction(h => h.base[0], () => .04, h => 1 - h.engage); friction(h => h.edge[0], () => .04, h => h.engage);
+    friction(h => h.edge[1], h => h.grip, h => h.engage); friction(h => h.base[1], () => .08, h => 1 - h.engage);
+    for (const h of hits) {
+      // The buried side that advances into the snow has to shear it.
+      const length = meta.side[h.i], size = abs(length), way = Math.sign(length), out = max(dot(h.v, h.base[1]) * way, 0);
+      push(h, -way * min(4e4 * size * min(h.depth, meta.thickness), 375 * size / meta.side_total * out), h.base[1]);
+      const {f: a, r} = h;
+      for (let k = 0; k < 3; k++) { F[k] += a[k]; M[k] += r[(k + 1) % 3] * a[(k + 2) % 3] - r[(k + 2) % 3] * a[(k + 1) % 3]; }
+    }
+    f.set([...F, ...M], 6 * B);
+    for (const {body, at: arm, share} of this.exposed) {
+      const c = 6 * body; rotate(xquat, 4 * body, ...arm, p);
+      const u = [0, 1, 2].map(k => at(body, k) + cvel[c + (k + 1) % 3] * p[(k + 2) % 3] - cvel[c + (k + 2) % 3] * p[(k + 1) % 3]);
+      const drag = -.2 * share * min(hypot(...u), 40), a = u.map(v => drag * v);
+      f.set([...a, ...[0, 1, 2].map(k => p[(k + 1) % 3] * a[(k + 2) % 3] - p[(k + 2) % 3] * a[(k + 1) % 3])], c);
+    }
+    for (let k = 0; k < 3; k++) f[6 * P + k] += this.push[k];
+    this.track(total, [wx, wy, wz], v);
   }
 
   // Air time, turns, grab and landing, as in mdp.py.
-  track(force, spin) {
+  track(force, spin, velocity) {
     const {data: d, meta, board: B} = this, x = d.xpos[3 * B], qb = 4 * B, q = [0, 0, 0], s = [0, 0, 0];
     this.force = force;
     // The board must not dig in or land tilted, and must stay on the feet.
@@ -222,16 +256,23 @@ export class Rider {
       const wanted = flying && !this.landed && this.sample(this.grabs, 1, 1 + this.progress(), 0) > .5;
       this.held = near && wanted && force <= 1 ? this.held + DT : 0;
     }
-    this.ground = force > 1 ? this.ground + DT : 0;
-    const ended = this.ground > .03, [, hx] = park.base(x), l = 1 / hypot(hx, 1);
-    this.spin += (spin[2] - spin[0] * hx) * l / (2 * PI) * DT; this.flip += spin[1] / (2 * PI) * DT;
+    const touching = force > 1, [, hx] = park.base(x), l = 1 / hypot(hx, 1);
+    if (touching && !this.ground && !this.landed && this.air > .25) {
+      // How well the board points along its motion at first touch, in the slope's plane.
+      const n = [-hx * l, 0, l], flat = a => { const out = dot(a, n); return a.map((v, k) => v - out * n[k]); };
+      const nose = flat(rotate(d.xquat, qb, 1, 0, 0, [0, 0, 0])), v = flat(velocity);
+      this.align = abs(dot(nose, v)) / max(hypot(...nose) * hypot(...v), .1);
+    }
+    this.ground = touching ? this.ground + DT : 0;
+    const ended = this.ground > .03;
+    if (!touching) { this.spin += (spin[2] - spin[0] * hx) * l / (2 * PI) * DT; this.flip += spin[1] / (2 * PI) * DT; }
     if (ended && this.air > .25 && !this.landed) {
       this.landed = true; this.airtime = this.air; this.turned = [this.spin, this.flip];
       this.error = abs(this.wanted[0] - this.spin) + abs(this.wanted[1] - this.flip);
     }
     if (this.landed) this.since += DT;
     this.top = max(this.top, d.xpos[3 * B + 2] - park.base(x)[0]);
-    this.air = ended ? 0 : this.air + DT;
+    this.air = ended ? 0 : touching ? this.air : this.air + DT;
     if (ended) this.spin = this.flip = 0;
   }
 
@@ -265,5 +306,5 @@ export class Rider {
   }
 
   get grabbed() { return this.meta.grab_hand[this.clip] < 0 || this.held + 1e-6 >= .1; }
-  get clean() { return this.landed && !this.fallen && !this.bad && this.error < .15 && this.grabbed && this.since >= .5; }
+  get clean() { return this.landed && !this.fallen && !this.bad && this.error < .15 && this.align >= Math.SQRT1_2 && this.grabbed && this.since >= .5; }
 }
