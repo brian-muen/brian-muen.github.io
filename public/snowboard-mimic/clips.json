@@ -375,6 +375,10 @@
   "file": "learned_trick_reel.mp4?v=1798442669",
   "name": "Nine tricks by the trained policy"
  },
+ "dream": {
+  "file": "imagined.mp4?v=1798447022",
+  "name": "The simulator and what the world model imagined"
+ },
  "facts": [
   [
    "97%",

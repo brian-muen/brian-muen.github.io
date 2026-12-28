@@ -1,7 +1,7 @@
 // Draws the live robot and runs it in step with the clock. The task itself is in sim.js.
-import * as T from './three.module.min.js';
-import load from './mujoco.js';
-import {Rider, park} from './sim.js';
+import * as T from './three.module.min.js?v=1798447129';
+import load from './mujoco.js?v=1798447129';
+import {Rider, park} from './sim.js?v=1798447129';
 
 const STEP = .02, {PI} = Math, at = f => new URL(f, import.meta.url);
 const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
@@ -11,7 +11,7 @@ async function files(progress) {
   const list = {'robot.json': 46e3, 'policy.bin': 2.6e6, 'motions.bin': .5e6, 'meshes.bin': .5e6, 'mujoco.wasm': 10.1e6};
   const total = Object.values(list).reduce((a, b) => a + b); let done = 0;
   const [json, policy, motions, meshes, wasm] = await Promise.all(Object.keys(list).map(async name => {
-    const r = await fetch(at(name));
+    const r = await fetch(at(name + '?v=1798447129'));
     if (!r.ok) throw Error(`${name}: ${r.status}`);
     const counted = new TransformStream({transform(chunk, out) { progress(Math.min(1, (done += chunk.length) / total)); out.enqueue(chunk); }});
     return new Response(r.body.pipeThrough(counted)).arrayBuffer();
@@ -151,7 +151,7 @@ export async function start(canvas, {progress, change}) {
     save(aimBefore, aimAfter, aim);
   };
   const view = {azimuth: 125, elevation: -13, distance: 3.9}, look = new T.Vector3(), q = new T.Quaternion(), r = new T.Quaternion();
-  let trick = 'bs_360_indy', speed = .5, owed = 0, last = 0, running = false, visible = true, frame = 0, rest = 0, shove = 0, turn = 0, lead = 0, state = '';
+  let trick = 'bs_360_indy', speed = .5, owed = 0, last = 0, running = false, visible = true, frame = 0, rest = 0, shove = 0, turn = 0, state = '';
 
   const say = (next, detail = '') => { if (next !== state) { state = next; change({state, detail, rider, trick}); } };
   const drop = () => {
@@ -165,7 +165,7 @@ export async function start(canvas, {progress, change}) {
     if (shove && --shove === 0) rider.push.fill(0);
     // Steer gently on the snow. In the air the policy needs its usual heading.
     const right = -Math.cos(view.azimuth * PI / 180) < 0 ? -1 : 1, way = turn * right;
-    const goal = rider.air > .1 ? 0 : way * (way > 0 ? .16 : .22);
+    const goal = rider.air > .1 ? 0 : way * (way > 0 ? .1 : .2);
     rider.aim += clamp(goal - rider.aim, -.012, .012);
     rider.step(); keep();
     if (rider.fallen) { rest = 2.2; say('fell'); }
@@ -188,13 +188,7 @@ export async function start(canvas, {progress, change}) {
       q.set(a.q[o + 1], a.q[o + 2], a.q[o + 3], a.q[o]); r.set(b.q[o + 1], b.q[o + 2], b.q[o + 3], b.q[o]);
       g.quaternion.copy(q.slerp(r, t));
     }
-    look.set(...(view.center || pelvis(t))); if (!view.center) look.z -= .05;
-    // Make room for the shadow in front.
-    lead += ((ghost.group.visible && !view.center ? .36 : 0) - lead) * .1;
-    if (lead > .001) for (let k = 0; k < 3; k++) {
-      const p = 3 * rider.pelvis + k, there = aimBefore.p[p] * (1 - t) + aimAfter.p[p] * t;
-      if (there) look.setComponent(k, look.getComponent(k) + lead * (there - look.getComponent(k)));
-    } ground.look.value.copy(look);
+    look.set(...(view.center || pelvis(t))); if (!view.center) look.z -= .05; ground.look.value.copy(look);
     const a = view.azimuth * PI / 180, e = view.elevation * PI / 180, far = view.distance * Math.max(1, 1.15 / camera.aspect);
     const forward = new T.Vector3(Math.cos(e) * Math.cos(a), Math.cos(e) * Math.sin(a), Math.sin(e));
     camera.position.copy(look).addScaledVector(forward, -far);
@@ -256,7 +250,12 @@ export async function start(canvas, {progress, change}) {
     speed(v) { speed = v; }, run,
     steer(way) { turn = way; },
     ghost(on) { ghost.group.visible = on; keep(); keep(); },
-    // Draws one recorded state, for filming.
-    pose(qpos) { rider.data.qpos.set(qpos); rider.mj.mj_forward(rider.model, rider.data); keep(); keep(); draw(1); },
+    // Draws one recorded state, for filming; other is shown as the shadow.
+    pose(qpos, other) {
+      ghost.group.visible = false;
+      rider.data.qpos.set(qpos); rider.mj.mj_forward(rider.model, rider.data); keep(); keep();
+      if (other) { aim.qpos.set(other); rider.mj.mj_kinematics(rider.model, aim); save(aimBefore, aimAfter, aim); save(aimBefore, aimAfter, aim); ghost.group.visible = true; }
+      draw(1);
+    },
   };
 }
