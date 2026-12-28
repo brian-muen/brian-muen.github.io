@@ -105,10 +105,9 @@ h2{font-size:clamp(36px,4.8vw,68px);line-height:1.06}
 /* The videos are drawn on white. Brightening hides the small error of the video codec, so they have no edge. */
 .screen video{aspect-ratio:16/9;object-fit:cover;filter:brightness(1.02)}
 section .player{margin-top:24px}
-#reel{width:min(800px,100%);margin-inline:auto}
 .lab{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:56px;margin-top:40px}
 .lab .player,.lab .progress{margin-top:0}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:72px 0 0;text-align:center}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:56px 0 0;text-align:center}
 .facts div{display:flex;flex-direction:column-reverse;justify-content:flex-end;padding:0 24px}
 .facts div+div{border-left:1px solid var(--line)}
 .facts dd{margin:0;font:600 clamp(36px,4.8vw,64px)/1.1 var(--display);letter-spacing:-.035em}
@@ -181,7 +180,7 @@ section .player{margin-top:24px}
 .key .real::before{background:#8b929c}
 .key .dream::before{background:#ff4b4b}
 #references{padding-bottom:120px}
-#tricks .lead{margin-top:0}
+#tricks .facts{margin-top:0}
 #references h2{font-size:clamp(28px,3vw,40px)}
 .papers{margin-top:24px;border-top:1px solid var(--line)}
 .papers a{display:grid;grid-template-columns:220px minmax(0,1fr) auto;align-items:baseline;gap:4px 24px;padding:20px 0;border-bottom:1px solid var(--line);transition:padding 240ms var(--ease)}
@@ -293,10 +292,6 @@ dialog svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5
 </section>
 
 <section id="tricks" aria-label="Tricks"><div class="wrap">
-  <div class="intro">
-    <p class="lead">Every clip shows the trained policy controlling a Unitree G1 in the simulator. It lands 31 of the 32 tricks it trained on.</p>
-  </div>
-  <div class="player" id="reel"></div>
   <dl class="facts num" id="facts"></dl>
   <div class="bar"><div class="tabs" role="group" aria-label="Kind of trick"></div></div>
   <div class="grid"></div>
@@ -387,7 +382,7 @@ dialog svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const make = (tag, html, cls = '') => Object.assign(document.createElement(tag), {innerHTML: html, className: cls});
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const {progress, tricks, reel, dream, facts, same, flight} = await (await fetch('clips.json', {cache: 'no-store'})).json();
+const {progress, tricks, dream, facts, same, flight} = await (await fetch('clips.json', {cache: 'no-store'})).json();
 
 // The menu turns to glass once the opening is behind it, and marks the section on screen.
 const nav = $('nav'), links = $$('a:not(:first-child)', nav);
@@ -489,7 +484,6 @@ function inline(root) {
   }, {threshold: .3}).observe(p.video);
   return p;
 }
-inline($('#reel')).show(reel.file, reel.name, false);
 $('#facts').append(...facts.map(([value, label]) => make('div', `<dt>${label}</dt><dd>${value}</dd>`)));
 
 // The live robot. Nothing heavy is loaded before someone wants to play.
